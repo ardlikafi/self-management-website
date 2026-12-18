@@ -1,8 +1,55 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import type { User } from "@supabase/supabase-js";
+import { supabase, supabaseConfigured, SYNC_TABLE } from "../lib/supabaseClient";
+import { decideInitialSync, hashState } from "../lib/syncLogic";
 import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction, ReviewEntry, CustomQuote, UserPreferences } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
+const SYNC_META_KEY = "creative-opportunity-os:sync-meta";
+
+export type SyncStatus = "not-configured" | "signed-out" | "syncing" | "synced" | "conflict" | "error" | "offline";
+
+export interface SyncInfo {
+  configured: boolean;
+  status: SyncStatus;
+  email: string | null;
+  lastSyncedAt: string | null;
+  error: string | null;
+  conflict: { cloudUpdatedAt: string | null; localUpdatedAt: string | null } | null;
+}
+
+interface SyncMeta {
+  userId: string;
+  lastSyncedHash: string | null;
+  lastSyncedAt: string | null;
+  localUpdatedAt: string | null;
+}
+
+function normalizeState(parsed: Record<string, unknown>): AppState {
+  return {
+    ...initialData,
+    ...(parsed as Partial<AppState>),
+    roadmaps: { ...initialData.roadmaps, ...((parsed.roadmaps as object) || {}) },
+    activeOps: { ...initialData.activeOps, ...((parsed.activeOps as object) || {}) },
+    captures: Array.isArray(parsed.captures) ? parsed.captures : [],
+    projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+    knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
+    savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
+    incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
+    reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+    customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
+    favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
+    preferences: parsed.preferences && typeof parsed.preferences === "object" ? (parsed.preferences as UserPreferences) : {},
+  } as AppState;
+}
+
+function loadSyncMeta(): SyncMeta | null {
+  try {
+    const raw = localStorage.getItem(SYNC_META_KEY);
+    return raw ? (JSON.parse(raw) as SyncMeta) : null;
+  } catch { return null; }
+}
 
 interface AppContextType {
   state: AppState;
@@ -54,6 +101,12 @@ interface AppContextType {
   exportBackupJson: () => void;
   importBackupJson: (jsonString: string) => boolean;
   resetToDefaults: () => void;
+  sync: SyncInfo;
+  signIn: (email: string, password: string) => Promise<{ ok: boolean; message: string }>;
+  signUp: (email: string, password: string) => Promise<{ ok: boolean; message: string }>;
+  signOut: () => Promise<void>;
+  syncNow: () => Promise<void>;
+  resolveSyncConflict: (choice: "cloud" | "local") => Promise<void>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -62,25 +115,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [state, setState] = useState<AppState>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Ensure structure compatibility
-        return {
-          ...initialData,
-          ...parsed,
-          roadmaps: { ...initialData.roadmaps, ...(parsed.roadmaps || {}) },
-          activeOps: { ...initialData.activeOps, ...(parsed.activeOps || {}) },
-          captures: Array.isArray(parsed.captures) ? parsed.captures : [],
-          projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-          knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
-          savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
-          incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
-          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
-          customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
-          favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
-          preferences: parsed.preferences && typeof parsed.preferences === "object" ? parsed.preferences : {},
-        };
-      }
+      if (saved) return normalizeState(JSON.parse(saved));
     } catch (e) {
       console.warn("Failed to load state from localStorage:", e);
     }
@@ -94,6 +129,206 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       console.warn("Failed to save state to localStorage:", e);
     }
   }, [state]);
+
+  /* --- Sinkronisasi Supabase (Modul 6) ---
+     Snapshot state yang sama dengan localStorage, satu baris per pengguna.
+     Lokal tetap sumber cadangan; status tersinkron hanya setelah respons sukses. */
+  const [sync, setSync] = useState<SyncInfo>(() => ({
+    configured: supabaseConfigured,
+    status: supabaseConfigured ? "signed-out" : "not-configured",
+    email: null,
+    lastSyncedAt: loadSyncMeta()?.lastSyncedAt ?? null,
+    error: null,
+    conflict: null,
+  }));
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const userRef = useRef<User | null>(null);
+  const syncReadyRef = useRef(false);
+  const applyingRemoteRef = useRef(false);
+  const initializedForRef = useRef<string | null>(null);
+  const conflictCloudRef = useRef<{ state: AppState; updatedAt: string | null } | null>(null);
+  const metaRef = useRef<SyncMeta | null>(loadSyncMeta());
+
+  const saveMeta = useCallback((meta: SyncMeta) => {
+    metaRef.current = meta;
+    try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); } catch { /* abaikan */ }
+  }, []);
+
+  const metaFor = useCallback((userId: string): SyncMeta => {
+    const meta = metaRef.current;
+    if (meta && meta.userId === userId) return meta;
+    return { userId, lastSyncedHash: null, lastSyncedAt: null, localUpdatedAt: null };
+  }, []);
+
+  const uploadSnapshot = useCallback(async (snapshot: AppState): Promise<boolean> => {
+    const user = userRef.current;
+    if (!supabase || !user) return false;
+    if (!navigator.onLine) {
+      setSync((prev) => ({ ...prev, status: "offline", error: "Perangkat sedang offline. Perubahan tetap tersimpan lokal." }));
+      return false;
+    }
+    setSync((prev) => ({ ...prev, status: "syncing", error: null }));
+    const { data, error } = await supabase
+      .from(SYNC_TABLE)
+      .upsert({ user_id: user.id, state: snapshot, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+      .select("updated_at")
+      .single();
+    if (error) {
+      setSync((prev) => ({ ...prev, status: "error", error: error.message }));
+      return false;
+    }
+    const syncedAt = (data?.updated_at as string) ?? new Date().toISOString();
+    saveMeta({ ...metaFor(user.id), lastSyncedHash: hashState(snapshot), lastSyncedAt: syncedAt });
+    conflictCloudRef.current = null;
+    setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: syncedAt, error: null, conflict: null }));
+    return true;
+  }, [metaFor, saveMeta]);
+
+  const downloadSnapshot = useCallback((cloudState: AppState, updatedAt: string | null) => {
+    const user = userRef.current;
+    const normalized = normalizeState(cloudState as unknown as Record<string, unknown>);
+    applyingRemoteRef.current = true;
+    setState(normalized);
+    if (user) {
+      saveMeta({ ...metaFor(user.id), lastSyncedHash: hashState(normalized), lastSyncedAt: updatedAt });
+    }
+    conflictCloudRef.current = null;
+    setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: updatedAt, error: null, conflict: null }));
+    window.setTimeout(() => { applyingRemoteRef.current = false; }, 0);
+  }, [metaFor, saveMeta]);
+
+  const runInitialSync = useCallback(async () => {
+    const user = userRef.current;
+    if (!supabase || !user) return;
+    if (!navigator.onLine) {
+      setSync((prev) => ({ ...prev, status: "offline", error: "Perangkat sedang offline. Data lokal tetap bisa dipakai." }));
+      return;
+    }
+    setSync((prev) => ({ ...prev, status: "syncing", error: null, conflict: null }));
+    const { data, error } = await supabase
+      .from(SYNC_TABLE)
+      .select("state, updated_at")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) {
+      setSync((prev) => ({ ...prev, status: "error", error: error.message }));
+      return;
+    }
+    const local = stateRef.current;
+    const meta = metaFor(user.id);
+    const decision = decideInitialSync({
+      cloudExists: Boolean(data),
+      localHash: hashState(local),
+      cloudHash: data ? hashState(normalizeState(data.state as Record<string, unknown>)) : null,
+      lastSyncedHash: meta.lastSyncedHash,
+      localIsDefault: hashState(local) === hashState(initialData),
+    });
+    syncReadyRef.current = true;
+    if (decision === "upload") {
+      await uploadSnapshot(local);
+    } else if (decision === "download" && data) {
+      downloadSnapshot(data.state as AppState, (data.updated_at as string) ?? null);
+    } else if (decision === "synced" && data) {
+      const syncedAt = (data.updated_at as string) ?? meta.lastSyncedAt;
+      saveMeta({ ...meta, lastSyncedHash: hashState(local), lastSyncedAt: syncedAt });
+      setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: syncedAt, error: null, conflict: null }));
+    } else if (decision === "conflict" && data) {
+      conflictCloudRef.current = {
+        state: data.state as AppState,
+        updatedAt: (data.updated_at as string) ?? null,
+      };
+      setSync((prev) => ({
+        ...prev,
+        status: "conflict",
+        error: null,
+        conflict: { cloudUpdatedAt: (data.updated_at as string) ?? null, localUpdatedAt: meta.localUpdatedAt },
+      }));
+    }
+  }, [downloadSnapshot, metaFor, saveMeta, uploadSnapshot]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let cancelled = false;
+    const handleUser = (user: User | null) => {
+      userRef.current = user;
+      if (!user) {
+        syncReadyRef.current = false;
+        initializedForRef.current = null;
+        setSync((prev) => ({ ...prev, status: "signed-out", email: null, error: null, conflict: null }));
+        return;
+      }
+      setSync((prev) => ({ ...prev, email: user.email ?? null }));
+      if (initializedForRef.current !== user.id) {
+        initializedForRef.current = user.id;
+        void runInitialSync();
+      }
+    };
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled) handleUser(data.session?.user ?? null);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      handleUser(session?.user ?? null);
+    });
+    return () => { cancelled = true; listener.subscription.unsubscribe(); };
+  }, [runInitialSync]);
+
+  // Perubahan lokal diunggah dengan debounce setelah sinkronisasi awal beres.
+  useEffect(() => {
+    const user = userRef.current;
+    if (!supabase || !user || !syncReadyRef.current || applyingRemoteRef.current) return;
+    const meta = metaFor(user.id);
+    if (hashState(state) === meta.lastSyncedHash) return;
+    saveMeta({ ...meta, localUpdatedAt: new Date().toISOString() });
+    if (sync.status === "conflict") return;
+    const timer = window.setTimeout(() => { void uploadSnapshot(stateRef.current); }, 1200);
+    return () => window.clearTimeout(timer);
+    // sync.status sengaja tidak jadi dependensi agar timer tidak reset tiap status berubah.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, metaFor, saveMeta, uploadSnapshot]);
+
+  useEffect(() => {
+    const onOnline = () => {
+      if (userRef.current && (sync.status === "offline" || sync.status === "error")) void runInitialSync();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [runInitialSync, sync.status]);
+
+  const signIn: AppContextType["signIn"] = async (email, password) => {
+    if (!supabase) return { ok: false, message: "Sinkronisasi belum dikonfigurasi di perangkat ini." };
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    return error
+      ? { ok: false, message: error.message }
+      : { ok: true, message: "Berhasil masuk. Menyinkronkan data…" };
+  };
+
+  const signUp: AppContextType["signUp"] = async (email, password) => {
+    if (!supabase) return { ok: false, message: "Sinkronisasi belum dikonfigurasi di perangkat ini." };
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
+    if (error) return { ok: false, message: error.message };
+    return data.session
+      ? { ok: true, message: "Akun dibuat dan kamu langsung masuk. Menyinkronkan data…" }
+      : { ok: true, message: "Akun dibuat. Periksa emailmu untuk konfirmasi, lalu masuk di sini." };
+  };
+
+  const signOut = async () => {
+    if (supabase) await supabase.auth.signOut();
+    userRef.current = null;
+    syncReadyRef.current = false;
+    initializedForRef.current = null;
+    setSync((prev) => ({ ...prev, status: supabaseConfigured ? "signed-out" : "not-configured", email: null, error: null, conflict: null }));
+  };
+
+  const syncNow = async () => { await runInitialSync(); };
+
+  const resolveSyncConflict: AppContextType["resolveSyncConflict"] = async (choice) => {
+    if (choice === "cloud" && conflictCloudRef.current) {
+      downloadSnapshot(conflictCloudRef.current.state, conflictCloudRef.current.updatedAt);
+    } else if (choice === "local") {
+      await uploadSnapshot(stateRef.current);
+    }
+  };
 
   const updateRoadmapFocus = (horizon: TimeHorizon, statement: string) => {
     setState((prev) => ({
@@ -565,20 +800,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const parsed = JSON.parse(jsonString);
       if (parsed.roadmaps && parsed.portals) {
-        setState({
-          ...initialData,
-          ...parsed,
-          captures: Array.isArray(parsed.captures) ? parsed.captures : [],
-          projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-          knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
-          savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
-          incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
-          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
-          customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
-          favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
-          preferences: parsed.preferences && typeof parsed.preferences === "object" ? parsed.preferences : {},
-          lastBackupDate: new Date().toISOString(),
-        });
+        setState({ ...normalizeState(parsed), lastBackupDate: new Date().toISOString() });
         return true;
       }
     } catch (e) {
@@ -641,6 +863,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         exportBackupJson,
         importBackupJson,
         resetToDefaults,
+        sync,
+        signIn,
+        signUp,
+        signOut,
+        syncNow,
+        resolveSyncConflict,
       }}
     >
       {children}

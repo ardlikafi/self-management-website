@@ -1,13 +1,13 @@
 import React, { useRef, useState } from "react";
-import { DatabaseBackup, Download, Moon, RefreshCw, Settings2, Timer, Upload, UserRound } from "lucide-react";
+import { Cloud, CloudOff, DatabaseBackup, Download, LogOut, Moon, RefreshCw, Settings2, Timer, Upload, UserRound } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useMood, MOOD_LABELS, type MoodMode } from "../components/home/LivingWorkspace";
 import { PageHero, btnPrimary, btnSoft, cardCls, inputCls } from "../components/PageShell";
 
 /* Settings: preferensi nyata yang sudah ada di aplikasi.
    Mood Living Workspace, preset focus timer, nama tampilan,
-   serta backup/restore/reset dengan konfirmasi aman.
-   Tidak ada klaim sinkronisasi cloud; data lokal di browser ini. */
+   akun dan sinkronisasi Supabase, serta backup/restore/reset.
+   Status tersinkron hanya ditampilkan setelah respons server sukses. */
 
 const FOCUS_KEY = "creative-opportunity-os:focus-timer";
 const MOOD_OPTIONS: { id: MoodMode; label: string; desc: string }[] = [
@@ -19,7 +19,7 @@ const MOOD_OPTIONS: { id: MoodMode; label: string; desc: string }[] = [
 ];
 
 export const SettingsPage: React.FC = () => {
-  const { state, updatePreferences, exportBackupJson, importBackupJson, resetToDefaults } = useApp();
+  const { state, updatePreferences, exportBackupJson, importBackupJson, resetToDefaults, sync, signIn, signUp, signOut, syncNow, resolveSyncConflict } = useApp();
   const { mode, mood, setMode } = useMood();
   const [name, setName] = useState(state.preferences?.displayName ?? "Ardli Kafi");
   const [nameSaved, setNameSaved] = useState(false);
@@ -33,6 +33,32 @@ export const SettingsPage: React.FC = () => {
   const [importText, setImportText] = useState("");
   const [importStatus, setImportStatus] = useState<"idle" | "confirm" | "success" | "error">("idle");
   const [resetArmed, setResetArmed] = useState(false);
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authMessage, setAuthMessage] = useState<string | null>(null);
+
+  const runAuth = async (mode: "in" | "up") => {
+    setAuthBusy(true);
+    setAuthMessage(null);
+    const result = mode === "in" ? await signIn(authEmail, authPassword) : await signUp(authEmail, authPassword);
+    setAuthBusy(false);
+    setAuthMessage(result.message);
+    if (result.ok) setAuthPassword("");
+  };
+
+  const formatTime = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleString("id-ID", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "belum tercatat";
+
+  const syncStatusText: Record<string, string> = {
+    "not-configured": "Belum dikonfigurasi di perangkat ini",
+    "signed-out": "Belum masuk",
+    syncing: "Menyinkronkan…",
+    synced: `Tersinkron ${formatTime(sync.lastSyncedAt)}`,
+    conflict: "Ada dua versi data yang berbeda",
+    error: "Sinkronisasi gagal",
+    offline: "Offline, perubahan menunggu di perangkat ini",
+  };
   const fileRef = useRef<HTMLInputElement>(null);
 
   const counts = [
@@ -69,7 +95,7 @@ export const SettingsPage: React.FC = () => {
       <PageHero
         eyebrow={<><Settings2 className="h-4 w-4" /> Settings · Preferensi &amp; Data</>}
         title={<>Atur sekali, <span className="text-[#FF5C47]">tenang</span> <span className="font-light text-[#D8D0EC]">seterusnya.</span></>}
-        desc="Preferensi yang benar-benar ada di aplikasi ini: suasana ruang kerja, preset focus timer, nama tampilan, dan keamanan datamu. Semua tersimpan lokal di browser ini, belum ada sinkronisasi cloud."
+        desc="Preferensi yang benar-benar ada di aplikasi ini: suasana ruang kerja, preset focus timer, nama tampilan, akun sinkronisasi, dan keamanan datamu. Data selalu tersimpan lokal dulu, lalu disinkronkan bila kamu masuk."
       />
 
       <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
@@ -152,6 +178,69 @@ export const SettingsPage: React.FC = () => {
           </p>
         </section>
       </div>
+
+
+      <section aria-label="Akun dan sinkronisasi" className={`${cardCls} mt-4 p-5 sm:p-7`}>
+        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
+          {sync.configured ? <Cloud className="h-5 w-5 text-[#7038E8]" /> : <CloudOff className="h-5 w-5 text-[#7038E8]" />}
+          Akun &amp; sinkronisasi
+        </h2>
+        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+          Masuk supaya data yang sama muncul di perangkat lain. Datamu tersimpan sebagai snapshot privat milik akunmu saja, dan salinan lokal di browser ini tetap jadi cadangan.
+        </p>
+        <p className="mt-3 text-[14px] font-medium text-[#231637]" role="status">
+          Status: {syncStatusText[sync.status]}
+          {sync.email ? <span className="font-light text-[#675E75]"> · {sync.email}</span> : null}
+        </p>
+        {sync.error && sync.status !== "conflict" && (
+          <p className="mt-2 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-red-600" role="alert">{sync.error}</p>
+        )}
+
+        {!sync.configured && (
+          <p className="mt-3 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#675E75]">
+            Sinkronisasi belum aktif di perangkat ini, jadi aplikasi berjalan sepenuhnya lokal seperti sebelumnya. Backup JSON di bawah tetap cara memindahkan data.
+          </p>
+        )}
+
+        {sync.configured && !sync.email && (
+          <div className="mt-5 max-w-md">
+            <label htmlFor="sync-email" className="block text-[13.5px] font-medium text-[#3B2A63]">Email</label>
+            <input id="sync-email" type="email" autoComplete="email" value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} className={`${inputCls} mt-1`} placeholder="nama@email.com" />
+            <label htmlFor="sync-password" className="mt-4 block text-[13.5px] font-medium text-[#3B2A63]">Kata sandi</label>
+            <input id="sync-password" type="password" autoComplete="current-password" value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} className={`${inputCls} mt-1`} placeholder="Minimal 6 karakter" />
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button className={btnPrimary} disabled={authBusy || !authEmail.trim() || authPassword.length < 6} onClick={() => void runAuth("in")}>Masuk</button>
+              <button className={btnSoft} disabled={authBusy || !authEmail.trim() || authPassword.length < 6} onClick={() => void runAuth("up")}>Buat akun</button>
+            </div>
+            {authMessage && <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#4A4457]" role="status">{authMessage}</p>}
+          </div>
+        )}
+
+        {sync.configured && sync.email && sync.status !== "conflict" && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button className={btnSoft} disabled={sync.status === "syncing"} onClick={() => void syncNow()}>
+              <RefreshCw className="h-4 w-4" /> Sinkronkan sekarang
+            </button>
+            <button className={btnSoft} onClick={() => void signOut()}>
+              <LogOut className="h-4 w-4" /> Keluar
+            </button>
+          </div>
+        )}
+
+        {sync.status === "conflict" && sync.conflict && (
+          <div className="mt-4 rounded-[12px] bg-[#FFF4E8] p-4 sm:p-5" role="alert">
+            <p className="text-[14px] font-medium text-[#7C2D12]">Pilih versi yang mau dipakai</p>
+            <p className="mt-1 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#7C2D12]">
+              Data di cloud terakhir berubah {formatTime(sync.conflict.cloudUpdatedAt)}, sedangkan data di perangkat ini terakhir berubah {formatTime(sync.conflict.localUpdatedAt)}.
+              Keduanya berbeda, jadi tidak ada yang ditimpa sebelum kamu memilih. Ekspor snapshot JSON dulu di bawah kalau ragu.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button className={btnPrimary} onClick={() => void resolveSyncConflict("cloud")}>Pakai data cloud</button>
+              <button className={btnSoft} onClick={() => void resolveSyncConflict("local")}>Unggah data perangkat ini</button>
+            </div>
+          </div>
+        )}
+      </section>
 
       <section aria-label="Backup dan restore" className={`${cardCls} mt-4 p-5 sm:p-7`}>
         <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Backup &amp; restore</h2>
