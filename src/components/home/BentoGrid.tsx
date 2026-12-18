@@ -17,14 +17,15 @@ import {
   Layers,
   Leaf,
   Lightbulb,
-  Minus,
   NotebookPen,
+  Pencil,
   Plus,
   Radar,
   Rocket,
   Send,
   ShoppingBag,
   Trash2,
+  X,
   Zap,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -533,74 +534,51 @@ const IncomeExperiments: React.FC<{ index: number }> = ({ index }) => {
 
 /* ---------- Projects ---------- */
 
-const Stepper: React.FC<{
-  label: string;
-  onMinus: () => void;
-  onPlus: () => void;
-}> = ({ label, onMinus, onPlus }) => (
-  <span className="flex shrink-0 items-center gap-1">
-    <button
-      onClick={onMinus}
-      aria-label={`Kurangi progres ${label} 5 persen`}
-      className="grid h-7 w-7 place-items-center rounded-full border border-lavender-200 text-ink-muted transition-colors hover:border-brand hover:text-brand"
-    >
-      <Minus className="h-3.5 w-3.5" strokeWidth={2.5} />
-    </button>
-    <button
-      onClick={onPlus}
-      aria-label={`Tambah progres ${label} 5 persen`}
-      className="grid h-7 w-7 place-items-center rounded-full border border-lavender-200 text-ink-muted transition-colors hover:border-brand hover:text-brand"
-    >
-      <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
-    </button>
-  </span>
-);
-
 const Projects: React.FC<{ index: number }> = ({ index }) => {
   const { state, updateTaProgress, updateFreelanceProgress } = useApp();
+  const [editingKey, setEditingKey] = useState<"academic" | "freelance" | null>(null);
+  const [draftProgress, setDraftProgress] = useState(0);
   const { academic, freelance } = state.activeOps;
   const month = state.roadmaps["bulan-depan"];
   const monthDone = month.checklist.filter((c) => c.completed).length;
-  const monthPct = month.checklist.length ? (monthDone / month.checklist.length) * 100 : 0;
 
   const rows = [
     {
-      art: "/assets/opportunity-os/opportunity-career.svg",
+      key: "academic" as const,
+      index: "01",
       title: "Tugas Akhir & Publikasi",
       sub: `${academic.sintaStatus} · ${academic.targetJournalName}`,
       pct: academic.taProgress,
-      tone: "bg-brand",
-      stepper: (
-        <Stepper
-          label="Tugas Akhir"
-          onMinus={() => updateTaProgress(Math.max(0, academic.taProgress - 5))}
-          onPlus={() => updateTaProgress(Math.min(100, academic.taProgress + 5))}
-        />
-      ),
+      count: `${Math.round(academic.taProgress)}%`,
     },
     {
-      art: "/assets/opportunity-os/opportunity-creative.svg",
+      key: "freelance" as const,
+      index: "02",
       title: freelance.projectName,
       sub: freelance.nextMilestone,
       pct: freelance.progress,
-      tone: "bg-[#A855F7]",
-      stepper: (
-        <Stepper
-          label={freelance.projectName}
-          onMinus={() => updateFreelanceProgress(Math.max(0, freelance.progress - 5))}
-          onPlus={() => updateFreelanceProgress(Math.min(100, freelance.progress + 5))}
-        />
-      ),
+      count: `${Math.round(freelance.progress)}%`,
     },
     {
-      art: "/assets/opportunity-os/opportunity-income.svg",
+      key: "monthly" as const,
+      index: "03",
       title: month.title,
       sub: `${monthDone} dari ${month.checklist.length} target bulan depan selesai`,
-      pct: monthPct,
-      tone: "bg-mint",
-      stepper: null,
+      pct: 0,
+      count: `${monthDone}/${month.checklist.length}`,
     },
   ];
+
+  const beginEdit = (key: "academic" | "freelance", progress: number) => {
+    setEditingKey(key);
+    setDraftProgress(Math.round(progress));
+  };
+
+  const saveProgress = () => {
+    if (editingKey === "academic") updateTaProgress(draftProgress);
+    if (editingKey === "freelance") updateFreelanceProgress(draftProgress);
+    setEditingKey(null);
+  };
 
   return (
     <Card index={index}>
@@ -611,28 +589,89 @@ const Projects: React.FC<{ index: number }> = ({ index }) => {
         subtitle="Proyek aktif dan rencana pengembangan."
         action={<ViewLink to="/ops" />}
       />
-      <ul className="space-y-4">
+      <ul className="divide-y divide-border-subtle">
         {rows.map((row) => (
-          <li key={row.title} className="flex items-start gap-3">
-            <img
-              src={row.art}
-              alt=""
-              className="h-12 w-14 shrink-0 rounded-xl object-cover"
-              draggable={false}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-2">
-                <p className="truncate text-[13.5px] font-bold text-ink">{row.title}</p>
-                <span className="shrink-0 font-display text-[14px] font-extrabold text-plum-900">
-                  {Math.round(row.pct)}%
-                </span>
-              </div>
-              <p className="truncate text-[11.5px] text-ink-muted">{row.sub}</p>
-              <div className="mt-2 flex items-center gap-2">
-                <ProgressBar value={row.pct} tone={row.tone} />
-                {row.stepper}
+          <li key={row.key} className="py-3 first:pt-0 last:pb-0">
+            <div className="flex items-start gap-3">
+              <span className="mt-0.5 w-7 shrink-0 font-mono text-[11px] font-bold tracking-tight text-brand" aria-hidden="true">
+                {row.index}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="line-clamp-1 text-[14px] font-bold leading-snug text-plum-900">{row.title}</p>
+                    <p className="mt-1 line-clamp-1 text-[12px] leading-snug text-ink-muted">{row.sub}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <span className="font-display text-[16px] font-extrabold leading-none tabular-nums text-plum-900">
+                      {row.count}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-light">
+                      {row.key === "monthly" ? "Target" : "Progres"}
+                    </span>
+                  </div>
+                </div>
+                {row.key !== "monthly" && (
+                  <button
+                    type="button"
+                    onClick={() => editingKey === row.key ? setEditingKey(null) : beginEdit(row.key, row.pct)}
+                    aria-expanded={editingKey === row.key}
+                    aria-controls={`home-project-editor-${row.key}`}
+                    className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-md text-[12px] font-bold text-brand transition-colors hover:text-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                  >
+                    <Pencil className="h-3.5 w-3.5" strokeWidth={2.2} />
+                    {editingKey === row.key ? "Tutup edit" : "Ubah progres"}
+                  </button>
+                )}
               </div>
             </div>
+            <AnimatePresence initial={false}>
+              {editingKey === row.key && (
+                <motion.div
+                  id={`home-project-editor-${row.key}`}
+                  initial={{ height: 0, opacity: 0, y: -4 }}
+                  animate={{ height: "auto", opacity: 1, y: 0 }}
+                  exit={{ height: 0, opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18 }}
+                  className="overflow-hidden"
+                >
+                  <div className="ml-10 mt-2 rounded-lg border border-lavender-200 bg-lavender-50/70 p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <label htmlFor={`home-project-progress-${row.key}`} className="text-[12px] font-semibold text-ink-muted">
+                        Atur progres
+                      </label>
+                      <span className="font-display text-[15px] font-extrabold tabular-nums text-plum-900">{draftProgress}%</span>
+                    </div>
+                    <input
+                      id={`home-project-progress-${row.key}`}
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value={draftProgress}
+                      onChange={(event) => setDraftProgress(Number(event.target.value))}
+                      className="mt-1.5 h-11 w-full cursor-pointer accent-brand"
+                    />
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditingKey(null)}
+                        className="inline-flex min-h-11 items-center gap-1 rounded-md px-2.5 text-[12px] font-semibold text-ink-muted hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                      >
+                        <X className="h-3.5 w-3.5" /> Batal
+                      </button>
+                      <button
+                        type="button"
+                        onClick={saveProgress}
+                        className="inline-flex min-h-11 items-center gap-1 rounded-md bg-plum-900 px-3 text-[12px] font-bold text-white transition-colors hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                      >
+                        <Check className="h-3.5 w-3.5" strokeWidth={2.8} /> Simpan
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </li>
         ))}
       </ul>
