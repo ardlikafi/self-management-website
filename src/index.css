@@ -4,55 +4,63 @@
 
 :root {
   color-scheme: light;
+  --canvas: #f9f7ff;
+  --plum-900: #291747;
+  --brand: #874bec;
+  --coral: #ff927c;
+  --ink: #23143d;
 }
 
+html { scroll-behavior: smooth; overflow-x: clip; }
+
 body {
-  background-color: #FFFFFF;
-  color: #111111;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar - Bright Minimal */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+::selection {
+  background: rgba(135, 75, 236, 0.2);
+  color: #4c1d95;
 }
 
-::-webkit-scrollbar-track {
-  background: #FFFFFF;
+:focus-visible {
+  outline: 3px solid rgba(135, 75, 236, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #DFDCD5;
-  border-radius: 3px;
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c5acf9; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #874bec; }
+
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.bg-dot-grid {
+  background-size: 26px 26px;
+  background-image: radial-gradient(rgba(135, 75, 236, 0.13) 1.2px, transparent 1.2px);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #B5B2AA;
-}
-
-/* Subtle Architectural Grid Texture for Bright Canvas */
+/* Legacy helpers still used by the other existing pages */
 .bg-architect-grid {
   background-size: 36px 36px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
 }
+.perspective-1200 { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
 
-.perspective-1200 {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
