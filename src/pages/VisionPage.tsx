@@ -1,0 +1,301 @@
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, Heart, Leaf, Pencil, Plus, Quote as QuoteIcon, Trash2 } from "lucide-react";
+import { useApp } from "../context/AppContext";
+import type { TimeHorizon } from "../types";
+import { quotes } from "../data/quotes";
+import { PageHero, ThinRing, btnPrimary, btnSoft, cardCls, inputCls } from "../components/PageShell";
+
+/* Vision & Reflection: visi dari roadmap lima horizon yang sudah ada,
+   refleksi dari capture jenis refleksi, review mingguan lima pertanyaan,
+   kutipan favorit dan kutipan sendiri. Tidak ada pencapaian karangan. */
+
+const HORIZONS: { id: TimeHorizon; label: string; span: string }[] = [
+  { id: "minggu-ini", label: "Minggu Ini", span: "Sprint terdekat" },
+  { id: "bulan-depan", label: "Bulan Depan", span: "Fokus berikutnya" },
+  { id: "3-6-bulan", label: "3–6 Bulan", span: "Target menengah" },
+  { id: "1-tahun", label: "1 Tahun", span: "Konsolidasi" },
+  { id: "visi-karir", label: "Visi Karir", span: "North star" },
+];
+
+const REVIEW_PROMPTS = [
+  { key: "worked", label: "Apa yang berjalan baik minggu ini?" },
+  { key: "drained", label: "Apa yang paling menguras energi?" },
+  { key: "followUp", label: "Peluang apa yang perlu ditindaklanjuti?" },
+  { key: "drop", label: "Apa yang sebaiknya dilepas atau ditunda?" },
+  { key: "focus", label: "Fokus utama minggu depan apa?" },
+] as const;
+
+export const VisionPage: React.FC = () => {
+  const {
+    state, updateRoadmapFocus, toggleChecklistItem, addChecklistItem, deleteChecklistItem,
+    addCapture, addReview, deleteReview, addCustomQuote, deleteCustomQuote, toggleFavoriteQuote,
+  } = useApp();
+  const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState<TimeHorizon>("minggu-ini");
+  const [editingFocus, setEditingFocus] = useState(false);
+  const [focusDraft, setFocusDraft] = useState("");
+  const [newItem, setNewItem] = useState("");
+  const [reflection, setReflection] = useState("");
+  const [review, setReview] = useState({ worked: "", drained: "", followUp: "", drop: "", focus: "" });
+  const [quoteText, setQuoteText] = useState("");
+  const [quoteAuthor, setQuoteAuthor] = useState("");
+  const [quoteIndex, setQuoteIndex] = useState(0);
+
+  const vision = state.roadmaps["visi-karir"];
+  const current = state.roadmaps[active];
+  const done = current.checklist.filter((i) => i.completed).length;
+  const pct = current.checklist.length ? (done / current.checklist.length) * 100 : 0;
+  const reflections = (state.captures ?? []).filter((c) => c.kind === "refleksi");
+  const allQuotes: { text: string; author: string; id?: string }[] = useMemo(
+    () => [...quotes, ...(state.customQuotes ?? []).map((q) => ({ text: q.text, author: q.author, id: q.id }))],
+    [state.customQuotes]
+  );
+  const quote = allQuotes[quoteIndex % allQuotes.length];
+  const isFav = (state.favoriteQuotes ?? []).includes(quote?.text ?? "");
+  const totalDone = HORIZONS.reduce(
+    (sum, h) => sum + state.roadmaps[h.id].checklist.filter((i) => i.completed).length, 0
+  );
+  const totalItems = HORIZONS.reduce((sum, h) => sum + state.roadmaps[h.id].checklist.length, 0);
+
+  const saveReview = () => {
+    addReview(review);
+    setReview({ worked: "", drained: "", followUp: "", drop: "", focus: "" });
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
+      <PageHero
+        eyebrow={<><Leaf className="h-4 w-4" /> Vision &amp; Reflection · Arah Jangka Panjang</>}
+        title={<>Visi dulu, <span className="text-[#FF5C47]">langkah</span> <span className="font-light text-[#D8D0EC]">menyusul.</span></>}
+        desc={vision.focusStatement}
+        stats={[
+          { n: `${totalDone}/${totalItems}`, label: "Checklist horizon selesai" },
+          { n: reflections.length, label: "Refleksi tercatat" },
+          { n: (state.reviews ?? []).length, label: "Review mingguan" },
+        ]}
+      />
+
+      {/* Timeline horizon */}
+      <section aria-label="Lima horizon roadmap" className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Lima horizon</h2>
+            <p className="mt-1 text-[14px] font-light text-[#4A4457]">Dari sprint minggu ini sampai north star karir. Pilih horizon buat melihat checklist aslinya.</p>
+          </div>
+          <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih horizon">
+          {HORIZONS.map((h) => {
+            const rm = state.roadmaps[h.id];
+            const d = rm.checklist.filter((i) => i.completed).length;
+            const p = rm.checklist.length ? (d / rm.checklist.length) * 100 : 0;
+            const selected = active === h.id;
+            return (
+              <button
+                key={h.id} role="tab" aria-selected={selected} onClick={() => { setActive(h.id); setEditingFocus(false); }}
+                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#7038E8]/40 ${selected ? "border-[#7038E8]/60 ring-2 ring-[#7038E8]/15" : ""}`}
+              >
+                <span className="flex items-start justify-between gap-2">
+                  <span>
+                    <span className="block text-[15px] font-semibold text-[#231637]">{h.label}</span>
+                    <span className="mt-0.5 block text-[12.5px] font-light text-[#675E75]">{h.span}</span>
+                  </span>
+                  <ThinRing progress={p} size={44} label={h.label} />
+                </span>
+                <span className="mt-3 block text-[13px] font-light leading-snug text-[#4A4457]">{rm.title}</span>
+                <span className="mt-2 block text-[12.5px] font-light tabular-nums text-[#675E75]">{d} dari {rm.checklist.length} selesai</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Detail horizon aktif */}
+      <section aria-label={`Detail ${current.title}`} className={`${cardCls} mt-4 p-5 sm:p-7`}>
+        <div className="flex flex-wrap items-start gap-5">
+          <ThinRing progress={pct} size={80} label={current.title} />
+          <div className="min-w-0 flex-1">
+            <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-[#231637]">{current.title}</h2>
+            {editingFocus ? (
+              <div className="mt-3 space-y-2">
+                <label className="sr-only" htmlFor="vision-focus">Pernyataan fokus</label>
+                <textarea id="vision-focus" value={focusDraft} onChange={(e) => setFocusDraft(e.target.value)} rows={3} className={inputCls} />
+                <div className="flex gap-2">
+                  <button className={btnPrimary} onClick={() => { if (focusDraft.trim()) updateRoadmapFocus(active, focusDraft.trim()); setEditingFocus(false); }}>Simpan fokus</button>
+                  <button className={btnSoft} onClick={() => setEditingFocus(false)}>Batal</button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="mt-2 max-w-[62ch] text-[15px] font-light leading-relaxed text-[#4A4457]">{current.focusStatement}</p>
+                <button className={`${btnSoft} mt-3`} onClick={() => { setFocusDraft(current.focusStatement); setEditingFocus(true); }}>
+                  <Pencil className="h-4 w-4" /> Ubah pernyataan fokus
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        <ul className="mt-6 divide-y divide-[#231637]/[0.07] border-t border-[#231637]/[0.07]">
+          <AnimatePresence initial={false}>
+            {current.checklist.map((item) => (
+              <motion.li
+                key={item.id} layout initial={reduceMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                className="flex items-start gap-3 py-3.5"
+              >
+                <button
+                  onClick={() => toggleChecklistItem(active, item.id)}
+                  aria-pressed={item.completed}
+                  aria-label={item.completed ? `Tandai belum selesai: ${item.text}` : `Tandai selesai: ${item.text}`}
+                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition ${item.completed ? "border-[#2563EB] bg-[#2563EB] text-white" : "border-[#231637]/25 bg-white text-transparent hover:border-[#7038E8]"}`}
+                >
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                </button>
+                <span className="min-w-0 flex-1">
+                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#8A8496] line-through" : "text-[#241D36]"}`}>{item.text}</span>
+                  {item.tag && <span className="mt-1 inline-block rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#3B2A63]">{item.tag}</span>}
+                </span>
+                <button
+                  onClick={() => deleteChecklistItem(active, item.id)}
+                  aria-label={`Hapus: ${item.text}`}
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#FFE0D2] hover:text-[#9A3412]"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+          {current.checklist.length === 0 && (
+            <li className="py-6 text-[14.5px] font-light text-[#4A4457]">Belum ada checklist di horizon ini. Tambahkan langkah pertama di bawah.</li>
+          )}
+        </ul>
+        <form
+          className="mt-4 flex flex-col gap-2 sm:flex-row"
+          onSubmit={(e) => { e.preventDefault(); if (newItem.trim()) { addChecklistItem(active, newItem.trim(), "p1", "Vision"); setNewItem(""); } }}
+        >
+          <label className="sr-only" htmlFor="vision-new-item">Langkah baru di horizon ini</label>
+          <input id="vision-new-item" value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Tambah langkah di horizon ini…" className={inputCls} />
+          <button type="submit" disabled={!newItem.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Tambah langkah</button>
+        </form>
+      </section>
+
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+        {/* Review mingguan */}
+        <section aria-label="Review mingguan" className={`${cardCls} p-5 sm:p-7`}>
+          <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Review mingguan</h2>
+          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">Lima pertanyaan, jawab seperlunya. Tersimpan lokal dan ikut backup, tidak dibagikan ke mana pun.</p>
+          <div className="mt-4 space-y-3">
+            {REVIEW_PROMPTS.map((p) => (
+              <div key={p.key}>
+                <label htmlFor={`review-${p.key}`} className="text-[13.5px] font-medium text-[#3B2A63]">{p.label}</label>
+                <textarea
+                  id={`review-${p.key}`} rows={2} value={review[p.key]}
+                  onChange={(e) => setReview((r) => ({ ...r, [p.key]: e.target.value }))}
+                  className={`${inputCls} mt-1`} placeholder="Tulis singkat saja…"
+                />
+              </div>
+            ))}
+          </div>
+          <button className={`${btnPrimary} mt-4`} disabled={!review.worked.trim() && !review.focus.trim()} onClick={saveReview}>
+            Simpan review
+          </button>
+
+          {(state.reviews ?? []).length > 0 && (
+            <ul className="mt-6 space-y-3 border-t border-[#231637]/[0.07] pt-5">
+              {(state.reviews ?? []).map((r) => (
+                <li key={r.id} className="rounded-[12px] bg-[#F7F4FF] p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-[13px] font-medium tabular-nums text-[#675E75]">
+                      {new Date(r.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+                    </p>
+                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#675E75] hover:bg-[#FFE0D2] hover:text-[#9A3412]">
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                  {REVIEW_PROMPTS.filter((p) => r[p.key]?.trim()).map((p) => (
+                    <p key={p.key} className="mt-2 text-[14px] font-light leading-relaxed text-[#241D36]">
+                      <span className="font-medium text-[#3B2A63]">{p.label.replace("?", "")}: </span>{r[p.key]}
+                    </p>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <div className="space-y-4">
+          {/* Kutipan */}
+          <section aria-label="Kutipan" className="relative overflow-hidden rounded-[16px] border border-[#1E0F38]/35 bg-[#1E0F38] p-5 text-white sm:p-7">
+            <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">
+              <QuoteIcon className="h-4 w-4" /> Kutipan pengingat
+            </p>
+            {quote && (
+              <>
+                <blockquote className="mt-4 text-[24px] font-light leading-snug [text-wrap:balance]">“{quote.text}”</blockquote>
+                <p className="mt-2 text-[13.5px] font-light text-[#CFC6E4]">— {quote.author}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  <button className={btnSoft} onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}>Kutipan berikutnya</button>
+                  <button className={btnSoft} aria-pressed={isFav} onClick={() => toggleFavoriteQuote(quote.text)}>
+                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#FF5C47] text-[#FF5C47]" : ""}`} /> {isFav ? "Favorit" : "Jadikan favorit"}
+                  </button>
+                  {quote.id && (
+                    <button className={btnSoft} onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}>
+                      <Trash2 className="h-4 w-4" /> Hapus kutipanku
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+            <form
+              className="mt-6 space-y-2 border-t border-white/15 pt-5"
+              onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); } }}
+            >
+              <label htmlFor="quote-text" className="text-[13.5px] font-medium text-[#E9E3F7]">Tambah kutipan sendiri</label>
+              <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Kalimat yang mau kamu ingat…" className={inputCls} />
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
+                <input id="quote-author" value={quoteAuthor} onChange={(e) => setQuoteAuthor(e.target.value)} placeholder="Sumber / penulis (kosong = catatan sendiri)" className={inputCls} />
+                <button type="submit" disabled={!quoteText.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Simpan</button>
+              </div>
+            </form>
+          </section>
+
+          {/* Refleksi */}
+          <section aria-label="Jurnal refleksi" className={`${cardCls} p-5 sm:p-7`}>
+            <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Jurnal refleksi</h2>
+            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">
+              Catatan refleksi dari Inbox tampil di sini. Pribadi, tersimpan lokal, tidak dibagikan.
+            </p>
+            <form
+              className="mt-4 space-y-2"
+              onSubmit={(e) => { e.preventDefault(); if (reflection.trim()) { addCapture("refleksi", reflection.trim()); setReflection(""); } }}
+            >
+              <label className="sr-only" htmlFor="vision-reflection">Tulis refleksi baru</label>
+              <textarea id="vision-reflection" rows={3} value={reflection} onChange={(e) => setReflection(e.target.value)} placeholder="Hari ini aku belajar…" className={inputCls} />
+              <button type="submit" disabled={!reflection.trim()} className={btnPrimary}><Plus className="h-4 w-4" /> Simpan refleksi</button>
+            </form>
+            {reflections.length === 0 ? (
+              <p className="mt-5 border-t border-[#231637]/[0.07] pt-4 text-[14px] font-light text-[#4A4457]">
+                Belum ada refleksi tercatat. Tulis satu kalimat saja, atau tangkap lewat <Link className="font-medium text-[#5B21B6] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-3 border-t border-[#231637]/[0.07] pt-5">
+                {reflections.map((c) => (
+                  <li key={c.id} className="rounded-[12px] bg-[#F7F4FF] p-4">
+                    <p className="text-[12.5px] font-light tabular-nums text-[#675E75]">
+                      {new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+                    </p>
+                    <p className="mt-1.5 text-[14.5px] font-light leading-relaxed text-[#241D36]">{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};

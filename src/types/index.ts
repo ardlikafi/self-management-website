@@ -179,6 +179,29 @@ export interface IncomeExperiment {
   transactions: IncomeTransaction[];
 }
 
+// Modul 5: refleksi mingguan, kutipan sendiri, dan preferensi profil.
+// Semua opsional agar backup lama tetap valid.
+export interface ReviewEntry {
+  id: string;
+  createdAt: string; // ISO string
+  worked: string;
+  drained: string;
+  followUp: string;
+  drop: string;
+  focus: string;
+}
+
+export interface CustomQuote {
+  id: string;
+  text: string;
+  author: string;
+  createdAt: string;
+}
+
+export interface UserPreferences {
+  displayName?: string;
+}
+
 export interface AppState {
   roadmaps: Record<TimeHorizon, RoadmapTarget>;
   careerTracks: CareerTrack[];
@@ -195,5 +218,10 @@ export interface AppState {
   // Modul 4, opsional agar backup lama tetap valid.
   savedCareerTrackIds?: string[];
   incomeExperiments?: IncomeExperiment[];
+  // Modul 5, opsional agar backup lama tetap valid.
+  reviews?: ReviewEntry[];
+  customQuotes?: CustomQuote[];
+  favoriteQuotes?: string[]; // teks kutipan yang difavoritkan
+  preferences?: UserPreferences;
   lastBackupDate?: string;
 }

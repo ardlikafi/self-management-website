@@ -64,7 +64,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   // Quick navigation pages
   const pageResults = [
     { type: "page" as const, id: "pg-home", title: "Halaman Utama (Overview)", category: "Navigasi", note: "Dashboard & Live Pulse Metrik", url: "/", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-roadmap", title: "Horizon & Target Roadmap", category: "Navigasi", note: "Sprint, Sinta 2, dan Target Karir", url: "/roadmap", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-vision", title: "Vision & Reflection", category: "Navigasi", note: "Lima horizon, refleksi, dan review mingguan", url: "/vision", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-resources", title: "Resources", category: "Navigasi", note: "Kategori belajar dan sumber tersimpan", url: "/resources", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-archive", title: "Archive", category: "Navigasi", note: "Riwayat selesai dan arsip yang bisa dipulihkan", url: "/archive", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-settings", title: "Settings", category: "Navigasi", note: "Preferensi, backup, dan restore data", url: "/settings", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-karir", title: "Career — Jalur & Lamaran", category: "Navigasi", note: "Jalur eksplorasi dan pipeline lamaran", url: "/karir", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-income", title: "Income Lab", category: "Navigasi", note: "Eksperimen penghasilan dan transaksi nyata", url: "/income", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-portal", title: "Discover — Kanal Peluang", category: "Navigasi", note: "Kanal karier, freelance, dan penghasilan online", url: "/discover", isExternal: false, isBookmarked: false },

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useSearchParams } from "react-router-dom";
 import { BookOpen, ExternalLink, Plus, Search, Trash2 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { KNOWLEDGE_CATEGORIES, KNOWLEDGE_SEED, domainOf, type KnowledgeEntry } from "../data/knowledge";
@@ -15,7 +16,11 @@ export const KnowledgePage: React.FC = () => {
   const { state, addKnowledgeSite, deleteKnowledgeSite } = useApp();
   const reduceMotion = useReducedMotion();
   const [query, setQuery] = useState("");
-  const [activeCat, setActiveCat] = useState<KnowledgeCategory | "semua">("semua");
+  const [searchParams] = useSearchParams();
+  const catParam = searchParams.get("cat");
+  const [activeCat, setActiveCat] = useState<KnowledgeCategory | "semua">(
+    KNOWLEDGE_CATEGORIES.some((c) => c.id === catParam) ? (catParam as KnowledgeCategory) : "semua"
+  );
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");

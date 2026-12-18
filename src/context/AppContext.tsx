@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction, ReviewEntry, CustomQuote, UserPreferences } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
@@ -45,6 +45,12 @@ interface AppContextType {
   setPortalPipeline: (portalId: string, status: PortalPipelineStatus | undefined) => void;
   setPortalVerification: (portalId: string, verification: PortalVerification) => void;
 
+  addReview: (review: Omit<ReviewEntry, "id" | "createdAt">) => void;
+  deleteReview: (reviewId: string) => void;
+  addCustomQuote: (quote: Omit<CustomQuote, "id" | "createdAt">) => void;
+  deleteCustomQuote: (quoteId: string) => void;
+  toggleFavoriteQuote: (text: string) => void;
+  updatePreferences: (patch: UserPreferences) => void;
   exportBackupJson: () => void;
   importBackupJson: (jsonString: string) => boolean;
   resetToDefaults: () => void;
@@ -69,6 +75,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
           savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
           incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+          customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
+          favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
+          preferences: parsed.preferences && typeof parsed.preferences === "object" ? parsed.preferences : {},
         };
       }
     } catch (e) {
@@ -502,6 +512,44 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
+  const addReview: AppContextType["addReview"] = (review) => {
+    if (!review.worked.trim() && !review.focus.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      reviews: [{ ...review, id: "review-" + Date.now(), createdAt: new Date().toISOString() }, ...(prev.reviews ?? [])],
+    }));
+  };
+
+  const deleteReview = (reviewId: string) => {
+    setState((prev) => ({ ...prev, reviews: (prev.reviews ?? []).filter((r) => r.id !== reviewId) }));
+  };
+
+  const addCustomQuote: AppContextType["addCustomQuote"] = (quote) => {
+    if (!quote.text.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      customQuotes: [
+        { text: quote.text.trim(), author: quote.author.trim() || "Catatan sendiri", id: "quote-" + Date.now(), createdAt: new Date().toISOString() },
+        ...(prev.customQuotes ?? []),
+      ],
+    }));
+  };
+
+  const deleteCustomQuote = (quoteId: string) => {
+    setState((prev) => ({ ...prev, customQuotes: (prev.customQuotes ?? []).filter((q) => q.id !== quoteId) }));
+  };
+
+  const toggleFavoriteQuote = (text: string) => {
+    setState((prev) => {
+      const favs = prev.favoriteQuotes ?? [];
+      return { ...prev, favoriteQuotes: favs.includes(text) ? favs.filter((t) => t !== text) : [...favs, text] };
+    });
+  };
+
+  const updatePreferences: AppContextType["updatePreferences"] = (patch) => {
+    setState((prev) => ({ ...prev, preferences: { ...(prev.preferences ?? {}), ...patch } }));
+  };
+
   const exportBackupJson = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
     const downloadAnchor = document.createElement("a");
@@ -510,6 +558,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
+    setState((prev) => ({ ...prev, lastBackupDate: new Date().toISOString() }));
   };
 
   const importBackupJson = (jsonString: string): boolean => {
@@ -524,6 +573,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
           savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
           incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+          customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
+          favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
+          preferences: parsed.preferences && typeof parsed.preferences === "object" ? parsed.preferences : {},
           lastBackupDate: new Date().toISOString(),
         });
         return true;
@@ -579,6 +632,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         convertCaptureToTask,
         setPortalPipeline,
         setPortalVerification,
+        addReview,
+        deleteReview,
+        addCustomQuote,
+        deleteCustomQuote,
+        toggleFavoriteQuote,
+        updatePreferences,
         exportBackupJson,
         importBackupJson,
         resetToDefaults,

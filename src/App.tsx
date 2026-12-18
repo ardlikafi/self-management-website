@@ -7,7 +7,10 @@ import { MoodProvider } from "./components/home/LivingWorkspace";
 import { CommandPalette } from "./components/CommandPalette";
 
 import { HomePage } from "./pages/HomePage";
-import { RoadmapPage } from "./pages/RoadmapPage";
+import { VisionPage } from "./pages/VisionPage";
+import { ResourcesPage } from "./pages/ResourcesPage";
+import { SettingsPage } from "./pages/SettingsPage";
+import { ArchivePage } from "./pages/ArchivePage";
 import { CareerPage } from "./pages/CareerPage";
 import { DiscoverPage } from "./pages/DiscoverPage";
 import { InboxPage } from "./pages/InboxPage";
@@ -37,7 +40,11 @@ const AnimatedRoutes: React.FC = () => {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/vision" element={<VisionPage />} />
+        <Route path="/roadmap" element={<VisionPage />} />
+        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/archive" element={<ArchivePage />} />
         <Route path="/karir" element={<CareerPage />} />
         <Route path="/career" element={<CareerPage />} />
         <Route path="/income" element={<IncomePage />} />

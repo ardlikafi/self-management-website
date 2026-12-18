@@ -13,7 +13,9 @@ import {
   Inbox,
   Layers,
   Leaf,
+  Library,
   MoreHorizontal,
+  Settings2,
   RefreshCw,
   Search,
   Upload,
@@ -54,11 +56,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
     { to: "/projects", label: "Projects", icon: Layers },
     { to: "/income", label: "Income Lab", icon: Wallet },
     { to: "/karir", label: "Career", icon: Briefcase },
-    { to: "/roadmap", label: "Vision & Reflection", icon: Leaf },
+    { to: "/vision", label: "Vision & Reflection", icon: Leaf },
   ];
   const subNav: NavItem[] = [
     { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
     { to: "/knowledge", label: "Knowledge Corner", icon: BookOpen },
+    { to: "/resources", label: "Resources", icon: Library },
+    { to: "/archive", label: "Archive", icon: Archive },
+    { to: "/settings", label: "Settings", icon: Settings2 },
   ];
 
   const handleImport = () => {
@@ -154,13 +159,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
 
         <nav className="space-y-0.5 px-3.5" aria-label="Navigasi pendukung">
           {renderNav(subNav, "sidebar-sub-active")}
-          <button
-            onClick={() => setBackupOpen(true)}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-[13.5px] font-semibold text-lavender-100/75 transition-colors hover:bg-white/[0.07] hover:text-white"
-          >
-            <Archive className="h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
-            Archive &amp; Backup
-          </button>
         </nav>
 
         <div className="mt-auto px-4 pb-4 pt-4">
@@ -174,7 +172,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
               A
             </span>
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[13.5px] font-bold">Ardli Kafi</span>
+              <span className="block truncate text-[13.5px] font-bold">{state.preferences?.displayName || "Ardli Kafi"}</span>
               <span className="block whitespace-nowrap text-[10.5px] text-lavender-300">Personal Space</span>
             </span>
             <button
@@ -266,7 +264,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             { to: "/knowledge", label: "Knowledge Corner", icon: BookOpen, badge: 0 },
             { to: "/income", label: "Income Lab", icon: Wallet, badge: 0 },
             { to: "/karir", label: "Career", icon: Briefcase, badge: 0 },
-            { to: "/roadmap", label: "Vision & Reflection", icon: Leaf, badge: 0 },
+            { to: "/vision", label: "Vision & Reflection", icon: Leaf, badge: 0 },
+            { to: "/resources", label: "Resources", icon: Library, badge: 0 },
+            { to: "/archive", label: "Archive", icon: Archive, badge: 0 },
+            { to: "/settings", label: "Settings", icon: Settings2, badge: 0 },
           ].map((item) => (
             <Link
               key={item.label}
@@ -290,8 +291,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             }}
             className="col-span-2 flex min-h-14 items-center gap-2.5 rounded-2xl bg-plum-900 px-4 py-3 text-left text-sm font-bold text-white"
           >
-            <Archive className="h-5 w-5 shrink-0" strokeWidth={1.9} />
-            Archive &amp; Backup
+            <DatabaseBackup className="h-5 w-5 shrink-0" strokeWidth={1.9} />
+            Backup &amp; Restore
           </button>
         </nav>
       </Modal>
