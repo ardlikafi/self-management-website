@@ -130,23 +130,7 @@ export const HomePage: React.FC = () => {
 
         {/* ===== Hybrid hero ===== */}
         <section className="relative mt-6 grid items-start gap-10 xl:mt-4 xl:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] xl:gap-7">
-          <motion.div
-            aria-hidden
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute left-[22%] top-[72px] z-0 hidden w-[310px] opacity-90 xl:block"
-          >
-            <img
-              src="/assets/opportunity-os/hero-creator.webp"
-              alt=""
-              width={440}
-              height={293}
-              loading="eager"
-              decoding="async"
-              className="w-full object-contain drop-shadow-[0_24px_36px_rgba(92,53,190,0.25)] [mask-image:radial-gradient(ellipse_92%_92%_at_50%_50%,black_72%,transparent_100%)]"
-            />
-          </motion.div>
+
 
           <div className="relative z-10 min-w-0 xl:pr-8">
             <motion.h1
@@ -171,18 +155,35 @@ export const HomePage: React.FC = () => {
                     strokeLinecap="round"
                   />
                 </svg>
-              </span>{" "}
-              today?
+              </span>
               <SparkleMarks className="mb-8 ml-2 inline-block h-7 w-10 align-middle" />
             </motion.h1>
 
             <motion.p
               {...fadeUp(0.14)}
-              className="mt-5 max-w-[335px] text-[15px] leading-relaxed text-ink-muted"
+              className="mt-5 max-w-[460px] text-[15px] leading-relaxed text-ink-muted"
             >
               Aku bantu merapikan prioritas, mencatat ide, dan menyiapkan langkah berikutnya—agar
               urusan kerja dan rencana pribadimu tidak menumpuk di kepala.
             </motion.p>
+
+            <motion.div
+              aria-hidden
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-3 hidden h-[170px] items-center justify-center xl:flex"
+            >
+              <img
+                src="/assets/opportunity-os/hero-creator.webp"
+                alt=""
+                width={440}
+                height={293}
+                loading="eager"
+                decoding="async"
+                className="h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(92,53,190,0.18)]"
+              />
+            </motion.div>
 
             <motion.div {...fadeUp(0.24)} className="mt-6 max-w-[500px]">
               <QuoteRotator />
