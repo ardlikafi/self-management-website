@@ -93,10 +93,21 @@ export interface ActiveOpsState {
   applications: JobApplication[];
 }
 
+export type CaptureKind = "ide" | "tugas" | "peluang" | "refleksi";
+
+export interface CaptureItem {
+  id: string;
+  kind: CaptureKind;
+  text: string;
+  createdAt: string; // ISO string
+}
+
 export interface AppState {
   roadmaps: Record<TimeHorizon, RoadmapTarget>;
   careerTracks: CareerTrack[];
   portals: JobPortal[];
   activeOps: ActiveOpsState;
+  // Optional so backups/localStorage from before Phase 1 stay valid.
+  captures?: CaptureItem[];
   lastBackupDate?: string;
 }

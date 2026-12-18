@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
@@ -23,6 +23,9 @@ interface AppContextType {
   updateApplicationStatus: (id: string, status: ApplicationStatus) => void;
   deleteApplication: (id: string) => void;
 
+  addCapture: (kind: CaptureKind, text: string) => void;
+  deleteCapture: (captureId: string) => void;
+
   exportBackupJson: () => void;
   importBackupJson: (jsonString: string) => boolean;
   resetToDefaults: () => void;
@@ -42,6 +45,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ...parsed,
           roadmaps: { ...initialData.roadmaps, ...(parsed.roadmaps || {}) },
           activeOps: { ...initialData.activeOps, ...(parsed.activeOps || {}) },
+          captures: Array.isArray(parsed.captures) ? parsed.captures : [],
         };
       }
     } catch (e) {
@@ -243,6 +247,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
+  const addCapture = (kind: CaptureKind, text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setState((prev) => ({
+      ...prev,
+      captures: [
+        {
+          id: "capture-" + Date.now(),
+          kind,
+          text: trimmed,
+          createdAt: new Date().toISOString(),
+        },
+        ...(prev.captures ?? []),
+      ],
+    }));
+  };
+
+  const deleteCapture = (captureId: string) => {
+    setState((prev) => ({
+      ...prev,
+      captures: (prev.captures ?? []).filter((c) => c.id !== captureId),
+    }));
+  };
+
   const exportBackupJson = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
     const downloadAnchor = document.createElement("a");
@@ -260,6 +288,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setState({
           ...initialData,
           ...parsed,
+          captures: Array.isArray(parsed.captures) ? parsed.captures : [],
           lastBackupDate: new Date().toISOString(),
         });
         return true;
@@ -294,6 +323,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addApplication,
         updateApplicationStatus,
         deleteApplication,
+        addCapture,
+        deleteCapture,
         exportBackupJson,
         importBackupJson,
         resetToDefaults,

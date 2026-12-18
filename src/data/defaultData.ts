@@ -762,5 +762,6 @@ export const initialData: AppState = {
       },
     ],
   },
+  captures: [],
   lastBackupDate: new Date().toISOString(),
 };

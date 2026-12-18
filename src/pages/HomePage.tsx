@@ -1,285 +1,249 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { TechText } from "../components/ui/TechText";
-import { EditorialImagePlaceholder } from "../components/ui/EditorialImagePlaceholder";
-import { useApp } from "../context/AppContext";
+import React, { useEffect, useMemo } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  TextReveal,
-  ParallaxFrame,
-  StaggerContainer,
-  StaggerItem,
-  PageTransition,
-} from "../components/motion/ScrollMotion";
-import { Target, Compass, Globe, Briefcase, ArrowRight, ArrowUpRight } from "lucide-react";
+  ArrowRight,
+  Bell,
+  CalendarDays,
+  Compass,
+  Gift,
+  Play,
+  Plus,
+  Search,
+  Sun,
+  Zap,
+} from "lucide-react";
+import { useApp } from "../context/AppContext";
+import { QuoteRotator } from "../components/home/QuoteRotator";
+import { OpportunityCarousel } from "../components/home/OpportunityCarousel";
+import { BentoGrid } from "../components/home/BentoGrid";
+import { HeroCharacter, SparkleMarks } from "../components/home/artwork";
+
+function greetingForHour(hour: number): string {
+  if (hour < 11) return "Pagi yang produktif";
+  if (hour < 15) return "Siang yang produktif";
+  if (hour < 19) return "Sore yang produktif";
+  return "Malam yang produktif";
+}
+
+function scrollToId(id: string, focusSelector?: string) {
+  const el = document.getElementById(id);
+  el?.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (focusSelector) {
+    window.setTimeout(
+      () => el?.querySelector<HTMLElement>(focusSelector)?.focus({ preventScroll: true }),
+      450
+    );
+  }
+}
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 export const HomePage: React.FC = () => {
   const { state } = useApp();
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
 
-  const totalTasks = Object.values(state.roadmaps).reduce(
-    (acc, r) => acc + r.checklist.length,
-    0
-  );
-  const completedTasks = Object.values(state.roadmaps).reduce(
-    (acc, r) => acc + r.checklist.filter((c) => c.completed).length,
-    0
-  );
-  const bookmarkedPortals = state.portals.filter((p) => p.isBookmarked).length;
-  const loggedApplications = state.activeOps.applications.length;
+  const now = useMemo(() => new Date(), []);
+  const greeting = greetingForHour(now.getHours());
+  const dateLabel = now.toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+  const captureCount = state.captures?.length ?? 0;
+  const savedCount = state.portals.filter((p) => p.isBookmarked).length;
+
+  useEffect(() => {
+    if (location.hash === "#quick-capture") {
+      const timer = window.setTimeout(() => scrollToId("quick-capture", "input"), 350);
+      return () => window.clearTimeout(timer);
+    }
+  }, [location.hash]);
 
   return (
-    <PageTransition>
-      <div className="bg-white">
-        {/* ================= HERO SECTION ================= */}
-        <section className="relative pt-16 sm:pt-24 pb-20 border-b border-[#E5E2DC] overflow-hidden">
-          {/* Subtle architectural hairline grid background */}
-          <div className="absolute inset-0 bg-architect-grid pointer-events-none opacity-60" />
-
-          <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-            {/* TechText Eyebrow floating cleanly */}
-            <div className="mb-6">
-              <TechText text="ARDLI KAFI" />
-            </div>
-
-            {/* Masked Editorial Headline */}
-            <TextReveal as="h1" className="max-w-4xl mx-auto">
-              <h1 className="font-serif font-normal text-4xl sm:text-6xl md:text-7xl text-[#111111] leading-[1.06] tracking-tight">
-                Ruang Kendali Karir, Target &amp; Peluang.
-              </h1>
-            </TextReveal>
-
-            {/* Subtitle */}
-            <p className="mt-6 text-[#57575F] font-sans text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              D4 Informatika Semester 7 · Top 1 Fasil Google Cloud Arcade x Dicoding 2026 · Asah x Dicoding.
-            </p>
-
-            {/* 2 Crisp CTA Buttons */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/roadmap"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[4px] bg-[#111111] text-white font-sans text-sm font-semibold hover:bg-neutral-800 transition-all shadow-sm hover:shadow-ambient hover:-translate-y-0.5"
-              >
-                <span>Buka Roadmap</span>
-                <ArrowRight strokeWidth={2} className="w-4 h-4 text-[#EA580C]" />
-              </Link>
-
-              <Link
-                to="/portal"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[4px] bg-white border border-[#DFDCD5] text-[#111111] font-sans text-sm font-semibold hover:border-[#111111] transition-all shadow-xs hover:-translate-y-0.5"
-              >
-                <span>Jelajahi Portal Loker</span>
-                <ArrowUpRight strokeWidth={2} className="w-4 h-4 text-[#57575F]" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SCROLL-LINKED PARALLAX SHOWCASE ================= */}
-        <section className="py-20 bg-[#F5F3EF] border-b border-[#E5E2DC]">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-8">
-              <span className="text-xs uppercase tracking-wider text-[#EA580C] font-sans font-semibold">
-                Sistem Terpadu
-              </span>
-              <h2 className="font-serif font-normal text-2xl sm:text-4xl text-[#111111] mt-1">
-                Visual Showcase &amp; Stage Eksekutif
-              </h2>
-            </div>
-
-            <ParallaxFrame className="rounded-[4px] shadow-lift border border-[#E5E2DC]">
-              <EditorialImagePlaceholder
-                aspectRatio="16:9"
-                label="[ HERO VISUAL PLACEHOLDER — 16:9 · EXECUTIVE DASHBOARD STAGE ]"
-                className="bg-white"
-              />
-            </ParallaxFrame>
-          </div>
-        </section>
-
-        {/* ================= LIVE PULSE STATS STRIP ================= */}
-        <section className="py-16 border-b border-[#E5E2DC] bg-white">
-          <div className="max-w-6xl mx-auto px-6">
-            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {/* Stat 1 */}
-              <StaggerItem>
-                <Link
-                  to="/roadmap"
-                  className="block p-6 rounded-[4px] border border-[#E5E2DC] bg-white hover:border-[#111111]/30 hover:shadow-ambient transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs uppercase tracking-wider text-[#57575F] font-sans font-semibold">
-                      Target Selesai
-                    </span>
-                    <Target strokeWidth={1.5} className="w-4 h-4 text-[#EA580C]" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#111111] font-sans">
-                    {completedTasks} <span className="text-sm font-normal text-[#82828C]">/ {totalTasks} item</span>
-                  </div>
-                  <div className="mt-3 text-xs text-[#57575F] flex items-center gap-1 group-hover:text-[#111111]">
-                    <span>Kelola Roadmap Horizon</span>
-                    <ArrowRight strokeWidth={1.5} className="w-3 h-3 text-[#EA580C]" />
-                  </div>
-                </Link>
-              </StaggerItem>
-
-              {/* Stat 2 */}
-              <StaggerItem>
-                <Link
-                  to="/portal"
-                  className="block p-6 rounded-[4px] border border-[#E5E2DC] bg-white hover:border-[#111111]/30 hover:shadow-ambient transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs uppercase tracking-wider text-[#57575F] font-sans font-semibold">
-                      Portal Difavoritkan
-                    </span>
-                    <Globe strokeWidth={1.5} className="w-4 h-4 text-[#EA580C]" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#111111] font-sans">
-                    {bookmarkedPortals} <span className="text-sm font-normal text-[#82828C]">/ {state.portals.length} kanal</span>
-                  </div>
-                  <div className="mt-3 text-xs text-[#57575F] flex items-center gap-1 group-hover:text-[#111111]">
-                    <span>Buka Direktori Loker</span>
-                    <ArrowRight strokeWidth={1.5} className="w-3 h-3 text-[#EA580C]" />
-                  </div>
-                </Link>
-              </StaggerItem>
-
-              {/* Stat 3 */}
-              <StaggerItem>
-                <Link
-                  to="/ops"
-                  className="block p-6 rounded-[4px] border border-[#E5E2DC] bg-white hover:border-[#111111]/30 hover:shadow-ambient transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs uppercase tracking-wider text-[#57575F] font-sans font-semibold">
-                      Lamaran &amp; Bids Aktif
-                    </span>
-                    <Briefcase strokeWidth={1.5} className="w-4 h-4 text-[#EA580C]" />
-                  </div>
-                  <div className="text-3xl font-bold text-[#111111] font-sans">
-                    {loggedApplications} <span className="text-sm font-normal text-[#82828C]">pipeline</span>
-                  </div>
-                  <div className="mt-3 text-xs text-[#57575F] flex items-center gap-1 group-hover:text-[#111111]">
-                    <span>Pantau Active Ops</span>
-                    <ArrowRight strokeWidth={1.5} className="w-3 h-3 text-[#EA580C]" />
-                  </div>
-                </Link>
-              </StaggerItem>
-            </StaggerContainer>
-          </div>
-        </section>
-
-        {/* ================= QUICK BENTO PREVIEWS ================= */}
-        <section className="py-24 max-w-6xl mx-auto px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div>
-              <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#EA580C] font-sans font-semibold mb-2">
-                <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
-                <span>Modul Navigasi Utama</span>
-              </div>
-              <h2 className="font-serif font-normal text-3xl sm:text-5xl text-[#111111]">
-                Empat Pilar Strategis
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#57575F] font-sans max-w-md">
-              Pilih pilar di bawah untuk langsung menuju ke halaman kerja spesifik.
-            </p>
-          </div>
-
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Bento 1: Roadmap */}
-            <StaggerItem>
-              <Link
-                to="/roadmap"
-                className="group block p-8 rounded-[4px] border border-[#E5E2DC] bg-white hover:shadow-ambient hover:border-[#111111]/30 transition-all"
-              >
-                <EditorialImagePlaceholder
-                  aspectRatio="16:7"
-                  label="[ ROADMAP HORIZON — 16:7 ]"
-                  className="mb-6"
-                />
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-serif font-normal text-2xl sm:text-3xl text-[#111111] group-hover:text-[#EA580C] transition-colors">
-                    01. Horizon &amp; Target Roadmap
-                  </h3>
-                  <ArrowRight strokeWidth={2} className="w-5 h-5 text-neutral-400 group-hover:text-[#111111] group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-sm text-[#57575F] leading-relaxed font-sans">
-                  Target Mingguan, Sinta 2, kelulusan D4 tepat waktu, penetrasi korporat Jatim (JIIPE, Freeport, Interbat, Japfa), hingga visi kemandirian karir.
-                </p>
-              </Link>
-            </StaggerItem>
-
-            {/* Bento 2: Karir */}
-            <StaggerItem>
-              <Link
-                to="/karir"
-                className="group block p-8 rounded-[4px] border border-[#E5E2DC] bg-white hover:shadow-ambient hover:border-[#111111]/30 transition-all"
-              >
-                <EditorialImagePlaceholder
-                  aspectRatio="16:7"
-                  label="[ PLAYBOOK KARIR — 16:7 ]"
-                  className="mb-6"
-                />
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-serif font-normal text-2xl sm:text-3xl text-[#111111] group-hover:text-[#EA580C] transition-colors">
-                    02. Rekomendasi Jalur Karir
-                  </h3>
-                  <ArrowRight strokeWidth={2} className="w-5 h-5 text-neutral-400 group-hover:text-[#111111] group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-sm text-[#57575F] leading-relaxed font-sans">
-                  8 Jalur terkurasi dari Corporate Industri, High-Value Freelance Chrome Extension, AI Code Trainer, hingga Tech Community Manager.
-                </p>
-              </Link>
-            </StaggerItem>
-
-            {/* Bento 3: Portal */}
-            <StaggerItem>
-              <Link
-                to="/portal"
-                className="group block p-8 rounded-[4px] border border-[#E5E2DC] bg-white hover:shadow-ambient hover:border-[#111111]/30 transition-all"
-              >
-                <EditorialImagePlaceholder
-                  aspectRatio="16:7"
-                  label="[ DIREKTORI PORTAL — 16:7 ]"
-                  className="mb-6"
-                />
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-serif font-normal text-2xl sm:text-3xl text-[#111111] group-hover:text-[#EA580C] transition-colors">
-                    03. Direktori Portal Pencari Kerja
-                  </h3>
-                  <ArrowRight strokeWidth={2} className="w-5 h-5 text-neutral-400 group-hover:text-[#111111] group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-sm text-[#57575F] leading-relaxed font-sans">
-                  26+ Kanal rekrutmen terverifikasi: JobStreet, LinkedIn, JIIPE, Freeport, SAC ITS, PENS, Upwork, Outlier, Dicoding, dan lainnya.
-                </p>
-              </Link>
-            </StaggerItem>
-
-            {/* Bento 4: Active Ops */}
-            <StaggerItem>
-              <Link
-                to="/ops"
-                className="group block p-8 rounded-[4px] border border-[#E5E2DC] bg-white hover:shadow-ambient hover:border-[#111111]/30 transition-all"
-              >
-                <EditorialImagePlaceholder
-                  aspectRatio="16:7"
-                  label="[ ACTIVE OPS TRACKER — 16:7 ]"
-                  className="mb-6"
-                />
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-serif font-normal text-2xl sm:text-3xl text-[#111111] group-hover:text-[#EA580C] transition-colors">
-                    04. Active Ops &amp; Pipeline Lamaran
-                  </h3>
-                  <ArrowRight strokeWidth={2} className="w-5 h-5 text-neutral-400 group-hover:text-[#111111] group-hover:translate-x-1 transition-all" />
-                </div>
-                <p className="text-sm text-[#57575F] leading-relaxed font-sans">
-                  Pelacakan real-time progress Tugas Akhir, tahapan submit Sinta 2, sisa deliverable freelance klien 20%, dan tabel lamaran.
-                </p>
-              </Link>
-            </StaggerItem>
-          </StaggerContainer>
-        </section>
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -14 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="relative"
+    >
+      {/* ambient lavender wash */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-32 right-[6%] h-80 w-80 rounded-full bg-lavender-200/60 blur-3xl" />
+        <div className="absolute left-[30%] top-[380px] h-64 w-64 rounded-full bg-peach/50 blur-3xl" />
+        <div className="absolute bottom-32 left-[2%] h-64 w-64 rounded-full bg-mint-pale/60 blur-3xl" />
       </div>
-    </PageTransition>
+
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 pb-14 pt-5 sm:px-7 lg:pb-16 lg:pt-6 xl:px-9">
+        {/* ===== Top bar ===== */}
+        <header className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <p className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
+            <CalendarDays className="h-[18px] w-[18px] text-ink-muted" strokeWidth={2} />
+            {dateLabel}
+          </p>
+          <span aria-hidden className="hidden h-5 w-px bg-lavender-300 sm:block" />
+          <p className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
+            <Sun className="h-[18px] w-[18px] text-amber-500" strokeWidth={2.2} />
+            {greeting}, Ardli!
+            <span aria-hidden className="text-amber-500">✦</span>
+          </p>
+
+          <div className="ml-auto flex items-center gap-2.5">
+            <button
+              onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
+              className="flex min-h-11 w-[340px] max-w-[52vw] items-center gap-2.5 rounded-full border border-border-hairline bg-white px-4 text-left text-[13px] text-ink-light shadow-card transition-colors hover:border-lavender-300"
+              aria-label="Cari tugas, peluang, proyek, atau catatan"
+            >
+              <Search className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={2.2} />
+              <span className="min-w-0 flex-1 truncate">Cari tugas, peluang, proyek...</span>
+              <kbd className="hidden shrink-0 rounded-md bg-lavender-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-muted sm:block">
+                ⌘ K
+              </kbd>
+            </button>
+            <button
+              onClick={() => scrollToId("quick-capture", "input")}
+              className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border-hairline bg-white text-ink shadow-card transition-transform hover:scale-105"
+              aria-label={`Inbox tangkapan, ${captureCount} item`}
+            >
+              <Bell className="h-5 w-5" strokeWidth={2} />
+              {captureCount > 0 && (
+                <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-coral-strong ring-2 ring-white" aria-hidden />
+              )}
+            </button>
+            <Link
+              to="/roadmap"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border-hairline bg-white text-ink shadow-card transition-transform hover:scale-105"
+              aria-label="Lihat roadmap dan target"
+            >
+              <Gift className="h-5 w-5" strokeWidth={2} />
+            </Link>
+          </div>
+        </header>
+
+        {/* ===== Hybrid hero ===== */}
+        <section className="relative mt-6 grid items-start gap-10 xl:mt-4 xl:grid-cols-[minmax(0,47fr)_minmax(0,53fr)] xl:gap-6">
+          <motion.div
+            aria-hidden
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none absolute left-[25%] top-14 z-0 hidden w-[330px] xl:block"
+          >
+            <HeroCharacter className="w-full drop-shadow-[0_24px_36px_rgba(92,53,190,0.25)]" />
+          </motion.div>
+
+          <div className="relative z-10 min-w-0 xl:pr-8">
+            <motion.h1
+              {...fadeUp(0.05)}
+              className="font-display text-[42px] font-extrabold leading-[1.04] tracking-tight text-plum-900 sm:text-[54px] xl:text-[56px]"
+            >
+              What&rsquo;s worth
+              <br />
+              <span className="relative inline-block italic text-brand">
+                chasing
+                <svg
+                  aria-hidden
+                  viewBox="0 0 220 14"
+                  className="absolute -bottom-2 left-0 w-full"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M4 10 C 60 2, 160 2, 216 8"
+                    stroke="#F9734F"
+                    strokeWidth="6"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{" "}
+              today?
+              <SparkleMarks className="mb-8 ml-2 inline-block h-7 w-10 align-middle" />
+            </motion.h1>
+
+            <motion.p
+              {...fadeUp(0.14)}
+              className="mt-5 max-w-[335px] text-[15px] leading-relaxed text-ink-muted"
+            >
+              Kelola ide, eksekusi rencana, temukan peluang, dan bangun versi terbaik dirimu, satu
+              langkah demi satu.
+            </motion.p>
+
+            <motion.div {...fadeUp(0.24)} className="mt-6 max-w-[500px]">
+              <QuoteRotator />
+            </motion.div>
+
+            <motion.div {...fadeUp(0.34)} className="mt-6 flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => scrollToId("quick-capture", "input")}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#A855F7] whitespace-nowrap px-4 font-display text-[13px] font-bold text-white shadow-pop transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <Plus className="h-4.5 w-4.5 h-[18px] w-[18px]" strokeWidth={2.6} />
+                Capture Ide
+              </button>
+              <Link
+                to="/portal"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
+              >
+                <Compass className="h-[18px] w-[18px]" strokeWidth={2.1} />
+                Jelajahi Peluang
+              </Link>
+              <button
+                onClick={() => scrollToId("today-focus")}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
+              >
+                <Play className="h-4 w-4 fill-current" strokeWidth={2.2} />
+                Lanjutkan Fokus
+              </button>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 min-w-0 xl:pl-16"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 font-display text-[22px] font-extrabold tracking-tight text-plum-900">
+                  <Zap className="h-5 w-5 fill-amber-400 text-amber-500" strokeWidth={1.8} />
+                  Opportunity Spotlight
+                </h2>
+                <p className="mt-0.5 text-[13px] text-ink-muted">
+                  {savedCount} kanal tersimpan yang bisa kamu eksplorasi hari ini.
+                </p>
+              </div>
+              <Link
+                to="/portal"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] font-bold text-brand transition-colors hover:bg-lavender-50"
+              >
+                Lihat Semua
+                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+            </div>
+            <div className="mt-2">
+              <OpportunityCarousel />
+            </div>
+          </motion.div>
+        </section>
+
+        {/* ===== Bento ===== */}
+        <section className="relative z-10 mt-8" aria-label="Ruang kerja">
+          <BentoGrid />
+        </section>
+
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-lavender-200/70 pt-5 text-[12px] font-semibold text-ink-light">
+          <span>LifeOS · Creative Opportunity OS · Ardli Kafi</span>
+          <span>Data tersimpan di browser ini dan ikut ter-backup lewat menu Archive &amp; Backup.</span>
+        </footer>
+      </div>
+    </motion.div>
   );
 };

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { AppProvider } from "./context/AppContext";
-import { Navbar } from "./components/Navbar";
-import { Footer } from "./components/Footer";
+import { Sidebar } from "./components/layout/Sidebar";
 import { CommandPalette } from "./components/CommandPalette";
 
 import { HomePage } from "./pages/HomePage";
@@ -12,13 +11,15 @@ import { CareerPage } from "./pages/CareerPage";
 import { PortalPage } from "./pages/PortalPage";
 import { ActiveOpsPage } from "./pages/ActiveOpsPage";
 
-// Scroll to top on route change
+// Scroll to top on route change (unless an in-page anchor was requested)
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, [pathname, hash]);
 
   return null;
 }
@@ -46,28 +47,34 @@ export const AppContent: React.FC = () => {
   // Global keyboard shortcut (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
       }
     };
+    const openPalette = () => setIsCommandPaletteOpen(true);
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("open-command-palette", openPalette);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("open-command-palette", openPalette);
+    };
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] selection:bg-[#EA580C]/15 selection:text-[#EA580C] font-sans flex flex-col justify-between">
-      <ScrollToTop />
-      <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
-      <main className="flex-1">
-        <AnimatedRoutes />
-      </main>
-      <Footer />
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-      />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-canvas font-sans text-ink">
+        <ScrollToTop />
+        <Sidebar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
+        <main className="pt-16 pb-28 lg:pt-0 lg:pb-0 lg:pl-[232px]">
+          <AnimatedRoutes />
+        </main>
+        <CommandPalette
+          isOpen={isCommandPaletteOpen}
+          onClose={() => setIsCommandPaletteOpen(false)}
+        />
+      </div>
+    </MotionConfig>
   );
 };
 
