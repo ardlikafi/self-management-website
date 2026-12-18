@@ -154,14 +154,14 @@ export const IncomePage: React.FC = () => {
         transition={{ duration: 0.4 }}
         className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
         <div className="grid sm:grid-cols-[1.25fr_1fr]">
           <div className="p-6 sm:p-9">
-            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">
+            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#C5ACF9]">
               <FlaskConical className="h-4 w-4" /> Income Lab · Eksperimen Penghasilan
             </p>
             <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-tight [text-wrap:balance] sm:text-[50px]">
-              Bangun penghasilan, <span className="text-[#FF5C47]">satu eksperimen</span>{" "}
+              Bangun penghasilan, <span className="text-[#874BEC]">satu eksperimen</span>{" "}
               <span className="font-light text-[#D8D0EC]">sekali jalan.</span>
             </h1>
             <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#E9E3F7]">
@@ -210,7 +210,7 @@ export const IncomePage: React.FC = () => {
       </section>
       {totals.txCount === 0 && (
         <p className="mt-3 flex items-start gap-2 rounded-xl border border-black/[0.07] bg-white px-4 py-3 text-[13.5px] font-light leading-relaxed text-[#4A4258]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#F9734F]" aria-hidden="true" />
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#874BEC]" aria-hidden="true" />
           <span>
             Belum ada transaksi yang dicatat, jadi semua ringkasan di atas memang nol.
             Catat hanya uang yang benar-benar masuk, biaya yang benar-benar keluar, dan pending secara terpisah.
@@ -467,7 +467,7 @@ export const IncomePage: React.FC = () => {
                           <button
                             onClick={() => deleteIncomeTransaction(exp.id, t.id)}
                             aria-label={`Hapus transaksi ${rp(t.amount)}`}
-                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -540,7 +540,7 @@ export const IncomePage: React.FC = () => {
                     <button
                       onClick={() => { if (window.confirm(`Hapus eksperimen ${exp.title} beserta transaksinya?`)) deleteIncomeExperiment(exp.id); }}
                       aria-label={`Hapus eksperimen ${exp.title}`}
-                      className="ml-auto grid h-11 w-11 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                      className="ml-auto grid h-11 w-11 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

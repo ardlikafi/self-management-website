@@ -87,7 +87,7 @@ const FocusTimer: React.FC<{
         <div className="relative h-36 w-36 shrink-0">
           <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" role="progressbar" aria-valuenow={Math.round((1 - frac) * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Progres timer fokus">
             <circle cx="64" cy="64" r={R} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="10" />
-            <circle cx="64" cy="64" r={R} fill="none" stroke={finished ? "#4ADE80" : "#FF927C"} strokeWidth="10" strokeLinecap="round"
+            <circle cx="64" cy="64" r={R} fill="none" stroke={finished ? "#4ADE80" : "#A87FEE"} strokeWidth="10" strokeLinecap="round"
               strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - frac)}
               style={{ transition: reduceMotion ? "none" : "stroke-dashoffset 0.3s linear" }} />
           </svg>

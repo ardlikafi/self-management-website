@@ -97,19 +97,18 @@ export const CareerPage: React.FC = () => {
         transition={{ duration: 0.4 }}
         className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
         <div className="grid sm:grid-cols-[1.25fr_1fr]">
           <div className="p-6 sm:p-9">
-            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">
-              <Briefcase className="h-4 w-4" /> Career · Jalur &amp; Lamaran
+            <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.07em] text-lavender-300">
+              <Briefcase className="h-4 w-4" /> KARIER · JALUR &amp; LAMARAN
             </p>
             <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-tight [text-wrap:balance] sm:text-[50px]">
-              Jalur yang layak <span className="text-[#FF5C47]">dikejar,</span>{" "}
-              <span className="font-light text-[#D8D0EC]">lamaran yang terpantau.</span>
+              Atur langkah kariermu: <span className="text-lavender-300">jelajahi jalur,</span>{" "}
+              <span className="font-medium text-[#D8D0EC]">catat lamaran.</span>
             </h1>
-            <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#E9E3F7]">
-              Delapan jalur eksplorasi dari keunggulanmu, pipeline lamaran yang sudah kamu catat,
-              dan portal yang kamu simpan. Langkah berikutnya selalu terlihat.
+            <p className="mt-3 max-w-[52ch] text-base font-normal leading-relaxed text-[#E9E3F7]">
+              Simpan jalur yang ingin kamu teliti, catat lamaran yang sudah dikirim, lalu tentukan tindak lanjutnya di satu tempat.
             </p>
             <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/15 pt-4 sm:flex sm:flex-wrap">
               {[
@@ -138,7 +137,7 @@ export const CareerPage: React.FC = () => {
       </motion.header>
 
       <p className="mt-4 flex items-start gap-2 rounded-xl border border-black/[0.07] bg-white px-4 py-3 text-[13.5px] font-light leading-relaxed text-[#4A4258]">
-        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#F9734F]" aria-hidden="true" />
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#874BEC]" aria-hidden="true" />
         <span>
           Jalur di bawah adalah <strong className="font-medium text-[#1B1426]">arah eksplorasi, bukan lowongan aktif</strong> dan
           bukan janji penghasilan. Nama perusahaan adalah contoh target untuk diteliti, bukan bukti ada
@@ -209,7 +208,7 @@ export const CareerPage: React.FC = () => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#7038E8]">{track.category}</p>
-                  <span className="shrink-0 rounded-full bg-[#FFF1EC] px-2.5 py-1 text-[11.5px] font-medium text-[#C2410C]">
+                  <span className="shrink-0 rounded-full bg-[#FFF1EC] px-2.5 py-1 text-[11.5px] font-medium text-[#5B21B6]">
                     {track.urgencyLevel === "High" ? "Prioritas tinggi" : track.urgencyLevel === "Strategic" ? "Strategis" : "Menengah"}
                   </span>
                 </div>
@@ -239,7 +238,7 @@ export const CareerPage: React.FC = () => {
                           <ul className="mt-1.5 space-y-1">
                             {track.highlightPortfolio.map((h) => (
                               <li key={h} className="flex gap-2 text-[14px] font-light leading-relaxed text-[#4A4258]">
-                                <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#FF5C47]" aria-hidden="true" />{h}
+                                <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#874BEC]" aria-hidden="true" />{h}
                               </li>
                             ))}
                           </ul>
@@ -397,7 +396,7 @@ export const CareerPage: React.FC = () => {
                   <button
                     onClick={() => { if (window.confirm(`Hapus catatan lamaran ${app.role} di ${app.company}?`)) deleteApplication(app.id); }}
                     aria-label={`Hapus lamaran ${app.role}`}
-                    className="grid h-11 w-11 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#C2410C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                    className="grid h-11 w-11 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

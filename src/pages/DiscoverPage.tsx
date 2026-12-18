@@ -19,6 +19,7 @@ import {
 import { useApp } from "../context/AppContext";
 import type { JobPortal, PortalCategory, PortalPipelineStatus } from "../types";
 import { OpportunityScene, getCategoryTheme } from "../components/home/opportunityScenes";
+import { getOpportunityGuidance } from "../lib/opportunityGuidance";
 
 const CATEGORIES: PortalCategory[] = [
   "Semua",
@@ -30,16 +31,6 @@ const CATEGORIES: PortalCategory[] = [
   "Web3",
   "Underground & Komunitas",
 ];
-
-const CATEGORY_ART: Record<string, { src: string; position: string }> = {
-  "Mainstream Indo": { src: "/assets/opportunity-os/career-growth.webp", position: "50% 38%" },
-  "Corporate Jatim & ATS": { src: "/assets/opportunity-os/career-growth.webp", position: "62% 30%" },
-  "Freelance Lokal": { src: "/assets/opportunity-os/creative-assets.webp", position: "42% 34%" },
-  "Freelance Global": { src: "/assets/opportunity-os/creative-assets.webp", position: "58% 28%" },
-  "AI & Remote Tech": { src: "/assets/opportunity-os/creative-assets.webp", position: "50% 22%" },
-  Web3: { src: "/assets/opportunity-os/income-experiments.webp", position: "56% 30%" },
-  "Underground & Komunitas": { src: "/assets/opportunity-os/income-experiments.webp", position: "44% 36%" },
-};
 
 type View = "semua" | "tersimpan" | "dievaluasi" | "aktif" | "arsip";
 type Sort = "nama" | "terakhir" | "sering";
@@ -86,195 +77,88 @@ const VerificationBadge: React.FC<{ portal: JobPortal }> = ({ portal }) => {
 };
 
 const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ portal, layout }) => {
-  const { togglePortalBookmark, markPortalChecked, setPortalPipeline, setPortalVerification, addChecklistItem } =
-    useApp();
+  const { togglePortalBookmark, markPortalChecked, setPortalPipeline, setPortalVerification, addChecklistItem } = useApp();
   const reduceMotion = useReducedMotion();
-  const [expanded, setExpanded] = useState(false);
+  const [flipped, setFlipped] = useState(false);
   const [taskAdded, setTaskAdded] = useState(false);
   const theme = getCategoryTheme(portal.category);
-  const art = CATEGORY_ART[portal.category];
-
   const openPortal = () => {
     markPortalChecked(portal.id);
     window.open(portal.url, "_blank", "noopener,noreferrer");
   };
-
   const pipelineButtons: { id: PortalPipelineStatus | undefined; label: string }[] = [
-    { id: "dievaluasi", label: "Evaluasi" },
-    { id: "aktif", label: "Jadikan aktif" },
+    { id: "dievaluasi", label: "Tinjau" },
+    { id: "aktif", label: "Mulai jalankan" },
     { id: "arsip", label: "Arsipkan" },
   ];
 
   return (
     <motion.article
       layout={!reduceMotion}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0, rotateY: flipped ? 180 : 0 }}
       exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
-      className={`group overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-border-hairline ${
-        layout === "list" ? "flex" : ""
-      }`}
-      style={{ boxShadow: `0 18px 38px -20px ${theme.glow}, 0 8px 22px -14px rgba(29,15,51,0.35)` }}
-      aria-label={`Kanal peluang: ${portal.name}`}
+      transition={{ duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={reduceMotion || flipped ? undefined : { y: -3 }}
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest("button, a")) return;
+        setFlipped((value) => !value);
+      }}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
+        event.preventDefault();
+        setFlipped((value) => !value);
+      }}
+      className={`perspective-1200 preserve-3d relative rounded-[1.4rem] ${layout === "list" ? "flex" : ""}`}
+      style={{ boxShadow: `0 18px 38px -20px ${theme.glow}, 0 8px 22px -14px rgba(29,15,51,0.25)` }}
+      aria-label={`Kanal peluang ${portal.name}. Klik kartu atau tekan Enter untuk membalik.`}
+      tabIndex={0}
     >
-      <div
-        className={`relative shrink-0 overflow-hidden bg-plum-950 ${
-          layout === "list" ? "w-32 sm:w-44" : "aspect-[16/9]"
-        }`}
-      >
-        <OpportunityScene category={portal.category} className="absolute inset-0 h-full w-full" />
-        {art && (
-          <img
-            src={art.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            style={{ objectPosition: art.position }}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none motion-reduce:transition-none"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-plum-950/55 via-transparent to-plum-950/10" aria-hidden />
-        <span className="absolute left-3 top-3 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-          {portal.category}
-        </span>
-        <button
-          onClick={() => togglePortalBookmark(portal.id)}
-          aria-pressed={portal.isBookmarked}
-          aria-label={portal.isBookmarked ? `Hapus ${portal.name} dari tersimpan` : `Simpan ${portal.name}`}
-          className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full backdrop-blur-md transition-colors ${
-            portal.isBookmarked ? "bg-brand text-white" : "bg-white/25 text-white hover:bg-white/40"
-          }`}
-        >
-          <Bookmark className="h-4 w-4" fill={portal.isBookmarked ? "currentColor" : "none"} />
-        </button>
-        {portal.pipelineStatus && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-plum-950/60 px-2.5 py-1 text-[11px] font-bold capitalize text-white backdrop-blur-md">
-            {portal.pipelineStatus}
-          </span>
-        )}
+      <div aria-hidden={flipped} ref={(node) => node?.toggleAttribute("inert", flipped)} className={`backface-hidden overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-border-hairline ${layout === "list" ? "flex w-full" : ""}`}>
+        <div className={`group relative shrink-0 overflow-hidden bg-plum-950 ${layout === "list" ? "w-32 sm:w-44" : "aspect-[16/9]"}`}>
+          <OpportunityScene category={portal.category} className="absolute inset-0 h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-t from-plum-950/60 via-transparent to-plum-950/15" aria-hidden />
+          <span className="absolute left-3 top-3 rounded-full bg-plum-950/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{portal.category}</span>
+          <button onClick={() => togglePortalBookmark(portal.id)} aria-pressed={portal.isBookmarked} aria-label={portal.isBookmarked ? `Hapus ${portal.name} dari tersimpan` : `Simpan ${portal.name}`} className={`absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full backdrop-blur transition-colors ${portal.isBookmarked ? "bg-brand text-white" : "bg-plum-950/55 text-white hover:bg-brand"}`}>
+            <Bookmark className="h-4 w-4" fill={portal.isBookmarked ? "currentColor" : "none"} />
+          </button>
+          {portal.pipelineStatus && <span className="absolute bottom-3 left-3 rounded-full bg-plum-950/65 px-2.5 py-1 text-[11px] font-semibold capitalize text-white backdrop-blur">{portal.pipelineStatus}</span>}
+        </div>
+        <div className="min-w-0 flex-1 p-4 sm:p-5">
+          <div className="flex items-start gap-2">
+            <h3 className="min-w-0 flex-1 font-display text-[19px] font-bold leading-snug tracking-[-0.02em] text-ink">{portal.name}</h3>
+            <button onClick={openPortal} aria-label={`Buka ${portal.name} di tab baru`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><ArrowUpRight className="h-5 w-5" strokeWidth={2.2} /></button>
+          </div>
+          <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-ink-muted">{portal.strategicNote}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5"><VerificationBadge portal={portal} /><span className="text-[12px] font-medium text-ink-light">{formatChecked(portal.lastCheckedAt)} · {portal.checkCount}x dibuka</span></div>
+          <div className="mt-3.5 flex flex-wrap items-center gap-2">
+            <button onClick={() => setFlipped(true)} aria-pressed={flipped} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-brand/30 px-3.5 text-xs font-bold text-brand-strong transition-colors hover:bg-lavender-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Buka catatan <ArrowUpRight className="h-3.5 w-3.5" /></button>
+            {pipelineButtons.filter((button) => button.id !== portal.pipelineStatus).slice(0, 2).map((button) => <button key={button.label} onClick={() => setPortalPipeline(portal.id, button.id)} className="min-h-10 rounded-full bg-lavender-50 px-3.5 text-xs font-bold text-brand-strong transition-colors hover:bg-lavender-100">{button.label}</button>)}
+            {portal.pipelineStatus && <button onClick={() => setPortalPipeline(portal.id, undefined)} className="min-h-10 rounded-full bg-lavender-50 px-3.5 text-xs font-bold text-ink-muted hover:bg-lavender-100">Atur ulang status</button>}
+          </div>
+        </div>
       </div>
 
-      <div className="min-w-0 flex-1 p-4 sm:p-5">
-        <div className="flex items-start gap-2">
-          <h3 className="min-w-0 flex-1 font-display text-[19px] font-extrabold leading-snug text-ink">
-            {portal.name}
-          </h3>
-          <button
-            onClick={openPortal}
-            aria-label={`Buka ${portal.name} di tab baru`}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-[#A855F7] text-white shadow-pop transition-transform hover:scale-105 active:scale-95"
-          >
-            <ArrowUpRight className="h-5 w-5" strokeWidth={2.2} />
-          </button>
+      <div aria-hidden={!flipped} ref={(node) => node?.toggleAttribute("inert", !flipped)} className="backface-hidden rotate-y-180 absolute inset-0 overflow-y-auto rounded-[1.4rem] bg-plum-950 p-5 text-white ring-1 ring-plum-950/15 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-[0.12em] text-lavender-300">Catatan peluang · {portal.category}</p><h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-[-0.02em]">{portal.name}</h3></div>
+          <button onClick={() => setFlipped(false)} aria-label="Balik kartu ke depan" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><ArrowUpRight className="h-4 w-4 rotate-[-135deg]" /></button>
         </div>
-        <p className="mt-1 line-clamp-2 text-[13.5px] leading-relaxed text-ink-muted">{portal.strategicNote}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <VerificationBadge portal={portal} />
-          <span className="text-[11.5px] font-medium text-ink-light">
-            {formatChecked(portal.lastCheckedAt)} · {portal.checkCount}x dibuka
-          </span>
+        <div className="mt-4 border-t border-white/15 pt-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Catatan dan arahanmu</p>
+          <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed text-white/90">{portal.strategicNote || "Tambahkan alasan kamu menyimpan sumber ini dan apa yang ingin kamu cari tahu."}</p>
         </div>
-
-        <div className="mt-3.5 flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-            className="inline-flex items-center gap-1 rounded-full border border-border-strong px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-brand hover:text-brand"
-          >
-            Detail
-            <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`} />
-          </button>
-          {pipelineButtons
-            .filter((b) => b.id !== portal.pipelineStatus)
-            .slice(0, 2)
-            .map((b) => (
-              <button
-                key={b.label}
-                onClick={() => setPortalPipeline(portal.id, b.id)}
-                className="rounded-full bg-lavender-50 px-3.5 py-2 text-xs font-bold text-brand-strong transition-colors hover:bg-lavender-100"
-              >
-                {b.label}
-              </button>
-            ))}
-          {portal.pipelineStatus && (
-            <button
-              onClick={() => setPortalPipeline(portal.id, undefined)}
-              className="rounded-full bg-lavender-50 px-3.5 py-2 text-xs font-bold text-ink-muted transition-colors hover:bg-lavender-100"
-            >
-              Kembalikan
-            </button>
-          )}
+        <div className="mt-4 rounded-xl bg-white/[0.08] p-3.5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Saran langkah berikutnya</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-white/85">{getOpportunityGuidance(portal.category)}</p>
         </div>
-
-        <AnimatePresence initial={false}>
-          {expanded && (
-            <motion.div
-              initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="mt-4 space-y-3 border-t border-border-subtle pt-4 text-[13px] leading-relaxed text-ink-muted">
-                <p>{portal.strategicNote}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {portal.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-lavender-100 px-2.5 py-1 text-[11px] font-semibold text-brand-strong">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p className="break-all text-[12px]">
-                  Sumber:{" "}
-                  <a href={portal.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline-offset-2 hover:underline">
-                    {portal.url}
-                  </a>
-                </p>
-                <div>
-                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-light">
-                    Penilaianmu sendiri
-                  </p>
-                  <div className="flex flex-wrap gap-1.5" role="group" aria-label={`Status verifikasi ${portal.name}`}>
-                    {(
-                      [
-                        { id: "belum", label: "Belum diverifikasi" },
-                        { id: "diperiksa", label: "Sudah kuperiksa" },
-                        { id: "berisiko", label: "Berisiko" },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        onClick={() => setPortalVerification(portal.id, opt.id)}
-                        aria-pressed={(portal.verification ?? "belum") === opt.id}
-                        className={`rounded-full px-3 py-1.5 text-[11.5px] font-bold transition-colors ${
-                          (portal.verification ?? "belum") === opt.id
-                            ? "bg-plum-900 text-white"
-                            : "bg-lavender-50 text-ink-muted hover:bg-lavender-100"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <button
-                  onClick={() => {
-                    addChecklistItem("minggu-ini", `Eksplorasi ${portal.name}`, "p1", "Discover");
-                    setTaskAdded(true);
-                  }}
-                  disabled={taskAdded}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-coral-pale px-3.5 py-2 text-xs font-bold text-coral-strong transition-opacity disabled:opacity-70"
-                >
-                  {taskAdded ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-                  {taskAdded ? "Masuk checklist minggu ini" : "Jadikan tugas minggu ini"}
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {portal.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{portal.tags.map((tag) => <span key={tag} className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-lavender-100">{tag}</span>)}</div>}
+        <div className="mt-4"><p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Status pemeriksaan</p><div className="flex flex-wrap gap-1.5">{([{ id: "belum", label: "Belum diperiksa" }, { id: "diperiksa", label: "Sudah kuperiksa" }, { id: "berisiko", label: "Perlu diwaspadai" }] as const).map((option) => <button key={option.id} onClick={() => setPortalVerification(portal.id, option.id)} aria-pressed={(portal.verification ?? "belum") === option.id} className={`min-h-9 rounded-full px-3 text-[11px] font-semibold transition-colors ${(portal.verification ?? "belum") === option.id ? "bg-white text-plum-950" : "bg-white/10 text-white hover:bg-white/20"}`}>{option.label}</button>)}</div></div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
+          <button onClick={() => { addChecklistItem("minggu-ini", `Eksplorasi ${portal.name}`, "p1", "Discover"); setTaskAdded(true); }} disabled={taskAdded} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-3.5 text-xs font-bold text-white transition-colors hover:bg-brand-soft disabled:opacity-70">{taskAdded ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}{taskAdded ? "Ditambahkan ke checklist" : "Jadikan tugas minggu ini"}</button>
+          <a href={portal.url} target="_blank" rel="noopener noreferrer" onClick={() => markPortalChecked(portal.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-xs font-semibold text-white hover:bg-white/20">Buka sumber <ArrowUpRight className="h-3.5 w-3.5" /></a>
+          <button onClick={() => setFlipped(false)} className="min-h-10 rounded-full px-3 text-xs font-semibold text-lavender-200 hover:bg-white/10">Kembali</button>
+        </div>
       </div>
     </motion.article>
   );
@@ -361,15 +245,15 @@ export const DiscoverPage: React.FC = () => {
         />
         <div className="relative">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-lavender-300">
-            <Compass className="h-3.5 w-3.5" /> Discover · Opportunities
+            <Compass className="h-3.5 w-3.5" /> RUANG PELUANG · SUMBER YANG KAMU SIMPAN
           </p>
           <h1 className="mt-2 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight sm:text-[44px]">
-            Find your next <span className="italic text-coral-soft">possibility</span>
+            Sumber peluang yang <span className="italic text-lavender-300">bisa kamu kelola</span>
           </h1>
           <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-lavender-100/85">
-            Kanal sumber yang kamu kurasi sendiri untuk karier, freelance, affiliate, microstock, dan
-            riset berbayar. Ini daftar sumber untuk dieksplorasi, bukan lowongan aktif dan bukan janji
-            penghasilan.
+            Kumpulan situs dan jalur yang kamu simpan untuk karier, freelance, affiliate, microstock,
+            dan riset. Aku bantu mencatat status serta langkah eksplorasinya; pastikan detail terbaru
+            langsung di sumbernya.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-bold">
             <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{portals.length} kanal tercatat</span>

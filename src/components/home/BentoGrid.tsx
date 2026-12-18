@@ -232,8 +232,8 @@ const TodayFocus: React.FC<{ index: number }> = ({ index }) => {
 
 const CAPTURE_KINDS: { kind: CaptureKind; label: string; icon: React.ElementType; active: string }[] = [
   { kind: "tugas", label: "Tugas", icon: ClipboardList, active: "bg-lavender-100 text-brand-strong border-lavender-300" },
-  { kind: "ide", label: "Ide", icon: Lightbulb, active: "bg-[#FFF3D6] text-[#9A6B00] border-[#F2D492]" },
-  { kind: "peluang", label: "Peluang", icon: Rocket, active: "bg-coral-pale text-[#C24E33] border-coral-soft" },
+  { kind: "ide", label: "Ide", icon: Lightbulb, active: "bg-[#EDE4FD] text-[#4C1D95] border-[#C5ACF9]" },
+  { kind: "peluang", label: "Peluang", icon: Rocket, active: "bg-coral-pale text-[#6D28D9] border-coral-soft" },
   { kind: "refleksi", label: "Catatan", icon: NotebookPen, active: "bg-mint-pale text-mint border-mint-soft" },
 ];
 

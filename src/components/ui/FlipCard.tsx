@@ -56,7 +56,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
 
             {/* Estimated Income */}
             <div className="mt-3 flex items-center gap-2 text-sm text-[#57575F] font-sans">
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45 shrink-0" />
+              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45 shrink-0" />
               <span>Est. Income:</span>
               <span className="text-[#111111] font-semibold">{track.incomeTier}</span>
             </div>
@@ -77,7 +77,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors shadow-xs"
             >
               <span>Lihat Strategi & Peringatan</span>
-              <RotateCcw strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+              <RotateCcw strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
             </button>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
             {/* Header */}
             <div className="flex items-center justify-between mb-3 pb-3 border-b border-neutral-800">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
+                <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
                 <span className="text-xs uppercase tracking-wider text-neutral-400 font-sans font-medium">
                   Taktik &amp; Panduan Eksekusi
                 </span>
@@ -106,13 +106,13 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
             {/* Portfolio Highlight */}
             <div className="mb-4">
               <div className="text-xs uppercase tracking-wider text-neutral-300 font-sans font-semibold mb-2 flex items-center gap-1.5">
-                <Check strokeWidth={2.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+                <Check strokeWidth={2.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
                 Highlight Portofolio Ardli:
               </div>
               <ul className="space-y-1.5">
                 {track.highlightPortfolio.map((item, idx) => (
                   <li key={idx} className="text-xs text-neutral-300 font-sans leading-relaxed flex items-start gap-2">
-                    <span className="text-[#EA580C] mt-1 text-[8px]">■</span>
+                    <span className="text-[#6D28D9] mt-1 text-[8px]">■</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -137,8 +137,8 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
 
             {/* Red Flag Warning */}
             {track.warningRedFlags && (
-              <div className="p-3.5 rounded-[4px] bg-neutral-900 border-l-2 border-[#EA580C] text-xs text-neutral-300 font-sans leading-relaxed flex items-start gap-2.5">
-                <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-[4px] bg-neutral-900 border-l-2 border-[#6D28D9] text-xs text-neutral-300 font-sans leading-relaxed flex items-start gap-2.5">
+                <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-[#6D28D9] shrink-0 mt-0.5" />
                 <span>{track.warningRedFlags}</span>
               </div>
             )}

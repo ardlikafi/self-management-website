@@ -80,17 +80,17 @@ export const KnowledgePage: React.FC = () => {
         transition={{ duration: 0.4 }}
         className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
         <div className="p-6 sm:p-9">
-          <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">
-            <BookOpen className="h-4 w-4" /> Knowledge Corner · Direktori Belajar
+          <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.07em] text-lavender-300">
+            <BookOpen className="h-4 w-4" /> REFERENSI · DIREKTORI BELAJAR
           </p>
           <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-tight sm:text-[52px]">
-            Web berguna, <span className="text-[#FF5C47]">terkurasi.</span>{" "}
-            <span className="font-light text-[#D8D0EC]">{entries.length} situs.</span>
+            Referensi yang kamu butuhkan, <span className="text-lavender-300">tersusun rapi.</span>{" "}
+            <span className="font-medium text-[#D8D0EC]">{entries.length} situs.</span>
           </h1>
-          <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#E9E3F7]">
-            Koleksi situs buat menambah pengetahuan, dari UI dan coding sampai psikologi, sains, luar angkasa, dan pengembangan diri. Temukan yang bagus saat berburu, simpan di sini.
+          <p className="mt-3 max-w-[52ch] text-base font-normal leading-relaxed text-[#E9E3F7]">
+            Simpan situs belajar yang berguna, kelompokkan berdasarkan topik, dan buka kembali saat kamu membutuhkannya untuk pekerjaan atau pengembangan diri.
           </p>
           <dl className="mt-6 flex flex-wrap border-t border-white/15 pt-4">
             {[
@@ -186,7 +186,7 @@ export const KnowledgePage: React.FC = () => {
               onClick={() => setActiveCat(c.id)}
               className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-normal transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${selected ? "border-[#1B1426] bg-[#1B1426] text-white" : "border-black/15 bg-white text-[#1B1426] hover:border-[#7038E8]/50"}`}
             >
-              {c.title} <span className={`tabular-nums ${selected ? "text-[#FF5C47]" : "text-[#5B21B6]"}`}>{count}</span>
+              {c.title} <span className={`tabular-nums ${selected ? "text-[#874BEC]" : "text-[#5B21B6]"}`}>{count}</span>
             </button>
           );
         })}
@@ -204,7 +204,7 @@ export const KnowledgePage: React.FC = () => {
           return (
             <section key={cat.id} className="mt-9" aria-label={cat.title}>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-black/15 pb-3">
-                <span className="text-[13px] font-semibold tabular-nums text-[#FF5C47]">{cat.no}</span>
+                <span className="text-[13px] font-semibold tabular-nums text-[#874BEC]">{cat.no}</span>
                 <h2 className="text-[25px] font-medium tracking-tight text-[#1B1426]">{cat.title}</h2>
                 <p className="text-sm font-light text-[#4A4457]">{cat.desc}</p>
               </div>
@@ -226,7 +226,7 @@ export const KnowledgePage: React.FC = () => {
                         <button
                           onClick={() => deleteKnowledgeSite(entry.id)}
                           aria-label={`Hapus situs ${entry.name}`}
-                          className="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#B33A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5C47]"
+                          className="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#B33A28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

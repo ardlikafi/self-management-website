@@ -143,31 +143,31 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
   morning: {
     skyTop: "#F6B8CE",
     skyMid: "#FAC9BC",
-    skyLow: "#FFE7B8",
-    sunColor: "#FFD98E",
+    skyLow: "#EDE4FD",
+    sunColor: "#C5ACF9",
     sunOpacity: 1,
     sunY: 44,
     moonOpacity: 0,
     moonY: -64,
     starsOpacity: 0,
     birdsOpacity: 0.7,
-    cloudColor: "#FFF0E4",
+    cloudColor: "#F4EFFF",
     cloudOpacity: 0.85,
     mountains: "#B78CB8",
     hills: "#9E88B4",
     city: "#7E6AA8",
     cityLights: 0.15,
-    roomOverlay: "#FFCA99",
+    roomOverlay: "#EDE4FD",
     roomOpacity: 0.2,
     deskOverlay: "#E2B595",
     deskOpacity: 0.1,
     lamp: 0.12,
     lampCone: 0.03,
     screenGlow: 0.1,
-    patchColor: "#FFCE8F",
+    patchColor: "#DFD0FA",
     patchOpacity: 0.34,
     shadowOpacity: 0.3,
-    gradeColor: "#FFB37E",
+    gradeColor: "#C5ACF9",
     gradeOpacity: 0.35,
     vignetteOpacity: 0.08,
   },
@@ -175,7 +175,7 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
     skyTop: "#6FB1F2",
     skyMid: "#91C9F8",
     skyLow: "#DCF0FF",
-    sunColor: "#FFF0A6",
+    sunColor: "#EDE4FD",
     sunOpacity: 1,
     sunY: -54,
     moonOpacity: 0,
@@ -195,7 +195,7 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
     lamp: 0,
     lampCone: 0,
     screenGlow: 0.05,
-    patchColor: "#FFF3C4",
+    patchColor: "#DFD0FA",
     patchOpacity: 0.22,
     shadowOpacity: 0.2,
     gradeColor: "#BFE0FF",
@@ -205,15 +205,15 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
   evening: {
     skyTop: "#7E5AA7",
     skyMid: "#F18A9C",
-    skyLow: "#FFB37E",
-    sunColor: "#FF9E64",
+    skyLow: "#C5ACF9",
+    sunColor: "#A87FEE",
     sunOpacity: 1,
     sunY: 80,
     moonOpacity: 0.35,
     moonY: -34,
     starsOpacity: 0.25,
     birdsOpacity: 0.45,
-    cloudColor: "#FFD3C2",
+    cloudColor: "#DFD0FA",
     cloudOpacity: 0.75,
     mountains: "#A16C9B",
     hills: "#654B8A",
@@ -226,10 +226,10 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
     lamp: 0.55,
     lampCone: 0.1,
     screenGlow: 0.22,
-    patchColor: "#FF9E7E",
+    patchColor: "#A87FEE",
     patchOpacity: 0.3,
     shadowOpacity: 0.36,
-    gradeColor: "#FF8A7A",
+    gradeColor: "#A87FEE",
     gradeOpacity: 0.4,
     vignetteOpacity: 0.14,
   },
@@ -237,7 +237,7 @@ const MOOD_PARAMS: Record<Mood, MoodParams> = {
     skyTop: "#1B1846",
     skyMid: "#302C61",
     skyLow: "#4A3A7A",
-    sunColor: "#FF9E64",
+    sunColor: "#A87FEE",
     sunOpacity: 0,
     sunY: 150,
     moonOpacity: 1,
@@ -316,8 +316,8 @@ const STRING_BULBS: Array<{ x: number; y: number }> = (() => {
 
 const SHELF_BOOKS: Array<{ x: number; w: number; h: number; fill: string }> = [
   { x: 44, w: 13, h: 46, fill: "#E58AA5" }, { x: 58, w: 11, h: 54, fill: "#A87FEE" },
-  { x: 70, w: 14, h: 42, fill: "#5FC9A7" }, { x: 85, w: 11, h: 50, fill: "#FFC46B" },
-  { x: 97, w: 13, h: 44, fill: "#7FB1F2" }, { x: 111, w: 11, h: 52, fill: "#F9734F" },
+  { x: 70, w: 14, h: 42, fill: "#5FC9A7" }, { x: 85, w: 11, h: 50, fill: "#C5ACF9" },
+  { x: 97, w: 13, h: 44, fill: "#7FB1F2" }, { x: 111, w: 11, h: 52, fill: "#874BEC" },
   { x: 123, w: 14, h: 40, fill: "#C5ACF9" },
 ];
 
@@ -419,13 +419,13 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             <stop offset="1" stopColor="#F2A7BB" />
           </linearGradient>
           <radialGradient id={id("sun-glow")}>
-            <stop offset="0" stopColor="#FFE9AE" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#FFE9AE" stopOpacity="0" />
+            <stop offset="0" stopColor="#EDE4FD" stopOpacity="0.85" />
+            <stop offset="1" stopColor="#EDE4FD" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={id("lamp-glow")}>
-            <stop offset="0" stopColor="#FFE3A3" stopOpacity="0.9" />
-            <stop offset="0.55" stopColor="#FFC46B" stopOpacity="0.38" />
-            <stop offset="1" stopColor="#FFAF64" stopOpacity="0" />
+            <stop offset="0" stopColor="#DFD0FA" stopOpacity="0.9" />
+            <stop offset="0.55" stopColor="#C5ACF9" stopOpacity="0.38" />
+            <stop offset="1" stopColor="#A87FEE" stopOpacity="0" />
           </radialGradient>
           <radialGradient id={id("vignette")} cx="0.5" cy="0.42" r="0.85">
             <stop offset="0.55" stopColor="#160A2E" stopOpacity="0" />
@@ -504,7 +504,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             <circle cx="512" cy="104" r="42" fill={`url(#${id("sun-glow")})`} opacity="0.55" />
             <path
               d="M528 82 A24 24 0 1 0 528 126 A19 19 0 1 1 528 82 Z"
-              fill="#FFF3D6"
+              fill="#EDE4FD"
             />
             <circle cx="500" cy="96" r="3.4" fill="#E8D9B8" />
             <circle cx="506" cy="114" r="2.6" fill="#E8D9B8" />
@@ -517,7 +517,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
           >
             <circle cx="500" cy="150" r="64" fill={`url(#${id("sun-glow")})`} />
             <circle cx="500" cy="150" r="27" className="lw-anim" style={{ fill: "var(--lw-sun)" }} />
-            <circle cx="500" cy="150" r="20" fill="#FFF7DC" opacity="0.85" />
+            <circle cx="500" cy="150" r="20" fill="#F4EFFF" opacity="0.85" />
           </g>
 
           <g className="lw-anim" opacity={p.cloudOpacity} style={{ fill: "var(--lw-cloud)" }}>
@@ -575,7 +575,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
               <rect key={i} x={b.x} y={312 - b.h} width={b.w} height={b.h} />
             ))}
           </g>
-          <g fill="#FFD98E" className="lw-anim" opacity={p.cityLights}>
+          <g fill="#C5ACF9" className="lw-anim" opacity={p.cityLights}>
             {CITY_WINDOWS.map((w, i) => (
               <rect key={i} x={w.x} y={w.y} width="4" height="5" rx="1" />
             ))}
@@ -610,9 +610,9 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
               <circle key={i} cx={250 + (i % 4) * 17} cy={42 + Math.floor(i / 4) * 17} r="2.2" />
             ))}
           </g>
-          <rect x="252" y="44" width="34" height="26" rx="3" fill="#FFF7E8" transform="rotate(-3 269 57)" />
+          <rect x="252" y="44" width="34" height="26" rx="3" fill="#F4EFFF" transform="rotate(-3 269 57)" />
           <path d="M254 64 L264 52 L272 60 L278 54 L284 62 V68 H254 Z" fill="#7C4DBE" />
-          <circle cx="276" cy="50" r="3.4" fill="#FFC46B" />
+          <circle cx="276" cy="50" r="3.4" fill="#C5ACF9" />
         </g>
 
         {/* Tirai */}
@@ -627,12 +627,12 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         />
         <path d="M588 52 Q582 130 584 226" fill="none" stroke="#DE7E9C" strokeWidth="4" />
         <rect x="322" y="30" width="286" height="9" rx="4.5" fill="#6D4FA3" />
-        <circle cx="320" cy="34" r="8" fill="#FFC46B" />
-        <circle cx="610" cy="34" r="8" fill="#FFC46B" />
+        <circle cx="320" cy="34" r="8" fill="#C5ACF9" />
+        <circle cx="610" cy="34" r="8" fill="#C5ACF9" />
 
         {/* Tanaman di ambang jendela */}
         <g>
-          <path d="M372 308 L376 288 H398 L402 308 Z" fill="#F9734F" />
+          <path d="M372 308 L376 288 H398 L402 308 Z" fill="#874BEC" />
           <g fill="#3E9B6E">
             <ellipse cx="378" cy="278" rx="7" ry="13" transform="rotate(-24 378 278)" />
             <ellipse cx="388" cy="272" rx="7" ry="15" />
@@ -644,13 +644,13 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         <g>
           <rect x="34" y="42" width="106" height="134" rx="9" fill="#3A2257" />
           <rect x="42" y="50" width="90" height="118" rx="5" fill={`url(#${id("poster")})`} />
-          <circle cx="104" cy="84" r="15" fill="#FFD98E" />
+          <circle cx="104" cy="84" r="15" fill="#C5ACF9" />
           <path d="M42 140 L72 104 L92 126 L108 108 L132 132 V168 H42 Z" fill="#7C4DBE" />
           <path d="M42 152 L66 128 L88 146 L110 130 L132 148 V168 H42 Z" fill="#54355E" />
           <rect x="56" y="58" width="34" height="6" rx="3" fill="#FFFFFF" opacity="0.75" />
         </g>
         <g>
-          <rect x="154" y="56" width="34" height="34" rx="4" fill="#FFE29A" transform="rotate(-5 171 73)" />
+          <rect x="154" y="56" width="34" height="34" rx="4" fill="#DFD0FA" transform="rotate(-5 171 73)" />
           <rect x="192" y="64" width="34" height="34" rx="4" fill="#A7E8C8" transform="rotate(4 209 81)" />
           <rect x="162" y="98" width="34" height="34" rx="4" fill="#FBC4D4" transform="rotate(3 179 115)" />
           <g stroke="#8A6D3B" strokeOpacity="0.55" strokeWidth="2.4" strokeLinecap="round">
@@ -666,7 +666,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         {/* Jam dinding */}
         <g>
           <circle cx="262" cy="84" r="27" fill="#3A2257" />
-          <circle cx="262" cy="84" r="22" fill="#FFF7E8" />
+          <circle cx="262" cy="84" r="22" fill="#F4EFFF" />
           <g stroke="#6D6084" strokeWidth="2.4" strokeLinecap="round">
             <path d="M262 66 V70" />
             <path d="M262 98 V102" />
@@ -674,7 +674,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             <path d="M276 84 H280" />
           </g>
           <path d="M262 84 L262 71" stroke="#3A2257" strokeWidth="3.4" strokeLinecap="round" />
-          <path d="M262 84 L272 89" stroke="#F9734F" strokeWidth="3" strokeLinecap="round" />
+          <path d="M262 84 L272 89" stroke="#874BEC" strokeWidth="3" strokeLinecap="round" />
           <circle cx="262" cy="84" r="3" fill="#3A2257" />
         </g>
 
@@ -696,12 +696,12 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
           </g>
           <rect x="34" y="200" width="148" height="9" rx="4" fill="#54355E" />
           <rect x="44" y="252" width="58" height="11" rx="3" fill="#A87FEE" />
-          <rect x="48" y="241" width="50" height="11" rx="3" fill="#FFC46B" />
+          <rect x="48" y="241" width="50" height="11" rx="3" fill="#C5ACF9" />
           <rect x="52" y="230" width="42" height="11" rx="3" fill="#5FC9A7" />
           <g>
             <rect x="118" y="224" width="44" height="39" rx="6" fill="#F2A7BB" />
             <rect x="118" y="236" width="44" height="5" fill="#DE7E9C" />
-            <circle cx="140" cy="250" r="4" fill="#FFF7E8" />
+            <circle cx="140" cy="250" r="4" fill="#F4EFFF" />
           </g>
           <rect x="34" y="263" width="148" height="9" rx="4" fill="#54355E" />
         </g>
@@ -709,7 +709,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         {/* Tanaman gantung pojok kiri atas */}
         <g>
           <path d="M52 0 V26" stroke="#54355E" strokeWidth="3" />
-          <path d="M36 26 H68 L62 48 H42 Z" fill="#F9734F" />
+          <path d="M36 26 H68 L62 48 H42 Z" fill="#874BEC" />
           <g fill="none" stroke="#3E9B6E" strokeWidth="3.4" strokeLinecap="round">
             <path d="M42 44 Q30 66 36 92" />
             <path d="M52 46 Q50 74 58 96" />
@@ -730,8 +730,8 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
           <path d="M196 344 Q200 252 260 244 Q320 252 324 344 Z" fill={`url(#${id("hoodie")})`} />
           <path d="M228 250 Q260 232 292 250 Q286 272 260 274 Q234 272 228 250 Z" fill="#4C2A8E" />
           <path d="M246 276 V300 M274 276 V300" stroke="#EDE4FD" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="246" cy="304" r="3.6" fill="#FFC46B" />
-          <circle cx="274" cy="304" r="3.6" fill="#FFC46B" />
+          <circle cx="246" cy="304" r="3.6" fill="#C5ACF9" />
+          <circle cx="274" cy="304" r="3.6" fill="#C5ACF9" />
           <rect x="232" y="312" width="56" height="26" rx="9" fill="#4C2A8E" opacity="0.65" />
           <rect x="248" y="214" width="24" height="26" rx="8" fill="#E8A87C" />
           <circle cx="219" cy="176" r="9" fill="#F2C29B" />
@@ -763,11 +763,11 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         <g>
           <rect x="478" y="364" width="118" height="24" rx="6" fill="#7E5170" />
           <rect x="478" y="392" width="118" height="24" rx="6" fill="#7E5170" />
-          <rect x="524" y="373" width="26" height="5" rx="2.5" fill="#FFC46B" />
-          <rect x="524" y="401" width="26" height="5" rx="2.5" fill="#FFC46B" />
+          <rect x="524" y="373" width="26" height="5" rx="2.5" fill="#C5ACF9" />
+          <rect x="524" y="401" width="26" height="5" rx="2.5" fill="#C5ACF9" />
         </g>
         <rect x="44" y="364" width="86" height="52" rx="7" fill="#7E5170" />
-        <circle cx="118" cy="390" r="4.5" fill="#FFC46B" />
+        <circle cx="118" cy="390" r="4.5" fill="#C5ACF9" />
 
         {/* Lengan karakter di atas meja */}
         <g>
@@ -788,16 +788,16 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             <ellipse cx="82" cy="282" rx="8" ry="18" transform="rotate(-14 82 282)" />
             <ellipse cx="100" cy="284" rx="8" ry="17" transform="rotate(16 100 284)" />
           </g>
-          <path d="M66 322 L72 292 H110 L116 322 Z" fill="#F9734F" />
+          <path d="M66 322 L72 292 H110 L116 322 Z" fill="#874BEC" />
           <rect x="68" y="292" width="46" height="8" rx="3" fill="#DE5F3A" />
         </g>
 
         {/* Buku catatan dan pensil */}
         <g>
-          <polygon points="128,334 196,328 204,340 136,346" fill="#FFF7E8" />
+          <polygon points="128,334 196,328 204,340 136,346" fill="#F4EFFF" />
           <path d="M138 338 L192 333" stroke="#C5ACF9" strokeWidth="2.6" strokeLinecap="round" />
           <path d="M142 342 L186 338" stroke="#DFD0FA" strokeWidth="2.6" strokeLinecap="round" />
-          <path d="M196 344 L224 336" stroke="#FFC46B" strokeWidth="5" strokeLinecap="round" />
+          <path d="M196 344 L224 336" stroke="#C5ACF9" strokeWidth="5" strokeLinecap="round" />
           <path d="M224 336 L230 334 L226 340 Z" fill="#3A2257" />
         </g>
 
@@ -813,17 +813,17 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             <path d="M252 288 q-5 -8 0 -15 q5 -7 0 -14" />
             <path d="M266 288 q-5 -8 0 -15 q5 -7 0 -14" />
           </g>
-          <rect x="240" y="292" width="38" height="32" rx="8" fill="#FF927C" />
-          <path d="M278 300 q16 2 13 12 q-3 9 -15 8" fill="none" stroke="#FF927C" strokeWidth="6" />
-          <circle cx="259" cy="308" r="7" fill="#FFF7E8" opacity="0.9" />
+          <rect x="240" y="292" width="38" height="32" rx="8" fill="#A87FEE" />
+          <path d="M278 300 q16 2 13 12 q-3 9 -15 8" fill="none" stroke="#A87FEE" strokeWidth="6" />
+          <circle cx="259" cy="308" r="7" fill="#F4EFFF" opacity="0.9" />
         </g>
 
         {/* Laptop menyala */}
         <g>
           <rect x="304" y="222" width="156" height="104" rx="12" fill="#241A3D" />
           <rect x="313" y="231" width="138" height="86" rx="7" fill={`url(#${id("screen")})`} />
-          <circle cx="325" cy="241" r="3.4" fill="#FF927C" />
-          <circle cx="336" cy="241" r="3.4" fill="#FFC46B" />
+          <circle cx="325" cy="241" r="3.4" fill="#A87FEE" />
+          <circle cx="336" cy="241" r="3.4" fill="#C5ACF9" />
           <circle cx="347" cy="241" r="3.4" fill="#5FC9A7" />
           <g fill="#FFFFFF">
             <rect x="325" y="256" width="52" height="7" rx="3.5" opacity="0.9" />
@@ -840,7 +840,7 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <rect x="408" y="296" width="34" height="13" rx="6.5" fill="#FFC46B" />
+          <rect x="408" y="296" width="34" height="13" rx="6.5" fill="#C5ACF9" />
           <polygon points="292,326 472,326 486,340 278,340" fill="#3A2A5E" />
           <polygon points="310,329 454,329 462,336 302,336" fill="#54388C" />
         </g>
@@ -848,9 +848,9 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         {/* Tumpukan buku */}
         <g>
           <rect x="486" y="308" width="66" height="14" rx="4" fill="#5FC9A7" transform="rotate(-2 519 315)" />
-          <rect x="490" y="294" width="60" height="14" rx="4" fill="#FFC46B" transform="rotate(1.5 520 301)" />
+          <rect x="490" y="294" width="60" height="14" rx="4" fill="#C5ACF9" transform="rotate(1.5 520 301)" />
           <rect x="494" y="280" width="54" height="14" rx="4" fill="#E58AA5" transform="rotate(-1.5 521 287)" />
-          <path d="M536 280 v20 l-5 -5 l-5 5 v-20 Z" fill="#F9734F" />
+          <path d="M536 280 v20 l-5 -5 l-5 5 v-20 Z" fill="#874BEC" />
         </g>
 
         {/* Lampu meja */}
@@ -858,10 +858,10 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
           <ellipse cx="578" cy="324" rx="26" ry="7" fill="#3A2257" />
           <path d="M578 322 L566 252" stroke="#54388C" strokeWidth="9" strokeLinecap="round" />
           <path d="M566 252 L528 222" stroke="#54388C" strokeWidth="9" strokeLinecap="round" />
-          <circle cx="566" cy="252" r="8" fill="#FFC46B" />
+          <circle cx="566" cy="252" r="8" fill="#C5ACF9" />
           <path d="M494 244 Q500 204 532 202 Q562 204 566 240 Q530 256 494 244 Z" fill="#3A2A5E" />
-          <path d="M494 244 Q530 256 566 240 Q562 252 530 258 Q500 254 494 244 Z" fill="#FFC46B" />
-          <ellipse cx="530" cy="248" rx="17" ry="6" fill="#FFF3C4" />
+          <path d="M494 244 Q530 256 566 240 Q562 252 530 258 Q500 254 494 244 Z" fill="#C5ACF9" />
+          <ellipse cx="530" cy="248" rx="17" ry="6" fill="#DFD0FA" />
         </g>
 
         {/* Overlay suasana ruangan */}
@@ -884,26 +884,26 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
         {/* Cahaya lampu, layar, dan lampu hias */}
         <polygon
           points="508,252 452,340 596,340"
-          fill="#FFD98E"
+          fill="#C5ACF9"
           className="lw-anim"
           opacity={p.lampCone}
         />
         <ellipse cx="522" cy="262" rx="128" ry="104" fill={`url(#${id("lamp-glow")})`} className="lw-anim" opacity={p.lamp} />
-        <circle cx="516" cy="246" r="9" fill="#FFF3C4" className="lw-anim" opacity={0.25 + p.lamp * 0.75} />
+        <circle cx="516" cy="246" r="9" fill="#DFD0FA" className="lw-anim" opacity={0.25 + p.lamp * 0.75} />
         <rect x="304" y="222" width="156" height="104" rx="12" fill="#C5ACF9" className="lw-anim" opacity={p.screenGlow * 0.35} />
         <ellipse cx="382" cy="282" rx="110" ry="76" fill={`url(#${id("lamp-glow")})`} className="lw-anim" opacity={p.screenGlow * 0.5} />
 
         <path d="M316 52 Q465 118 614 52" fill="none" stroke="#3A2257" strokeWidth="2.6" strokeOpacity="0.7" />
         <g className="lw-anim" opacity={p.lamp}>
           {STRING_BULBS.map((b, i) => (
-            <circle key={i} cx={b.x} cy={b.y + 7} r="11" fill="#FFD98E" opacity="0.35" />
+            <circle key={i} cx={b.x} cy={b.y + 7} r="11" fill="#C5ACF9" opacity="0.35" />
           ))}
         </g>
         <g>
           {STRING_BULBS.map((b, i) => (
             <g key={i}>
               <path d={`M${b.x} ${b.y} v5`} stroke="#3A2257" strokeWidth="2.4" />
-              <circle cx={b.x} cy={b.y + 9} r="4.6" fill="#FFE3A3" />
+              <circle cx={b.x} cy={b.y + 9} r="4.6" fill="#DFD0FA" />
             </g>
           ))}
         </g>
@@ -1009,7 +1009,7 @@ export const LivingWorkspaceCard: React.FC<LivingWorkspaceCardProps> = ({
                 ? "bg-lavender-300"
                 : mood === "evening"
                   ? "bg-coral"
-                  : "bg-amber-300"
+                  : "bg-lavender-300"
             }`}
             aria-hidden
           />

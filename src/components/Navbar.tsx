@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           {/* Left: Clean Brand link */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <div className="w-6 h-6 border border-[#111111]/20 rounded-[3px] flex items-center justify-center bg-[#F5F3EF]">
-              <div className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
+              <div className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
             </div>
             <span className="font-sans text-base font-bold tracking-tight text-[#111111]">
               Ardli Kafi
@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                     {isActive && (
                       <motion.div
                         layoutId="nav-active"
-                        className="absolute bottom-0 inset-x-0 h-[2px] bg-[#EA580C]"
+                        className="absolute bottom-0 inset-x-0 h-[2px] bg-[#6D28D9]"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -170,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               onClick={exportBackupJson}
               className="flex items-center gap-1.5 px-4 py-2 rounded-[4px] bg-[#111111] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs"
             >
-              <Download strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+              <Download strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
               Download
             </button>
           </div>
@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             <div className="text-sm font-semibold text-[#111111]">Impor Snapshot JSON</div>
             <div className="flex items-center gap-2">
               <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-white border border-[#DFDCD5] text-xs text-[#111111] cursor-pointer hover:border-[#111111] transition-colors shadow-xs">
-                <Upload strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+                <Upload strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
                 Pilih File .json
                 <input type="file" accept=".json" onChange={handleFileUpload} className="hidden" />
               </label>

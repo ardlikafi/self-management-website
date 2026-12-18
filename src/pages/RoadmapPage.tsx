@@ -56,8 +56,8 @@ export const RoadmapPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           {/* Page Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#EA580C] font-sans font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
+            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-sans font-semibold mb-3">
+              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
               <span>Horizon Strategis</span>
             </div>
             <TextReveal as="h1">
@@ -87,8 +87,8 @@ export const RoadmapPage: React.FC = () => {
             {/* Left Column (5 cols) */}
             <div className="lg:col-span-5 space-y-8">
               <div className="p-8 rounded-[4px] border border-[#E5E2DC] bg-[#F5F3EF]">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#EA580C] font-semibold mb-2">
-                  <Target strokeWidth={2} className="w-4 h-4 text-[#EA580C]" />
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-semibold mb-2">
+                  <Target strokeWidth={2} className="w-4 h-4 text-[#6D28D9]" />
                   <span>Horizon Aktif</span>
                 </div>
                 <h2 className="font-serif font-normal text-3xl sm:text-4xl text-[#111111] leading-tight">
@@ -105,7 +105,7 @@ export const RoadmapPage: React.FC = () => {
                   </div>
                   <div className="w-full h-2 bg-[#E5E2DC] rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-[#EA580C]"
+                      className="h-full bg-[#6D28D9]"
                       initial={{ width: 0 }}
                       animate={{ width: `${progressPercent}%` }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -125,13 +125,13 @@ export const RoadmapPage: React.FC = () => {
                       onClick={handleStartEditFocus}
                       className="flex items-center gap-1 text-xs text-[#57575F] hover:text-[#111111] transition-colors font-medium"
                     >
-                      <Edit3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+                      <Edit3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
                       <span>Edit</span>
                     </button>
                   ) : (
                     <button
                       onClick={handleSaveFocus}
-                      className="flex items-center gap-1 text-xs text-[#EA580C] hover:text-[#111111] transition-colors font-semibold"
+                      className="flex items-center gap-1 text-xs text-[#6D28D9] hover:text-[#111111] transition-colors font-semibold"
                     >
                       <Save strokeWidth={1.5} className="w-3.5 h-3.5" />
                       <span>Simpan</span>

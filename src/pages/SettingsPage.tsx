@@ -114,7 +114,7 @@ export const SettingsPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
         eyebrow={<><Settings2 className="h-4 w-4" /> Settings · Preferensi &amp; Data</>}
-        title={<>Atur sekali, <span className="text-[#FF5C47]">tenang</span> <span className="font-light text-[#D8D0EC]">seterusnya.</span></>}
+        title={<>Atur sekali, <span className="text-[#874BEC]">tenang</span> <span className="font-light text-[#D8D0EC]">seterusnya.</span></>}
         desc="Preferensi yang benar-benar ada di aplikasi ini: suasana ruang kerja, preset focus timer, nama tampilan, akun sinkronisasi, dan keamanan datamu. Data selalu tersimpan lokal dulu, lalu disinkronkan bila kamu masuk."
       />
 
@@ -281,7 +281,7 @@ export const SettingsPage: React.FC = () => {
         )}
 
         {sync.status === "conflict" && sync.conflict && (
-          <div className="mt-4 rounded-[12px] bg-[#FFF4E8] p-4 sm:p-5" role="alert">
+          <div className="mt-4 rounded-[12px] bg-[#F4EFFF] p-4 sm:p-5" role="alert">
             <p className="text-[14px] font-medium text-[#7C2D12]">Pilih versi yang mau dipakai</p>
             <p className="mt-1 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#7C2D12]">
               Data di cloud terakhir berubah {formatTime(sync.conflict.cloudUpdatedAt)}, sedangkan data di perangkat ini terakhir berubah {formatTime(sync.conflict.localUpdatedAt)}.
@@ -316,7 +316,7 @@ export const SettingsPage: React.FC = () => {
           className={`${inputCls} mt-1 font-mono text-[12.5px]`}
         />
         {importStatus === "confirm" && importText.trim() && (
-          <div className="mt-3 rounded-[12px] bg-[#FFF4E8] p-4" role="alert">
+          <div className="mt-3 rounded-[12px] bg-[#F4EFFF] p-4" role="alert">
             <p className="text-[14px] font-light leading-relaxed text-[#7C2D12]">
               Impor akan mengganti seluruh data saat ini dengan isi backup ini. Sudah ekspor data sekarang?
             </p>
@@ -335,7 +335,7 @@ export const SettingsPage: React.FC = () => {
             Mengembalikan seluruh data ke konfigurasi awal. Ini menghapus capture, proyek, eksperimen, dan preferensimu di browser ini.
           </p>
           {!resetArmed ? (
-            <button className={`${btnSoft} mt-3 !bg-[#FFE0D2] !text-[#9A3412] hover:!bg-[#FFD3C2]`} onClick={() => setResetArmed(true)}>
+            <button className={`${btnSoft} mt-3 !bg-[#EDE4FD] !text-[#4C1D95] hover:!bg-[#DFD0FA]`} onClick={() => setResetArmed(true)}>
               <RefreshCw className="h-4 w-4" /> Reset ke konfigurasi awal
             </button>
           ) : (

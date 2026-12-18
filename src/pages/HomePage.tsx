@@ -21,10 +21,10 @@ import { LivingWorkspaceCard } from "../components/home/LivingWorkspace";
 import { SparkleMarks } from "../components/home/artwork";
 
 function greetingForHour(hour: number): string {
-  if (hour < 11) return "Pagi yang produktif";
-  if (hour < 15) return "Siang yang produktif";
-  if (hour < 19) return "Sore yang produktif";
-  return "Malam yang produktif";
+  if (hour < 11) return "Selamat pagi";
+  if (hour < 15) return "Selamat siang";
+  if (hour < 19) return "Selamat sore";
+  return "Selamat malam";
 }
 
 function scrollToId(id: string, focusSelector?: string) {
@@ -91,9 +91,9 @@ export const HomePage: React.FC = () => {
           </p>
           <span aria-hidden className="hidden h-5 w-px bg-lavender-300 sm:block" />
           <p className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
-            <Sun className="h-[18px] w-[18px] text-amber-500" strokeWidth={2.2} />
+            <Sun className="h-[18px] w-[18px] text-brand" strokeWidth={2.2} />
             {greeting}, Ardli!
-            <span aria-hidden className="text-amber-500">✦</span>
+            <span aria-hidden className="text-brand">✦</span>
           </p>
 
           <div className="ml-auto flex items-center gap-2.5">
@@ -153,10 +153,10 @@ export const HomePage: React.FC = () => {
               {...fadeUp(0.05)}
               className="font-display text-[42px] font-extrabold leading-[1.04] tracking-tight text-plum-900 sm:text-[54px] xl:text-[56px]"
             >
-              What&rsquo;s worth
+              Hari ini,
               <br />
               <span className="relative inline-block italic text-brand">
-                chasing
+                mulai dari mana?
                 <svg
                   aria-hidden
                   viewBox="0 0 220 14"
@@ -165,8 +165,8 @@ export const HomePage: React.FC = () => {
                 >
                   <path
                     d="M4 10 C 60 2, 160 2, 216 8"
-                    stroke="#F9734F"
-                    strokeWidth="6"
+                    stroke="#A87FEE"
+                    strokeWidth="4"
                     fill="none"
                     strokeLinecap="round"
                   />
@@ -180,8 +180,8 @@ export const HomePage: React.FC = () => {
               {...fadeUp(0.14)}
               className="mt-5 max-w-[335px] text-[15px] leading-relaxed text-ink-muted"
             >
-              Kelola ide, eksekusi rencana, temukan peluang, dan bangun versi terbaik dirimu, satu
-              langkah demi satu.
+              Aku bantu merapikan prioritas, mencatat ide, dan menyiapkan langkah berikutnya—agar
+              urusan kerja dan rencana pribadimu tidak menumpuk di kepala.
             </motion.p>
 
             <motion.div {...fadeUp(0.24)} className="mt-6 max-w-[500px]">
@@ -194,7 +194,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#A855F7] whitespace-nowrap px-4 font-display text-[13px] font-bold text-white shadow-pop transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 <Plus className="h-4.5 w-4.5 h-[18px] w-[18px]" strokeWidth={2.6} />
-                Capture Ide
+                Catat ide atau tugas
               </button>
               <Link
                 to="/discover"
@@ -208,7 +208,7 @@ export const HomePage: React.FC = () => {
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
               >
                 <Play className="h-4 w-4 fill-current" strokeWidth={2.2} />
-                Lanjutkan Fokus
+                Buka fokus hari ini
               </button>
             </motion.div>
           </div>
@@ -222,11 +222,11 @@ export const HomePage: React.FC = () => {
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="flex items-center gap-2 font-display text-[22px] font-extrabold tracking-tight text-plum-900">
-                  <Zap className="h-5 w-5 fill-amber-400 text-amber-500" strokeWidth={1.8} />
-                  Opportunity Spotlight
+                  <Zap className="h-5 w-5 fill-lavender-300 text-brand" strokeWidth={1.8} />
+                  Peluang untuk ditinjau
                 </h2>
                 <p className="mt-0.5 text-[13px] text-ink-muted">
-                  {savedCount} kanal tersimpan yang bisa kamu eksplorasi hari ini.
+                  {savedCount} sumber yang kamu simpan. Buka detailnya untuk memilih langkah berikutnya.
                 </p>
               </div>
               <Link
@@ -254,8 +254,8 @@ export const HomePage: React.FC = () => {
         </section>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-lavender-200/70 pt-5 text-[12px] font-semibold text-ink-light">
-          <span>LifeOS · Creative Opportunity OS · Ardli Kafi</span>
-          <span>Data tersimpan di browser ini dan ikut ter-backup lewat menu Archive &amp; Backup.</span>
+          <span>LifeOS · Personal Life OS · Ardli Kafi</span>
+          <span>Data tersinkron di akunmu. Kamu juga bisa mengekspor salinan dari menu Arsip &amp; Cadangan.</span>
         </footer>
       </div>
     </motion.div>

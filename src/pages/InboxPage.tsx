@@ -22,7 +22,7 @@ const KIND_META: Record<
   CaptureKind,
   { label: string; icon: React.ElementType; chip: string; dot: string }
 > = {
-  ide: { label: "Ide", icon: Lightbulb, chip: "bg-amber-50 text-amber-700", dot: "bg-amber-400" },
+  ide: { label: "Ide", icon: Lightbulb, chip: "bg-lavender-50 text-brand-strong", dot: "bg-brand" },
   tugas: { label: "Tugas", icon: ListTodo, chip: "bg-lavender-100 text-brand-strong", dot: "bg-brand" },
   peluang: { label: "Peluang", icon: Compass, chip: "bg-mint-pale text-mint", dot: "bg-mint-soft" },
   refleksi: { label: "Refleksi", icon: NotebookPen, chip: "bg-coral-pale text-coral-strong", dot: "bg-coral" },

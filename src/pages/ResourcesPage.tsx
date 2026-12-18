@@ -33,7 +33,7 @@ export const ResourcesPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
         eyebrow={<><Library className="h-4 w-4" /> Resources · Sumber Belajar</>}
-        title={<>Semua referensi, <span className="text-[#FF5C47]">satu pintu.</span></>}
+        title={<>Semua referensi, <span className="text-[#874BEC]">satu pintu.</span></>}
         desc="Knowledge Corner adalah rumah direktori situsnya. Di sini kamu melihat peta kategorinya, portal peluang yang kamu simpan, dan jalur karier yang kamu tandai, tanpa data yang dobel."
         stats={[
           { n: knowledge.length, label: "Situs di Knowledge Corner" },
@@ -94,7 +94,7 @@ export const ResourcesPage: React.FC = () => {
                 className={`${cardCls} group block p-5 transition hover:border-[#7038E8]/40`}
               >
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="text-[12px] font-medium tabular-nums text-[#FF5C47]">{cat.no}</span>
+                  <span className="text-[12px] font-medium tabular-nums text-[#874BEC]">{cat.no}</span>
                   <span className="text-[13px] font-light tabular-nums text-[#675E75]">{count} situs</span>
                 </span>
                 <span className="mt-2 block text-[17px] font-semibold leading-snug text-[#231637]">{cat.title}</span>

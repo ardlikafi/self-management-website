@@ -131,7 +131,7 @@ export const ArchivePage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
         eyebrow={<><Archive className="h-4 w-4" /> Archive · Riwayat yang Bisa Dibalikkan</>}
-        title={<>Selesai bukan <span className="text-[#FF5C47]">hilang.</span></>}
+        title={<>Selesai bukan <span className="text-[#874BEC]">hilang.</span></>}
         desc="Proyek, capture, portal, eksperimen, dan lamaran yang sudah diarsipkan, selesai, atau ditolak berkumpul di sini. Pulihkan satu klik, hapus permanen hanya dengan konfirmasi."
         stats={[
           { n: items.length, label: "Item di arsip" },
@@ -187,7 +187,7 @@ export const ArchivePage: React.FC = () => {
             <li key={item.key} className={`${cardCls} p-5`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#3B2A63]">{item.kindLabel}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${item.statusLabel === "Selesai" ? "bg-[#CBEFE1] text-[#0B5C43]" : item.statusLabel === "Ditolak" ? "bg-[#FFE0D2] text-[#9A3412]" : "bg-[#EDE4FD] text-[#4C1D9E]"}`}>
+                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${item.statusLabel === "Selesai" ? "bg-[#CBEFE1] text-[#0B5C43]" : item.statusLabel === "Ditolak" ? "bg-[#EDE4FD] text-[#4C1D95]" : "bg-[#EDE4FD] text-[#4C1D9E]"}`}>
                   {item.statusLabel}
                 </span>
               </div>
@@ -212,7 +212,7 @@ export const ArchivePage: React.FC = () => {
                     <RotateCcw className="h-4 w-4" /> Pulihkan
                   </button>
                   {item.remove && (
-                    <button className={`${btnSoft} !bg-[#FFE0D2] !text-[#9A3412] hover:!bg-[#FFD3C2]`} onClick={() => setConfirmKey(item.key)}>
+                    <button className={`${btnSoft} !bg-[#EDE4FD] !text-[#4C1D95] hover:!bg-[#DFD0FA]`} onClick={() => setConfirmKey(item.key)}>
                       <Trash2 className="h-4 w-4" /> Hapus
                     </button>
                   )}

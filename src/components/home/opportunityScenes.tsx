@@ -8,19 +8,19 @@ export interface CategoryTheme {
 
 const THEMES: Record<string, CategoryTheme> = {
   "Mainstream Indo": {
-    accent: "#FFB49E",
+    accent: "#C5ACF9",
     glow: "rgba(135,75,236,0.45)",
-    cta: "linear-gradient(135deg,#FF927C,#F9734F)",
+    cta: "linear-gradient(135deg,#A87FEE,#874BEC)",
   },
   "Corporate Jatim & ATS": {
-    accent: "#FFD9B8",
+    accent: "#DFD0FA",
     glow: "rgba(249,115,79,0.38)",
-    cta: "linear-gradient(135deg,#FFB49E,#F9734F)",
+    cta: "linear-gradient(135deg,#C5ACF9,#874BEC)",
   },
   "Freelance Lokal": {
     accent: "#FFC4A3",
     glow: "rgba(255,146,124,0.42)",
-    cta: "linear-gradient(135deg,#FF927C,#EA580C)",
+    cta: "linear-gradient(135deg,#A87FEE,#6D28D9)",
   },
   "Freelance Global": {
     accent: "#8FE3C6",
@@ -38,16 +38,16 @@ const THEMES: Record<string, CategoryTheme> = {
     cta: "linear-gradient(135deg,#E879F9,#A21CAF)",
   },
   "Underground & Komunitas": {
-    accent: "#FFD9B8",
+    accent: "#DFD0FA",
     glow: "rgba(255,146,124,0.40)",
-    cta: "linear-gradient(135deg,#FF927C,#874BEC)",
+    cta: "linear-gradient(135deg,#A87FEE,#874BEC)",
   },
 };
 
 const FALLBACK_THEME: CategoryTheme = {
-  accent: "#FFD9B8",
+  accent: "#DFD0FA",
   glow: "rgba(135,75,236,0.42)",
-  cta: "linear-gradient(135deg,#FF927C,#874BEC)",
+  cta: "linear-gradient(135deg,#A87FEE,#874BEC)",
 };
 
 export function getCategoryTheme(category: string): CategoryTheme {
@@ -126,7 +126,7 @@ function MainstreamScene({ p }: { p: string }) {
       <rect width={400} height={520} fill={`url(#${p}-sky)`} />
       <circle cx={296} cy={128} r={86} fill={`url(#${p}-glow)`} />
       <circle cx={296} cy={128} r={42} fill="#FFE3C2" />
-      <circle cx={296} cy={128} r={42} fill="none" stroke="#FFB49E" strokeWidth={2} opacity={0.7} />
+      <circle cx={296} cy={128} r={42} fill="none" stroke="#C5ACF9" strokeWidth={2} opacity={0.7} />
       <Stars opacity={0.5} />
       <Clouds color="#E9D9FF" opacity={0.42} />
       <Birds />
@@ -151,7 +151,7 @@ function MainstreamScene({ p }: { p: string }) {
       <Windows x={132} y={366} cols={3} rows={5} seed={8} />
       <Windows x={256} y={342} cols={4} rows={6} seed={1} />
       <Windows x={356} y={386} cols={3} rows={4} seed={5} />
-      <path d="M0 452 Q200 424 400 452" stroke="#FFB49E" strokeWidth={3} fill="none" opacity={0.85} />
+      <path d="M0 452 Q200 424 400 452" stroke="#C5ACF9" strokeWidth={3} fill="none" opacity={0.85} />
       <path d="M0 466 Q200 438 400 466" stroke="#C5ACF9" strokeWidth={2} fill="none" opacity={0.6} />
       <g>
         <rect x={150} y={420} width={104} height={26} rx={13} fill="#F4EFFF" />
@@ -192,7 +192,7 @@ function CorporateScene({ p }: { p: string }) {
         <path d="M316 172 L354 200 L354 520 L316 520 Z" fill="#432A6B" />
         <path d="M216 196 L316 172 L354 200 L254 224 Z" fill="#EDE4FD" opacity={0.9} />
         <rect x={258} y={140} width={7} height={40} rx={3.5} fill="#3A2257" />
-        <circle cx={261.5} cy={136} r={6} fill="#FF927C" />
+        <circle cx={261.5} cy={136} r={6} fill="#A87FEE" />
       </g>
       <Windows x={232} y={222} cols={4} rows={10} dx={19} dy={25} color="#DFF6FF" seed={2} />
       <g stroke="#C5ACF9" strokeWidth={1.4} opacity={0.35}>
@@ -200,7 +200,7 @@ function CorporateScene({ p }: { p: string }) {
       </g>
       <path d="M0 520 L0 478 Q140 452 260 474 T400 466 L400 520 Z" fill="#241239" />
       <path d="M150 520 L196 478 L226 478 L292 520 Z" fill="#170B2B" />
-      <path d="M212 520 L214 482" stroke="#FFD9B8" strokeWidth={3} strokeDasharray="10 9" opacity={0.8} />
+      <path d="M212 520 L214 482" stroke="#DFD0FA" strokeWidth={3} strokeDasharray="10 9" opacity={0.8} />
       <g fill="#159A73">
         <circle cx={44} cy={466} r={20} /><circle cx={70} cy={474} r={15} />
         <circle cx={366} cy={458} r={22} /><circle cx={338} cy={470} r={14} />
@@ -222,26 +222,26 @@ function FreelanceLokalScene({ p }: { p: string }) {
       <rect width={400} height={520} fill={`url(#${p}-sky)`} />
       <path d="M92 64 Q200 -6 308 64 L308 330 L92 330 Z" fill="#FFE9D2" opacity={0.92} />
       <path d="M92 64 Q200 -6 308 64 L308 330 L92 330 Z" fill={`url(#${p}-glow)`} />
-      <circle cx={252} cy={118} r={30} fill="#FFB49E" />
+      <circle cx={252} cy={118} r={30} fill="#C5ACF9" />
       <path d="M92 268 L162 196 L214 240 L262 188 L308 232 L308 330 L92 330 Z" fill="#A87FEE" opacity={0.55} />
       <path d="M92 300 L176 240 L240 282 L308 246 L308 330 L92 330 Z" fill="#6D28D9" opacity={0.5} />
       <path d="M200 22 V330 M92 196 H308" stroke="#FFF7EC" strokeWidth={7} opacity={0.85} />
       <path d="M92 64 Q200 -6 308 64 L308 330 L92 330 Z" fill="none" stroke="#FFF7EC" strokeWidth={8} opacity={0.9} />
       <g>
         <rect x={22} y={128} width={58} height={8} rx={4} fill="#3A2257" />
-        <rect x={30} y={98} width={10} height={30} rx={2} fill="#FF927C" />
+        <rect x={30} y={98} width={10} height={30} rx={2} fill="#A87FEE" />
         <rect x={43} y={92} width={10} height={36} rx={2} fill="#5FC9A7" />
         <rect x={56} y={102} width={10} height={26} rx={2} fill="#C5ACF9" />
         <rect x={322} y={150} width={58} height={8} rx={4} fill="#3A2257" />
         <path d="M344 150 q-16 -26 -30 -30 q20 -6 30 12 q4 -20 22 -26 q-2 22 -14 32 q14 -8 26 -4 q-14 12 -34 16Z" fill="#159A73" />
-        <path d="M332 150 h28 l-5 24 h-18Z" fill="#F9734F" />
+        <path d="M332 150 h28 l-5 24 h-18Z" fill="#874BEC" />
       </g>
       <circle cx={330} cy={300} r={64} fill={`url(#${p}-glow)`} />
       <g>
-        <path d="M330 238 L306 292 H354 Z" fill="#FFD9B8" />
+        <path d="M330 238 L306 292 H354 Z" fill="#DFD0FA" />
         <rect x={326} y={292} width={8} height={58} rx={4} fill="#3A2257" />
         <ellipse cx={330} cy={356} rx={26} ry={7} fill="#3A2257" />
-        <circle cx={330} cy={282} r={9} fill="#FFF3D6" />
+        <circle cx={330} cy={282} r={9} fill="#EDE4FD" />
       </g>
       <rect x={34} y={368} width={332} height={18} rx={8} fill="#4A2E6E" />
       <rect x={58} y={386} width={14} height={92} rx={6} fill="#3A2257" />
@@ -250,15 +250,15 @@ function FreelanceLokalScene({ p }: { p: string }) {
         <rect x={126} y={272} width={148} height={98} rx={12} fill="#241239" />
         <rect x={136} y={282} width={128} height={78} rx={8} fill="#2E1A52" />
         <path d="M146 342 L182 312 L208 330 L238 296 L256 310" stroke="#5FC9A7" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <circle cx={238} cy={296} r={6} fill="#FF927C" />
+        <circle cx={238} cy={296} r={6} fill="#A87FEE" />
         <rect x={146} y={292} width={52} height={8} rx={4} fill="#C5ACF9" opacity={0.85} />
         <rect x={146} y={306} width={34} height={7} rx={3.5} fill="#8FE3C6" opacity={0.7} />
         <path d="M112 370 h176 l14 16 H98Z" fill="#5B3A8E" />
         <rect x={178} y={376} width={44} height={6} rx={3} fill="#C5ACF9" opacity={0.7} />
       </g>
       <g>
-        <path d="M66 330 h34 v30 a10 10 0 0 1 -10 10 h-14 a10 10 0 0 1 -10 -10Z" fill="#FF927C" />
-        <path d="M100 338 q20 4 0 22" stroke="#FF927C" strokeWidth={6} fill="none" />
+        <path d="M66 330 h34 v30 a10 10 0 0 1 -10 10 h-14 a10 10 0 0 1 -10 -10Z" fill="#A87FEE" />
+        <path d="M100 338 q20 4 0 22" stroke="#A87FEE" strokeWidth={6} fill="none" />
         <path d="M76 318 q6 -10 0 -20 M90 318 q6 -10 0 -20" stroke="#FFF7EC" strokeWidth={3.4} strokeLinecap="round" fill="none" opacity={0.85} />
       </g>
       <g fill="#159A73">
@@ -294,11 +294,11 @@ function FreelanceGlobalScene({ p }: { p: string }) {
         <path d="M248 248 q30 -6 42 14 q-10 22 -36 20 q-20 -12 -6 -34Z" />
       </g>
       <circle cx={200} cy={238} r={118} fill="none" stroke="#BFEFFF" strokeWidth={2.4} opacity={0.8} />
-      <path d="M96 150 Q200 84 322 138" stroke="#FFD9B8" strokeWidth={2.6} strokeDasharray="2 9" strokeLinecap="round" fill="none" />
+      <path d="M96 150 Q200 84 322 138" stroke="#DFD0FA" strokeWidth={2.6} strokeDasharray="2 9" strokeLinecap="round" fill="none" />
       <g transform="translate(322 138) rotate(24)">
         <path d="M0 0 L30 9 L8 13 L4 26 L-3 14 L-18 16 L-8 6 Z" fill="#FFF7EC" />
       </g>
-      <g stroke="#FFD9B8" strokeWidth={1.8} opacity={0.8}>
+      <g stroke="#DFD0FA" strokeWidth={1.8} opacity={0.8}>
         {nodes.map(([x, y], i) => {
           const [nx, ny] = nodes[(i + 1) % nodes.length];
           return <line key={i} x1={x} y1={y} x2={nx} y2={ny} strokeDasharray="3 6" />;
@@ -306,8 +306,8 @@ function FreelanceGlobalScene({ p }: { p: string }) {
       </g>
       {nodes.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={13} fill="#FF927C" opacity={0.28} />
-          <path d={`M${x} ${y + 14} q-11 -12 -11 -21 a11 11 0 1 1 22 0 q0 9 -11 21Z`} fill={i % 2 ? "#5FC9A7" : "#FF927C"} />
+          <circle cx={x} cy={y} r={13} fill="#A87FEE" opacity={0.28} />
+          <path d={`M${x} ${y + 14} q-11 -12 -11 -21 a11 11 0 1 1 22 0 q0 9 -11 21Z`} fill={i % 2 ? "#5FC9A7" : "#A87FEE"} />
           <circle cx={x} cy={y - 7} r={4.4} fill="#FFF7EC" />
         </g>
       ))}
@@ -356,14 +356,14 @@ function AiScene({ p }: { p: string }) {
         <circle cx={36} cy={64} r={4.4} /><circle cx={364} cy={330} r={4.4} />
       </g>
       <circle cx={200} cy={252} r={88} fill="none" stroke="#C5ACF9" strokeWidth={1.6} strokeDasharray="5 10" opacity={0.8} />
-      <circle cx={200} cy={252} r={68} fill="none" stroke="#FF927C" strokeWidth={2} opacity={0.65} />
+      <circle cx={200} cy={252} r={68} fill="none" stroke="#A87FEE" strokeWidth={2} opacity={0.65} />
       <circle cx={200} cy={252} r={50} fill={`url(#${p}-orb)`} />
       <path d="M176 252 q12 -30 24 0 q12 30 24 0" stroke="#FFF7EC" strokeWidth={5} strokeLinecap="round" fill="none" />
       <circle cx={200} cy={252} r={50} fill="none" stroke="#EDE4FD" strokeWidth={2.2} opacity={0.9} />
       {pts.map(([x, y, r], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r={r + 8} fill={i % 3 === 0 ? "#FF927C" : "#874BEC"} opacity={0.24} />
-          <circle cx={x} cy={y} r={r} fill={i % 3 === 0 ? "#FFB49E" : i % 3 === 1 ? "#C5ACF9" : "#8FE3C6"} />
+          <circle cx={x} cy={y} r={r + 8} fill={i % 3 === 0 ? "#A87FEE" : "#874BEC"} opacity={0.24} />
+          <circle cx={x} cy={y} r={r} fill={i % 3 === 0 ? "#C5ACF9" : i % 3 === 1 ? "#C5ACF9" : "#8FE3C6"} />
           <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.32} fill="#FFFFFF" opacity={0.9} />
         </g>
       ))}
@@ -374,7 +374,7 @@ function AiScene({ p }: { p: string }) {
         <rect x={48} y={304} width={58} height={7} rx={3.5} fill="#8FE3C6" opacity={0.85} />
         <rect x={282} y={118} width={86} height={58} rx={12} fill="#FFFFFF" opacity={0.12} />
         <rect x={282} y={118} width={86} height={58} rx={12} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} />
-        <path d="M296 156 l14 -16 l12 10 l20 -22" stroke="#FFB49E" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M296 156 l14 -16 l12 10 l20 -22" stroke="#C5ACF9" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </g>
       <path d="M0 520 L0 478 Q200 442 400 478 L400 520 Z" fill="#120826" />
       <g stroke="#874BEC" strokeWidth={1.6} opacity={0.55}>
@@ -411,8 +411,8 @@ function Web3Scene({ p }: { p: string }) {
       <Cube x={96} y={330} s={52} top="#F5D0FE" left="#A21CAF" right="#701A75" />
       <Cube x={304} y={330} s={52} top="#CFFAFE" left="#0E7490" right="#155E75" />
       <Cube x={200} y={238} s={76} top="#EDE4FD" left="#874BEC" right="#4A2E6E" />
-      <path d="M200 196 L226 238 L200 254 L174 238 Z" fill="#FFD9B8" />
-      <path d="M200 262 L220 244 L200 306 L180 244 Z" fill="#FF927C" opacity={0.92} />
+      <path d="M200 196 L226 238 L200 254 L174 238 Z" fill="#DFD0FA" />
+      <path d="M200 262 L220 244 L200 306 L180 244 Z" fill="#A87FEE" opacity={0.92} />
       <g>
         <circle cx={84} cy={196} r={26} fill="#F59E0B" />
         <circle cx={84} cy={196} r={19} fill="none" stroke="#FDE68A" strokeWidth={3} />
@@ -456,15 +456,15 @@ function CommunityScene({ p }: { p: string }) {
       <Clouds color="#FFE9D2" opacity={0.5} />
       <path d="M0 330 Q110 272 220 318 T400 306 L400 520 L0 520Z" fill="#5B3A8E" opacity={0.72} />
       <path d="M0 386 Q140 332 260 372 T400 366 L400 520 L0 520Z" fill="#3A2257" />
-      <g stroke="#FFD9B8" strokeWidth={2.2} fill="none" opacity={0.9}>
+      <g stroke="#DFD0FA" strokeWidth={2.2} fill="none" opacity={0.9}>
         <path d="M-6 120 Q100 176 200 132 Q300 92 406 140" />
         <path d="M-6 196 Q110 244 210 208 Q310 174 406 214" opacity={0.65} />
       </g>
       <g>
         {[[44, 142], [104, 156], [164, 142], [226, 122], [288, 112], [350, 128]].map(([x, y], i) => (
           <g key={i}>
-            <circle cx={x} cy={y} r={11} fill={i % 2 ? "#FF927C" : "#FFD9A0"} opacity={0.3} />
-            <circle cx={x} cy={y} r={5} fill={i % 2 ? "#FFB49E" : "#FFE9C4"} />
+            <circle cx={x} cy={y} r={11} fill={i % 2 ? "#A87FEE" : "#FFD9A0"} opacity={0.3} />
+            <circle cx={x} cy={y} r={5} fill={i % 2 ? "#C5ACF9" : "#FFE9C4"} />
           </g>
         ))}
       </g>
@@ -472,15 +472,15 @@ function CommunityScene({ p }: { p: string }) {
         <rect x={36} y={206} width={96} height={58} rx={18} fill="#FFF7EC" />
         <path d="M66 264 l-4 22 l30 -22Z" fill="#FFF7EC" />
         <circle cx={62} cy={235} r={7} fill="#874BEC" />
-        <circle cx={84} cy={235} r={7} fill="#FF927C" />
+        <circle cx={84} cy={235} r={7} fill="#A87FEE" />
         <circle cx={106} cy={235} r={7} fill="#5FC9A7" />
         <rect x={268} y={188} width={100} height={62} rx={18} fill="#EDE4FD" />
         <path d="M330 250 l6 24 l-34 -24Z" fill="#EDE4FD" />
-        <path d="M318 202 q14 10 0 20 q-14 10 0 20" stroke="#F9734F" strokeWidth={5} strokeLinecap="round" fill="none" transform="rotate(90 318 222)" />
+        <path d="M318 202 q14 10 0 20 q-14 10 0 20" stroke="#874BEC" strokeWidth={5} strokeLinecap="round" fill="none" transform="rotate(90 318 222)" />
         <circle cx={292} cy={219} r={6} fill="#874BEC" />
         <circle cx={344} cy={219} r={6} fill="#159A73" />
       </g>
-      <Person x={92} y={322} s={1.02} body="#FF927C" skin="#F2C49B" hair="#291747" />
+      <Person x={92} y={322} s={1.02} body="#A87FEE" skin="#F2C49B" hair="#291747" />
       <Person x={200} y={300} s={1.22} body="#874BEC" skin="#C98A5E" hair="#170B2B" />
       <Person x={308} y={322} s={1.02} body="#159A73" skin="#F7D3B0" hair="#5B3A1E" />
       <g stroke="#FFF7EC" strokeWidth={7} strokeLinecap="round" opacity={0.95}>
@@ -502,12 +502,12 @@ function CreativeScene({ p }: { p: string }) {
       <rect width={400} height={520} fill={`url(#${p}-sky)`} />
       <path d="M200 18 L84 380 L316 380Z" fill="#FFE9C4" opacity={0.24} />
       <circle cx={200} cy={54} r={58} fill={`url(#${p}-glow)`} />
-      <circle cx={200} cy={54} r={17} fill="#FFF3D6" />
+      <circle cx={200} cy={54} r={17} fill="#EDE4FD" />
       <Stars opacity={0.4} />
       <g>
         <rect x={108} y={128} width={184} height={224} rx={14} fill="#FFF7EC" />
         <rect x={122} y={142} width={156} height={196} rx={10} fill="#EDE4FD" />
-        <circle cx={238} cy={196} r={30} fill="#FFB49E" />
+        <circle cx={238} cy={196} r={30} fill="#C5ACF9" />
         <path d="M122 338 L182 248 L222 300 L252 262 L278 292 L278 338Z" fill="#6D28D9" />
         <path d="M122 338 L166 282 L206 326 L236 296 L278 330 L278 338Z" fill="#3A2257" opacity={0.85} />
         <path d="M140 196 q30 -34 62 -8 q-28 10 -62 8Z" fill="#5FC9A7" />
@@ -515,7 +515,7 @@ function CreativeScene({ p }: { p: string }) {
       </g>
       <g transform="translate(66 330) rotate(-12)">
         <path d="M0 0 a44 36 0 1 0 30 62 q-16 -4 -10 -18 q5 -12 -8 -16 q-18 -5 -12 -28Z" fill="#FFF7EC" />
-        <circle cx={-18} cy={-14} r={9} fill="#FF927C" />
+        <circle cx={-18} cy={-14} r={9} fill="#A87FEE" />
         <circle cx={8} cy={-22} r={9} fill="#874BEC" />
         <circle cx={22} cy={2} r={9} fill="#5FC9A7" />
         <circle cx={-24} cy={12} r={8} fill="#F59E0B" />
@@ -526,11 +526,11 @@ function CreativeScene({ p }: { p: string }) {
         <circle cx={0} cy={0} r={24} fill="#4A2E6E" />
         <circle cx={0} cy={0} r={15} fill="#A87FEE" />
         <circle cx={-5} cy={-5} r={5} fill="#EDE4FD" />
-        <circle cx={32} cy={-20} r={5} fill="#FF927C" />
+        <circle cx={32} cy={-20} r={5} fill="#A87FEE" />
       </g>
       <g strokeLinecap="round">
         <path d="M318 396 L356 316" stroke="#F59E0B" strokeWidth={8} />
-        <path d="M356 316 l8 -24 l10 20Z" fill="#FF927C" />
+        <path d="M356 316 l8 -24 l10 20Z" fill="#A87FEE" />
         <path d="M84 408 L52 336" stroke="#5FC9A7" strokeWidth={8} />
         <path d="M52 336 l-10 -22 l22 8Z" fill="#874BEC" />
       </g>
@@ -539,20 +539,20 @@ function CreativeScene({ p }: { p: string }) {
         <path d="M368 474 q24 -38 48 -44 q-28 -10 -48 16 q-2 -32 -26 -48 q-4 34 14 56 q-20 -14 -38 -10 q18 20 50 30Z" />
       </g>
       <path d="M0 520 L0 482 Q200 454 400 482 L400 520Z" fill="#1D0F33" />
-      <ellipse cx={200} cy={492} rx={132} ry={15} fill="#FF927C" opacity={0.24} />
+      <ellipse cx={200} cy={492} rx={132} ry={15} fill="#A87FEE" opacity={0.24} />
     </>
   );
 }
 
 const SKIES: Record<string, [string, string, string]> = {
-  "Mainstream Indo": ["#2A1650", "#6D28D9", "#FF927C"],
+  "Mainstream Indo": ["#2A1650", "#6D28D9", "#A87FEE"],
   "Corporate Jatim & ATS": ["#8B6FD8", "#E8B4D8", "#FFE3C2"],
-  "Freelance Lokal": ["#4A2E6E", "#9B5DE5", "#FFB49E"],
+  "Freelance Lokal": ["#4A2E6E", "#9B5DE5", "#C5ACF9"],
   "Freelance Global": ["#14264A", "#3A4A8E", "#159A73"],
   "AI & Remote Tech": ["#170B2B", "#3A2257", "#6D28D9"],
   Web3: ["#1E0A38", "#581C87", "#A21CAF"],
-  "Underground & Komunitas": ["#3A2257", "#9B4A7A", "#FF927C"],
-  creative: ["#3A2257", "#7C4DBE", "#FFB49E"],
+  "Underground & Komunitas": ["#3A2257", "#9B4A7A", "#A87FEE"],
+  creative: ["#3A2257", "#7C4DBE", "#C5ACF9"],
 };
 
 export const OpportunityScene: React.FC<{ category: string; className?: string }> = ({
@@ -579,8 +579,8 @@ export const OpportunityScene: React.FC<{ category: string; className?: string }
         </linearGradient>
         <radialGradient id={`${p}-glow`}>
           <stop offset="0%" stopColor="#FFE9C4" stopOpacity="0.85" />
-          <stop offset="55%" stopColor="#FFB49E" stopOpacity="0.32" />
-          <stop offset="100%" stopColor="#FFB49E" stopOpacity="0" />
+          <stop offset="55%" stopColor="#C5ACF9" stopOpacity="0.32" />
+          <stop offset="100%" stopColor="#C5ACF9" stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`${p}-orb`} cx="0.36" cy="0.3" r="0.9">
           <stop offset="0%" stopColor="#C5ACF9" />

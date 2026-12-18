@@ -20,10 +20,10 @@ import type { ProjectArtwork, ProjectItem, ProjectStatus, SintaStatus } from "..
    neutral surfaces, selective coral, project-specific visuals. */
 
 const STATUS_META: Record<ProjectStatus, { label: string; chip: string }> = {
-  ide: { label: "Ide", chip: "bg-amber-100 text-amber-800" },
+  ide: { label: "Ide", chip: "bg-lavender-100 text-plum-900" },
   direncanakan: { label: "Direncanakan", chip: "bg-[#EDE4FD] text-[#5B21B6]" },
   berjalan: { label: "Berjalan", chip: "bg-[#D7F2E6] text-[#0B6B4F]" },
-  ditunda: { label: "Ditunda", chip: "bg-[#FFE0D2] text-[#9A3412]" },
+  ditunda: { label: "Ditunda", chip: "bg-[#EDE4FD] text-[#4C1D95]" },
   selesai: { label: "Selesai", chip: "bg-[#24143B] text-white" },
   arsip: { label: "Arsip", chip: "bg-[#ECEAF1] text-[#4B4459]" },
 };
@@ -62,9 +62,9 @@ export const deadlineInfo = (iso?: string): { label: string; tone: string } | nu
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diff = Math.round((target.getTime() - today.getTime()) / 86400000);
   const dateLabel = target.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-  if (diff < 0) return { label: `Terlambat ${Math.abs(diff)} hari · ${dateLabel}`, tone: "bg-[#FFE0D2] text-[#9A3412]" };
-  if (diff === 0) return { label: `Tenggat hari ini · ${dateLabel}`, tone: "bg-amber-100 text-amber-800" };
-  if (diff === 1) return { label: `Besok · ${dateLabel}`, tone: "bg-amber-100 text-amber-800" };
+  if (diff < 0) return { label: `Terlambat ${Math.abs(diff)} hari · ${dateLabel}`, tone: "bg-[#EDE4FD] text-[#4C1D95]" };
+  if (diff === 0) return { label: `Tenggat hari ini · ${dateLabel}`, tone: "bg-lavender-100 text-plum-900" };
+  if (diff === 1) return { label: `Besok · ${dateLabel}`, tone: "bg-lavender-100 text-plum-900" };
   return { label: `${diff} hari lagi · ${dateLabel}`, tone: "bg-[#D7F2E6] text-[#0B6B4F]" };
 };
 
@@ -90,7 +90,7 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
     return (
       <div className={`${common} bg-[#24143B]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="arch-g" x1="0" x2="1"><stop offset="0" stopColor="#7038E8" /><stop offset="1" stopColor="#FF7966" /></linearGradient></defs>
+          <defs><linearGradient id="arch-g" x1="0" x2="1"><stop offset="0" stopColor="#7038E8" /><stop offset="1" stopColor="#A87FEE" /></linearGradient></defs>
           {["DOKUMEN", "PARSER", "MODEL", "OUTPUT"].map((t, i) => (
             <g key={t}>
               <rect x={40 + i * 88} y="42" width="62" height="52" rx="10" fill={i === 2 ? "#7038E8" : "none"} stroke={i === 3 ? "#5FC9A7" : "#A87FEE"} strokeWidth="2" />
@@ -99,8 +99,8 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
             </g>
           ))}
           <path d="M58 58h26M58 68h26M58 78h16" stroke="#C5AAFA" strokeWidth="3" strokeLinecap="round" />
-          <path d="M146 56l10 12-10 12M168 56l-10 12 10 12" stroke="#FFB49E" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <circle cx="247" cy="56" r="5" fill="#fff" /><circle cx="233" cy="76" r="5" fill="#FFB49E" /><circle cx="261" cy="76" r="5" fill="#5FC9A7" />
+          <path d="M146 56l10 12-10 12M168 56l-10 12 10 12" stroke="#C5ACF9" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="247" cy="56" r="5" fill="#fff" /><circle cx="233" cy="76" r="5" fill="#C5ACF9" /><circle cx="261" cy="76" r="5" fill="#5FC9A7" />
           <path d="M247 56L233 76M247 56l14 20M233 76h28" stroke="#fff" strokeWidth="1.6" opacity=".7" />
           <ellipse cx="335" cy="56" rx="17" ry="6" fill="none" stroke="#5FC9A7" strokeWidth="2.5" />
           <path d="M318 56v24c0 3.3 7.6 6 17 6s17-2.7 17-6V56" fill="none" stroke="#5FC9A7" strokeWidth="2.5" />
@@ -114,11 +114,11 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
           <rect x="70" y="18" width="260" height="118" rx="12" fill="#fff" stroke="#DCCBF2" strokeWidth="2" />
           <path d="M70 30a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v14H70z" fill="#24143B" />
-          <circle cx="88" cy="31" r="4" fill="#FF7966" /><circle cx="102" cy="31" r="4" fill="#FFB49E" /><circle cx="116" cy="31" r="4" fill="#5FC9A7" />
+          <circle cx="88" cy="31" r="4" fill="#A87FEE" /><circle cx="102" cy="31" r="4" fill="#C5ACF9" /><circle cx="116" cy="31" r="4" fill="#5FC9A7" />
           <rect x="88" y="58" width="96" height="12" rx="6" fill="#24143B" />
           <rect x="88" y="78" width="70" height="8" rx="4" fill="#C5AAFA" />
           <rect x="88" y="98" width="58" height="20" rx="10" fill="#7038E8" />
-          <circle cx="252" cy="82" r="17" fill="#FF7966" opacity=".85" />
+          <circle cx="252" cy="82" r="17" fill="#A87FEE" opacity=".85" />
           <rect x="284" y="58" width="30" height="48" rx="8" fill="#24143B" />
           <rect x="88" y="126" width="224" height="4" rx="2" fill="#EDE4FD" />
         </svg>
@@ -129,11 +129,11 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
     return (
       <div className={`${common} bg-[#24143B]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <circle cx="330" cy="34" r="26" fill="#FF7966" opacity=".9" />
+          <circle cx="330" cy="34" r="26" fill="#A87FEE" opacity=".9" />
           <circle cx="60" cy="30" r="2.5" fill="#fff" /><circle cx="120" cy="52" r="2" fill="#C5AAFA" /><circle cx="210" cy="26" r="2.5" fill="#fff" /><circle cx="290" cy="96" r="2" fill="#C5AAFA" />
           <path d="M258 34c14 22 14 58-4 88l-34-10c-4-34 10-64 38-78z" fill="#F7F7FB" />
           <circle cx="242" cy="66" r="12" fill="#24143B" /><circle cx="242" cy="66" r="7" fill="#5FC9A7" />
-          <path d="M220 112l-34 22 10-38zM254 122l-8 34-16-30z" fill="#FF7966" />
+          <path d="M220 112l-34 22 10-38zM254 122l-8 34-16-30z" fill="#A87FEE" />
           <path d="M40 128h150" stroke="#7038E8" strokeWidth="4" strokeLinecap="round" />
           <path d="M70 128v-22h34l-8 8 8 8H70" fill="#5FC9A7" />
         </svg>
@@ -144,9 +144,9 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
     return (
       <div className={`${common} bg-[#24143B]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          {[34, 56, 44, 78, 98].map((v, i) => <rect key={i} x={70 + i * 48} y={124 - v} width="30" height={v} rx="5" fill={i === 4 ? "#FF7966" : "#7038E8"} opacity={0.55 + i * 0.11} />)}
+          {[34, 56, 44, 78, 98].map((v, i) => <rect key={i} x={70 + i * 48} y={124 - v} width="30" height={v} rx="5" fill={i === 4 ? "#A87FEE" : "#7038E8"} opacity={0.55 + i * 0.11} />)}
           <path d="M70 96l52-24 46 14 54-38 58-24" fill="none" stroke="#5FC9A7" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="322" cy="38" r="19" fill="#FFB49E" /><text x="322" y="44" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7C2D12">Rp</text>
+          <circle cx="322" cy="38" r="19" fill="#C5ACF9" /><text x="322" y="44" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7C2D12">Rp</text>
         </svg>
       </div>
     );
@@ -158,7 +158,7 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
           <path d="M200 44c-26-14-58-16-88-6v72c30-10 62-8 88 6 26-14 58-16 88-6V38c-30-10-62-8-88 6z" fill="#fff" stroke="#7038E8" strokeWidth="3" />
           <path d="M200 44v72" stroke="#7038E8" strokeWidth="3" />
           <path d="M128 58h52M128 74h52M128 90h34M220 58h52M220 74h52M220 90h34" stroke="#C5AAFA" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="322" cy="36" r="15" fill="#FF7966" /><path d="M322 58v14M306 92h32" stroke="#24143B" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="322" cy="36" r="15" fill="#A87FEE" /><path d="M322 58v14M306 92h32" stroke="#24143B" strokeWidth="4" strokeLinecap="round" />
         </svg>
       </div>
     );
@@ -168,10 +168,10 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
       <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
         <rect x="86" y="26" width="150" height="96" rx="10" fill="#F7F7FB" />
         <path d="M98 104l38-42 30 26 24-20 34 36z" fill="#7038E8" />
-        <circle cx="128" cy="52" r="12" fill="#FF7966" />
+        <circle cx="128" cy="52" r="12" fill="#A87FEE" />
         <circle cx="292" cy="62" r="34" fill="none" stroke="#C5AAFA" strokeWidth="10" strokeDasharray="20 14" />
-        <circle cx="270" cy="50" r="8" fill="#FF7966" /><circle cx="306" cy="44" r="8" fill="#5FC9A7" /><circle cx="314" cy="78" r="8" fill="#FFB49E" /><circle cx="278" cy="84" r="8" fill="#7038E8" />
-        <path d="M316 108l34-34 10 10-34 34-14 4z" fill="#FFB49E" />
+        <circle cx="270" cy="50" r="8" fill="#A87FEE" /><circle cx="306" cy="44" r="8" fill="#5FC9A7" /><circle cx="314" cy="78" r="8" fill="#C5ACF9" /><circle cx="278" cy="84" r="8" fill="#7038E8" />
+        <path d="M316 108l34-34 10 10-34 34-14 4z" fill="#C5ACF9" />
       </svg>
     </div>
   );
@@ -376,7 +376,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
           )}
         </div>
 
-        <div className="mt-4 border-l-[3px] border-[#FF7966] pl-3.5">
+        <div className="mt-4 border-l-[3px] border-[#A87FEE] pl-3.5">
           <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-[#7038E8]">Langkah berikutnya</p>
           {editingNext ? (
             <div className="mt-2">
@@ -436,7 +436,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
           )}
           {card.status !== "arsip" && (
             confirmArchive ? (
-              <button onClick={archive} className={`${btnBase} ml-auto bg-[#FF7966] text-[#3B1206] hover:bg-[#FF8A75]`}>
+              <button onClick={archive} className={`${btnBase} ml-auto bg-[#A87FEE] text-[#FFFFFF] hover:bg-[#A87FEE]`}>
                 Yakin arsipkan?
               </button>
             ) : (
@@ -471,14 +471,14 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                       ))}
                     </select>
                     {confirmDelete ? (
-                      <button onClick={() => deleteProject(card.custom!.id)} className={`${btnBase} bg-[#C2410C] text-white`}>
+                      <button onClick={() => deleteProject(card.custom!.id)} className={`${btnBase} bg-[#5B21B6] text-white`}>
                         Yakin hapus?
                       </button>
                     ) : (
                       <button
                         onClick={() => setConfirmDelete(true)}
                         aria-label={`Hapus proyek ${card.title}`}
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[#675E75] transition hover:bg-[#FFE0D2] hover:text-[#9A3412] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7966]"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[#675E75] transition hover:bg-[#EDE4FD] hover:text-[#4C1D95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87FEE]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -651,14 +651,14 @@ export const ProjectsPage: React.FC = () => {
             alt=""
             className="h-full w-full object-cover [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)] [mask-image:linear-gradient(to_right,transparent,black_18%)]"
           />
-          <div className="absolute inset-y-0 left-[7%] w-[3px] -skew-x-[8deg] bg-[#FF7966]" />
+          <div className="absolute inset-y-0 left-[7%] w-[3px] -skew-x-[8deg] bg-[#A87FEE]" />
         </div>
         <div className="relative max-w-[60%] p-5 max-sm:max-w-none sm:p-8">
-          <p className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#FFB49E]">
+          <p className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#C5ACF9]">
             <Layers className="h-4 w-4" /> Projects · Building & delivery
           </p>
           <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-tight sm:text-[42px] xl:text-5xl">
-            Bangun. <span className="text-[#FF7966]">Selesaikan.</span> Ulangi.
+            Bangun. <span className="text-[#A87FEE]">Selesaikan.</span> Ulangi.
           </h1>
           <p className="mt-2.5 max-w-md text-base font-light leading-relaxed text-[#E9E3F7]">
             Proyek nyata yang sedang kamu jalani, dari tugas akhir sampai freelance.
@@ -774,7 +774,7 @@ export const ProjectsPage: React.FC = () => {
                 onClick={() => setFilter(f.id)}
                 className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${filter === f.id ? "border-[#24143B] bg-[#24143B] text-white" : "border-[#E7E3ED] bg-white text-[#4B4459] hover:text-[#231637]"}`}
               >
-                {f.label} <span className={filter === f.id ? "text-[#FFB49E]" : "text-[#7038E8]"}>{count}</span>
+                {f.label} <span className={filter === f.id ? "text-[#C5ACF9]" : "text-[#7038E8]"}>{count}</span>
               </button>
             );
           })}

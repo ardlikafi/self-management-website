@@ -121,7 +121,7 @@ export const TechText: React.FC<TechTextProps> = ({
       const particles = particlesRef.current;
       const ripples = ripplesRef.current;
 
-      // Ripples in #EA580C orange
+      // Ripples in #6D28D9 orange
       for (let i = ripples.length - 1; i >= 0; i--) {
         const ripple = ripples[i];
         ripple.radius += 3.2;
@@ -193,7 +193,7 @@ export const TechText: React.FC<TechTextProps> = ({
         if (inProximity) {
           // Wireframe blueprint effect
           ctx.rect(p.x - 1, p.y - 1, 2, 2);
-          ctx.fillStyle = "#EA580C";
+          ctx.fillStyle = "#6D28D9";
           ctx.fill();
 
           if (i % 3 === 0 && i + 1 < pLen) {

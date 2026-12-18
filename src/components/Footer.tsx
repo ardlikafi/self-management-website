@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
         {/* Left: Author & Title */}
         <div className="flex items-center gap-3">
           <div className="w-5 h-5 border border-[#111111]/20 rounded-[3px] flex items-center justify-center bg-[#F5F3EF]">
-            <div className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
+            <div className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
           </div>
           <span className="text-[#111111] font-semibold">
             Ardli Kafi Murobby — Personal Career OS
@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
             onClick={exportBackupJson}
             className="flex items-center gap-1.5 text-[#57575F] hover:text-[#111111] transition-colors"
           >
-            <Download strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+            <Download strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
             <span>Ekspor Backup JSON</span>
           </button>
 

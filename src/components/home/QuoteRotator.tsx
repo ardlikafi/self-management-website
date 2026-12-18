@@ -27,7 +27,7 @@ export const QuoteRotator: React.FC = () => {
 
   return (
     <div
-      className="relative overflow-hidden rounded-[1.4rem] border border-[#F3D9CF] bg-gradient-to-r from-[#FFF1E8] via-[#FDECEC] to-lavender-50 px-5 py-4 shadow-card"
+      className="relative overflow-hidden rounded-[1.4rem] border border-lavender-200 bg-gradient-to-r from-lavender-50 via-white to-lavender-50 px-5 py-4 shadow-card"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

@@ -68,7 +68,7 @@ export const VisionPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
         eyebrow={<><Leaf className="h-4 w-4" /> Vision &amp; Reflection · Arah Jangka Panjang</>}
-        title={<>Visi dulu, <span className="text-[#FF5C47]">langkah</span> <span className="font-light text-[#D8D0EC]">menyusul.</span></>}
+        title={<>Visi dulu, <span className="text-[#874BEC]">langkah</span> <span className="font-light text-[#D8D0EC]">menyusul.</span></>}
         desc={vision.focusStatement}
         stats={[
           { n: `${totalDone}/${totalItems}`, label: "Checklist horizon selesai" },
@@ -160,7 +160,7 @@ export const VisionPage: React.FC = () => {
                 <button
                   onClick={() => deleteChecklistItem(active, item.id)}
                   aria-label={`Hapus: ${item.text}`}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#FFE0D2] hover:text-[#9A3412]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#EDE4FD] hover:text-[#4C1D95]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -210,7 +210,7 @@ export const VisionPage: React.FC = () => {
                     <p className="text-[13px] font-medium tabular-nums text-[#675E75]">
                       {new Date(r.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#675E75] hover:bg-[#FFE0D2] hover:text-[#9A3412]">
+                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#675E75] hover:bg-[#EDE4FD] hover:text-[#4C1D95]">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -228,8 +228,8 @@ export const VisionPage: React.FC = () => {
         <div className="space-y-4">
           {/* Kutipan */}
           <section aria-label="Kutipan" className="relative overflow-hidden rounded-[16px] border border-[#1E0F38]/35 bg-[#1E0F38] p-5 text-white sm:p-7">
-            <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
-            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">
+            <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#C5ACF9]">
               <QuoteIcon className="h-4 w-4" /> Kutipan pengingat
             </p>
             {quote && (
@@ -239,7 +239,7 @@ export const VisionPage: React.FC = () => {
                 <div className="mt-5 flex flex-wrap gap-2">
                   <button className={btnSoft} onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}>Kutipan berikutnya</button>
                   <button className={btnSoft} aria-pressed={isFav} onClick={() => toggleFavoriteQuote(quote.text)}>
-                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#FF5C47] text-[#FF5C47]" : ""}`} /> {isFav ? "Favorit" : "Jadikan favorit"}
+                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : ""}`} /> {isFav ? "Favorit" : "Jadikan favorit"}
                   </button>
                   {quote.id && (
                     <button className={btnSoft} onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}>

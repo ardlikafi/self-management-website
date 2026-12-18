@@ -118,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             <item.icon className="relative z-10 h-[18px] w-[18px] shrink-0" strokeWidth={1.9} />
             <span className="relative z-10 truncate">{item.label}</span>
             {item.dot && (
-              <span className="relative z-10 ml-auto h-2 w-2 rounded-full bg-amber-300" aria-hidden />
+              <span className="relative z-10 ml-auto h-2 w-2 rounded-full bg-lavender-300" aria-hidden />
             )}
             {typeof item.badge === "number" && item.badge > 0 && (
               <span className="relative z-10 ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-coral-strong px-1 text-[11px] font-bold text-white">
@@ -142,11 +142,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
       {/* ===== Desktop sidebar ===== */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col overflow-y-auto bg-gradient-to-b from-plum-900 via-[#2E1A4E] to-plum-800 text-white lg:flex">
         <div className="px-5 pb-4 pt-5">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="LifeOS — Creative Opportunity OS, beranda">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="LifeOS — Personal Life OS, beranda">
             <LogoMark className="h-9 w-9 shrink-0" />
             <span className="leading-tight">
               <span className="block font-display text-[22px] font-extrabold tracking-tight">LifeOS</span>
-              <span className="block text-[10.5px] font-medium text-lavender-300">Creative Opportunity OS</span>
+              <span className="block text-[10.5px] font-medium text-lavender-300">Personal Life OS</span>
             </span>
           </Link>
         </div>
@@ -193,7 +193,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
           <LogoMark className="h-8 w-8" />
           <span className="leading-tight">
             <span className="block font-display text-lg font-extrabold">LifeOS</span>
-            <span className="block text-[9.5px] text-lavender-300">Creative Opportunity OS</span>
+            <span className="block text-[9.5px] text-lavender-300">Personal Life OS</span>
           </span>
         </Link>
         <div className="ml-auto flex items-center gap-2">

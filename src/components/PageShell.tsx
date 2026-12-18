@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-/* Bahasa visual final Modul 3-5: plum/violet/coral, Inter Tight tipis,
+/* Bahasa visual final Modul 3-5: plum/violet/lavender, Inter yang tegas,
    teks pendukung thin 300, tombol Soft Pill, hairline, shadow sangat tipis. */
 
 export const btnPrimary =
@@ -28,11 +28,11 @@ export const PageHero: React.FC<{
       transition={{ duration: 0.4 }}
       className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
     >
-      <div className="absolute inset-y-0 left-0 w-[3px] bg-[#FF5C47]" aria-hidden="true" />
+      <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
       <div className="p-6 sm:p-9">
-        <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#FF9A8A]">{eyebrow}</p>
-        <h1 className="mt-3 max-w-[18ch] text-[36px] font-semibold leading-[1.02] tracking-tight [text-wrap:balance] sm:text-[52px]">{title}</h1>
-        <p className="mt-3 max-w-[54ch] text-base font-light leading-relaxed text-[#E9E3F7]">{desc}</p>
+        <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-lavender-300">{eyebrow}</p>
+        <h1 className="mt-3 max-w-[18ch] text-[36px] font-bold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-[52px]">{title}</h1>
+        <p className="mt-3 max-w-[54ch] text-base font-normal leading-relaxed text-[#E9E3F7]">{desc}</p>
         {children}
         {stats && stats.length > 0 && (
           <dl className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-4">

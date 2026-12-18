@@ -183,7 +183,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                             {item.category}
                           </span>
                           {item.isBookmarked && (
-                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C] fill-[#EA580C]" />
+                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9] fill-[#6D28D9]" />
                           )}
                         </div>
                         <p className="text-xs text-[#57575F] truncate mt-1">
@@ -193,7 +193,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
                       <div className="shrink-0">
                         {isSelected && (
-                          <span className="flex items-center gap-1 text-xs text-[#EA580C] font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-[#6D28D9] font-semibold">
                             Buka <ArrowRight strokeWidth={2} className="w-3.5 h-3.5" />
                           </span>
                         )}
