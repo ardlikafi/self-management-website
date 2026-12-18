@@ -11,7 +11,6 @@ import {
   Plus,
   Search,
   Sun,
-  Zap,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { QuoteRotator } from "../components/home/QuoteRotator";
@@ -126,102 +125,61 @@ export const HomePage: React.FC = () => {
           </div>
         </header>
 
-        {/* ===== Hybrid hero ===== */}
-        <section className="relative mt-6 grid items-start gap-10 xl:mt-4 xl:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] xl:gap-7">
+        {/* ===== Editorial split hero ===== */}
+        <section className="relative mt-7 grid items-center gap-7 xl:mt-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] xl:gap-10">
+          <div className="relative z-10 min-w-0">
+            <motion.div {...fadeUp(0.05)}>
+              <h1 className="max-w-[680px] font-serif text-[44px] font-normal leading-[0.98] tracking-[-0.035em] text-plum-900 sm:text-[56px] xl:text-[64px]">
+                Hari ini,
+                <span className="block text-[#76538D]">mulai dari mana?</span>
+              </h1>
+            </motion.div>
 
-
-          <div className="relative z-10 min-w-0 xl:pr-8">
-            <motion.h1
-              {...fadeUp(0.05)}
-              className="max-w-[760px] font-display text-[40px] font-bold leading-[1.06] tracking-[-0.045em] text-plum-900 sm:text-[48px] xl:text-[52px]"
-            >
-              Hari ini,
-              <span className="block font-semibold text-brand">mulai dari mana?</span>
-            </motion.h1>
-
-            <motion.p
-              {...fadeUp(0.14)}
-              className="mt-4 max-w-[460px] text-[16px] leading-[1.7] text-ink-muted"
-            >
+            <motion.p {...fadeUp(0.12)} className="mt-5 max-w-[560px] text-[16px] leading-[1.7] text-ink-muted sm:text-[17px]">
               Aku bantu merapikan prioritas, mencatat ide, dan menyiapkan langkah berikutnya—agar
               urusan kerja dan rencana pribadimu tidak menumpuk di kepala.
             </motion.p>
 
-            <motion.div
-              aria-hidden
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 hidden h-[145px] items-center justify-center xl:flex"
-            >
-              <img
-                src="/assets/opportunity-os/hero-creator.webp"
-                alt=""
-                width={440}
-                height={293}
-                loading="eager"
-                decoding="async"
-                className="h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(92,53,190,0.18)]"
-              />
-            </motion.div>
-
-            <motion.div {...fadeUp(0.24)} className="mt-6 max-w-[500px]">
+            <motion.div {...fadeUp(0.2)} className="mt-6 max-w-[560px]">
               <QuoteRotator />
             </motion.div>
 
-            <motion.div {...fadeUp(0.34)} className="mt-5 flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => scrollToId("quick-capture", "input")}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#A855F7] whitespace-nowrap px-4 font-display text-[13px] font-bold text-white shadow-pop transition-transform hover:-translate-y-0.5 active:translate-y-0"
-              >
-                <Plus className="h-4.5 w-4.5 h-[18px] w-[18px]" strokeWidth={2.6} />
+            <motion.div {...fadeUp(0.28)} className="mt-5 flex flex-wrap items-center gap-2">
+              <button onClick={() => scrollToId("quick-capture", "input")} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-plum-900 px-5 font-display text-[13px] font-bold text-white shadow-card transition-colors hover:bg-plum-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+                <Plus className="h-[18px] w-[18px]" strokeWidth={2.4} />
                 Catat ide atau tugas
               </button>
-              <Link
-                to="/discover"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
-              >
-                <Compass className="h-[18px] w-[18px]" strokeWidth={2.1} />
-                Jelajahi Peluang
+              <Link to="/discover" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white px-4 font-display text-[13px] font-bold text-plum-900 transition-colors hover:border-brand hover:text-brand">
+                <Compass className="h-[18px] w-[18px]" strokeWidth={2} />
+                Jelajahi peluang
               </Link>
-              <button
-                onClick={() => scrollToId("today-focus")}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
-              >
-                <Play className="h-4 w-4 fill-current" strokeWidth={2.2} />
-                Buka fokus hari ini
+              <button onClick={() => scrollToId("today-focus")} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white px-4 font-display text-[13px] font-bold text-plum-900 transition-colors hover:border-brand hover:text-brand">
+                <Play className="h-4 w-4 fill-current" strokeWidth={2} />
+                Fokus hari ini
               </button>
             </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 min-w-0 xl:pl-5"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="flex items-center gap-2 font-display text-[22px] font-extrabold tracking-tight text-plum-900">
-                  <Zap className="h-5 w-5 fill-lavender-300 text-brand" strokeWidth={1.8} />
-                  Peluang untuk ditinjau
-                </h2>
-                <p className="mt-0.5 text-[13px] text-ink-muted">
-                  {savedCount} sumber yang kamu simpan. Buka detailnya untuk memilih langkah berikutnya.
-                </p>
-              </div>
-              <Link
-                to="/discover"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] font-bold text-brand transition-colors hover:bg-lavender-50"
-              >
-                Lihat Semua
-                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-              </Link>
-            </div>
-            <div className="mt-2">
-              <OpportunityCarousel />
+          <motion.div initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }} className="relative z-10 min-w-0">
+            <div className="flex min-h-[250px] items-center justify-center overflow-hidden rounded-[1.75rem] border border-[#E6DFD3] bg-[#F1EDE4] p-3 sm:min-h-[330px] sm:p-5 xl:min-h-[410px]">
+              <img src="/assets/opportunity-os/hero-creator.webp" alt="Ilustrasi ruang kerja kreatif" width={440} height={293} loading="eager" decoding="async" className="max-h-[390px] w-full object-contain mix-blend-multiply" />
             </div>
           </motion.div>
+        </section>
+
+        {/* ===== Opportunity spotlight ===== */}
+        <section className="relative z-10 mt-12 border-t border-lavender-200/70 pt-7" aria-label="Peluang untuk ditinjau">
+          <motion.div {...fadeUp(0.12)} className="flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-[620px]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.13em] text-ink-muted">Disimpan untuk ditinjau</p>
+              <h2 className="mt-1 font-display text-[24px] font-bold tracking-tight text-plum-900 sm:text-[28px]">Peluang yang ingin kamu cek</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">{savedCount} sumber tersimpan. Buka catatan untuk memilih langkah berikutnya.</p>
+            </div>
+            <Link to="/discover" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-brand transition-colors hover:bg-lavender-50">
+              Lihat semua <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
+            </Link>
+          </motion.div>
+          <div className="mt-3"><OpportunityCarousel /></div>
         </section>
 
         {/* ===== Living Workspace (mobile/tablet; desktop ada di sidebar) ===== */}
