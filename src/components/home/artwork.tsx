@@ -5,16 +5,16 @@ import React, { useId } from "react";
 export const LogoMark: React.FC<{ className?: string }> = ({ className = "h-9 w-9" }) => {
   const gid = useId().replace(/:/g, "");
   return (
-  <svg viewBox="0 0 40 40" className={className} aria-hidden>
-    <defs>
-      <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#A87FEE" />
-        <stop offset="1" stopColor="#874BEC" />
-      </linearGradient>
-    </defs>
-    <path d="M20 3 35 34h-8.4L20 18.6 13.4 34H5L20 3Z" fill={`url(#${gid})`} />
-    <circle cx="20" cy="28.5" r="3" fill="#EDE4FD" />
-  </svg>
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#C5ACF9" />
+          <stop offset="1" stopColor="#874BEC" />
+        </linearGradient>
+      </defs>
+      <path d="M11 8v19a5 5 0 0 0 5 5h17" fill="none" stroke={`url(#${gid})`} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="22" y="8" width="11" height="8" rx="3" fill="#C5ACF9" />
+    </svg>
   );
 };
 

@@ -1,7 +1,7 @@
 {
   "name": "LifeOS — Personal Life OS",
   "short_name": "LifeOS",
-  "description": "Ruang kerja personal untuk menangkap ide, mengejar peluang, dan mengelola proyek serta target jangka panjang.",
+  "description": "Ruang kerja pribadi untuk mengatur tugas, proyek, karier, dan peluang dalam satu tempat.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",

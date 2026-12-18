@@ -1,21 +1,7 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useId,
-  useMemo,
-  useState,
-} from "react";
+import React, { createContext, useContext, useEffect, useId, useMemo, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { MoonStar, Sparkles, Sun, Sunrise, Sunset } from "lucide-react";
 
 export type Mood = "morning" | "day" | "evening" | "night";
-export type MoodMode = "auto" | Mood;
-
-const STORAGE_KEY = "creative-opportunity-os:mood";
-const MODES: MoodMode[] = ["auto", "morning", "day", "evening", "night"];
-
 export const MOOD_LABELS: Record<Mood, string> = {
   morning: "Pagi",
   day: "Siang",
@@ -37,64 +23,26 @@ export function moodForHour(hour: number): Mood {
   return "night";
 }
 
-function readStoredMode(): MoodMode {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw && (MODES as string[]).includes(raw)) return raw as MoodMode;
-  } catch {
-    /* penyimpanan tidak tersedia, pakai otomatis */
-  }
-  return "auto";
-}
-
 interface MoodContextValue {
-  mode: MoodMode;
   mood: Mood;
-  setMode: (mode: MoodMode) => void;
 }
 
 const MoodContext = createContext<MoodContextValue | null>(null);
 
 export const MoodProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [mode, setModeState] = useState<MoodMode>(() => readStoredMode());
   const [, setMinuteTick] = useState(0);
 
   useEffect(() => {
-    if (mode !== "auto") return;
-    const id = window.setInterval(() => setMinuteTick((t) => t + 1), 60_000);
+    const id = window.setInterval(() => setMinuteTick((tick) => tick + 1), 60_000);
     return () => window.clearInterval(id);
-  }, [mode]);
-
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== STORAGE_KEY) return;
-      if (e.newValue && (MODES as string[]).includes(e.newValue)) {
-        setModeState(e.newValue as MoodMode);
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const setMode = useCallback((next: MoodMode) => {
-    setModeState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* abaikan bila penyimpanan tidak tersedia */
-    }
-  }, []);
-
-  const mood: Mood = mode === "auto" ? moodForHour(new Date().getHours()) : mode;
-
-  const value = useMemo<MoodContextValue>(
-    () => ({ mode, mood, setMode }),
-    [mode, mood, setMode],
-  );
+  const mood: Mood = moodForHour(new Date().getHours());
+  const value = useMemo<MoodContextValue>(() => ({ mood }), [mood]);
 
   return (
     <MoodContext.Provider value={value}>
-      <div className="contents" data-mood={mood} data-mood-mode={mode}>
+      <div className="contents" data-mood={mood}>
         {children}
       </div>
     </MoodContext.Provider>
@@ -922,59 +870,6 @@ export const LivingWorkspaceScene: React.FC<LivingWorkspaceSceneProps> = ({
   );
 };
 
-const MODE_OPTIONS: Array<{ mode: MoodMode; label: string; icon: React.ElementType }> = [
-  { mode: "auto", label: "Auto", icon: Sparkles },
-  { mode: "morning", label: "Pagi", icon: Sunrise },
-  { mode: "day", label: "Siang", icon: Sun },
-  { mode: "evening", label: "Sore", icon: Sunset },
-  { mode: "night", label: "Malam", icon: MoonStar },
-];
-
-export interface MoodControlProps {
-  variant?: "dark" | "light";
-  className?: string;
-}
-
-export const MoodControl: React.FC<MoodControlProps> = ({ variant = "dark", className }) => {
-  const { mode, setMode } = useMood();
-  const dark = variant === "dark";
-
-  return (
-    <div
-      role="group"
-      aria-label="Suasana ruang kerja"
-      className={`grid grid-cols-5 gap-1 rounded-2xl border p-1 ${
-        dark ? "border-white/10 bg-white/[0.07]" : "border-lavender-200 bg-lavender-50"
-      } ${className ?? ""}`}
-    >
-      {MODE_OPTIONS.map((opt) => {
-        const active = mode === opt.mode;
-        return (
-          <button
-            key={opt.mode}
-            type="button"
-            aria-pressed={active}
-            title={opt.mode === "auto" ? "Otomatis mengikuti jam" : opt.label}
-            onClick={() => setMode(opt.mode)}
-            className={`flex min-h-10 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[9.5px] font-bold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 ${
-              dark ? "focus-visible:ring-lavender-300" : "focus-visible:ring-brand"
-            } ${
-              active
-                ? "bg-gradient-to-br from-brand to-[#A855F7] text-white shadow-pop"
-                : dark
-                  ? "text-lavender-200/70 hover:bg-white/[0.08] hover:text-white"
-                  : "text-ink-muted hover:bg-white hover:text-ink"
-            }`}
-          >
-            <opt.icon className="h-4 w-4 shrink-0" strokeWidth={2.1} aria-hidden />
-            {opt.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-};
-
 export interface LivingWorkspaceCardProps {
   variant?: "dark" | "light";
   compact?: boolean;
@@ -986,13 +881,12 @@ export const LivingWorkspaceCard: React.FC<LivingWorkspaceCardProps> = ({
   compact = false,
   className,
 }) => {
-  const { mode, mood } = useMood();
+  const { mood } = useMood();
   const dark = variant === "dark";
 
   return (
     <section
       data-mood={mood}
-      data-mood-mode={mode}
       aria-label="Ruang kerja personal"
       className={`overflow-hidden rounded-3xl border ${
         dark
@@ -1020,17 +914,14 @@ export const LivingWorkspaceCard: React.FC<LivingWorkspaceCardProps> = ({
           >
             {MOOD_TAGLINES[mood]}
           </p>
-          {mode === "auto" && (
-            <span
-              className={`ml-auto shrink-0 text-[10px] font-semibold ${
-                dark ? "text-lavender-300" : "text-ink-muted"
-              }`}
-            >
-              Otomatis
-            </span>
-          )}
+          <span
+            className={`ml-auto shrink-0 text-[10px] font-semibold ${
+              dark ? "text-lavender-300" : "text-ink-muted"
+            }`}
+          >
+            Mengikuti waktu
+          </span>
         </div>
-        <MoodControl variant={variant} />
       </div>
     </section>
   );
