@@ -37,7 +37,7 @@ const OpportunityCard: React.FC<{ portal: JobPortal; active: boolean }> = ({ por
   const [flipped, setFlipped] = useState(false);
   return (
     <motion.article
-      animate={{ opacity: active ? 1 : 0.92 }}
+      animate={{ opacity: active ? 1 : 0.92, rotateY: flipped ? 180 : 0 }}
       whileHover={reduceMotion || flipped ? undefined : { y: -3 }}
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("button, a")) return;
@@ -49,16 +49,11 @@ const OpportunityCard: React.FC<{ portal: JobPortal; active: boolean }> = ({ por
         setFlipped((value) => !value);
       }}
       transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-      className="perspective-1200 relative aspect-[3/4] overflow-hidden rounded-2xl bg-plum-950 ring-1 ring-plum-950/15"
+      className="perspective-1200 preserve-3d relative aspect-[3/4] overflow-hidden rounded-2xl bg-plum-950 ring-1 ring-plum-950/15"
       style={{ boxShadow: active ? "0 18px 32px -20px rgba(29,15,51,.65)" : "0 10px 24px -20px rgba(29,15,51,.5)" }}
       aria-label={`Peluang tersimpan ${portal.name}. Klik kartu atau tekan Enter untuk membalik.`}
       tabIndex={0}
     >
-      <motion.div
-        className="preserve-3d absolute inset-0"
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-      >
       <div aria-hidden={flipped} ref={(node) => node?.toggleAttribute("inert", flipped)} className="backface-hidden absolute inset-0 overflow-hidden rounded-2xl">
         <div className="absolute inset-0" aria-hidden="true"><OpportunityScene category={portal.category} className="h-full w-full transition-transform duration-500 motion-reduce:transition-none" /></div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160A2E] via-[#1D0F33]/35 to-[#160A2E]/10" aria-hidden="true" />
@@ -85,7 +80,6 @@ const OpportunityCard: React.FC<{ portal: JobPortal; active: boolean }> = ({ por
         <div className="mt-4 border-t border-white/15 pt-3 text-[11px] leading-relaxed text-white/65"><CheckCircle2 className="mr-1 inline h-3.5 w-3.5 text-lavender-300" />{formatChecked(portal.lastCheckedAt)}{portal.checkCount > 0 ? ` · ${portal.checkCount}x dibuka` : ""}</div>
         <div className="mt-3 flex flex-wrap gap-2"><a href={portal.url} target="_blank" rel="noreferrer" onClick={() => markPortalChecked(portal.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-3.5 text-[11px] font-semibold text-white hover:bg-brand-strong">Buka sumber <ArrowUpRight className="h-3.5 w-3.5" /></a><button onClick={() => setFlipped(false)} className="min-h-10 rounded-full px-3 text-[11px] font-semibold text-lavender-200 hover:bg-white/10">Kembali</button></div>
       </div>
-      </motion.div>
     </motion.article>
   );
 };

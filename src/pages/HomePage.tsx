@@ -18,7 +18,6 @@ import { QuoteRotator } from "../components/home/QuoteRotator";
 import { OpportunityCarousel } from "../components/home/OpportunityCarousel";
 import { BentoGrid } from "../components/home/BentoGrid";
 import { LivingWorkspaceCard } from "../components/home/LivingWorkspace";
-import { SparkleMarks } from "../components/home/artwork";
 
 function greetingForHour(hour: number): string {
   if (hour < 11) return "Selamat pagi";
@@ -93,7 +92,6 @@ export const HomePage: React.FC = () => {
           <p className="flex items-center gap-2 text-[13.5px] font-semibold text-ink">
             <Sun className="h-[18px] w-[18px] text-brand" strokeWidth={2.2} />
             {greeting}, Ardli!
-            <span aria-hidden className="text-brand">✦</span>
           </p>
 
           <div className="ml-auto flex items-center gap-2.5">
@@ -135,33 +133,15 @@ export const HomePage: React.FC = () => {
           <div className="relative z-10 min-w-0 xl:pr-8">
             <motion.h1
               {...fadeUp(0.05)}
-              className="font-display text-[42px] font-extrabold leading-[1.04] tracking-tight text-plum-900 sm:text-[54px] xl:text-[56px]"
+              className="max-w-[760px] font-display text-[40px] font-bold leading-[1.06] tracking-[-0.045em] text-plum-900 sm:text-[48px] xl:text-[52px]"
             >
               Hari ini,
-              <br />
-              <span className="relative inline-block italic text-brand">
-                mulai dari mana?
-                <svg
-                  aria-hidden
-                  viewBox="0 0 220 14"
-                  className="absolute -bottom-2 left-0 w-full"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M4 10 C 60 2, 160 2, 216 8"
-                    stroke="#A87FEE"
-                    strokeWidth="4"
-                    fill="none"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <SparkleMarks className="mb-8 ml-2 inline-block h-7 w-10 align-middle" />
+              <span className="block font-semibold text-brand">mulai dari mana?</span>
             </motion.h1>
 
             <motion.p
               {...fadeUp(0.14)}
-              className="mt-5 max-w-[460px] text-[15px] leading-relaxed text-ink-muted"
+              className="mt-4 max-w-[460px] text-[16px] leading-[1.7] text-ink-muted"
             >
               Aku bantu merapikan prioritas, mencatat ide, dan menyiapkan langkah berikutnya—agar
               urusan kerja dan rencana pribadimu tidak menumpuk di kepala.
@@ -172,7 +152,7 @@ export const HomePage: React.FC = () => {
               initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-3 hidden h-[170px] items-center justify-center xl:flex"
+              className="mt-4 hidden h-[145px] items-center justify-center xl:flex"
             >
               <img
                 src="/assets/opportunity-os/hero-creator.webp"
@@ -189,7 +169,7 @@ export const HomePage: React.FC = () => {
               <QuoteRotator />
             </motion.div>
 
-            <motion.div {...fadeUp(0.34)} className="mt-6 flex flex-wrap items-center gap-2">
+            <motion.div {...fadeUp(0.34)} className="mt-5 flex flex-wrap items-center gap-2">
               <button
                 onClick={() => scrollToId("quick-capture", "input")}
                 className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gradient-to-r from-brand to-[#A855F7] whitespace-nowrap px-4 font-display text-[13px] font-bold text-white shadow-pop transition-transform hover:-translate-y-0.5 active:translate-y-0"
