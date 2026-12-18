@@ -585,9 +585,9 @@ const Projects: React.FC<{ index: number }> = ({ index }) => {
       <CardHead
         icon={<Layers className="h-5 w-5" strokeWidth={2} />}
         iconClass="bg-lavender-100 text-brand"
-        title="Projects"
-        subtitle="Proyek aktif dan rencana pengembangan."
-        action={<ViewLink to="/ops" />}
+        title="Proyek"
+        subtitle="Kelola progres, tenggat, dan langkah berikutnya di satu tempat."
+        action={<ViewLink to="/projects" />}
       />
       <ul className="divide-y divide-border-subtle">
         {rows.map((row) => (
@@ -676,11 +676,11 @@ const Projects: React.FC<{ index: number }> = ({ index }) => {
         ))}
       </ul>
       <Link
-        to="/ops"
+        to="/projects"
         className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-brand hover:underline"
       >
         <FolderKanban className="h-4 w-4" strokeWidth={2.2} />
-        Buka Active Ops
+        Lihat semua proyek
         <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.5} />
       </Link>
     </Card>
