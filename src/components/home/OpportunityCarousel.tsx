@@ -187,7 +187,7 @@ export const OpportunityCarousel: React.FC = () => {
             <div
               key={portal.id}
               data-slide
-              className="w-[78%] shrink-0 snap-start pr-4 min-[480px]:w-[52%] sm:w-[46%] xl:w-[47%]"
+              className="w-[78%] shrink-0 snap-start pr-4 min-[480px]:w-[52%] sm:w-[46%] xl:w-[24%]"
             >
               <OpportunityCard portal={portal} active={i === index} />
             </div>
