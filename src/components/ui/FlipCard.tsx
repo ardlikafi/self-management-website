@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { RotateCcw, AlertTriangle, Check, ArrowRight } from "lucide-react";
 import { CareerTrack } from "../../types";
-import { EditorialImagePlaceholder } from "./EditorialImagePlaceholder";
 
 interface FlipCardProps {
   track: CareerTrack;
@@ -17,102 +16,93 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
 
   return (
     <div
-      className="w-full min-h-[520px] h-full perspective-1200 cursor-pointer select-none group"
+      className="w-full min-h-[380px] h-full perspective-1200 cursor-pointer select-none group"
       onClick={handleCardClick}
     >
       <motion.div
         className="relative w-full h-full preserve-3d"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{
-          duration: 0.65,
+          duration: 0.6,
           ease: [0.23, 1, 0.32, 1],
         }}
       >
-        {/* ================= FRONT FACE (CRISP WHITE #FFFFFF) ================= */}
-        <div className="absolute inset-0 backface-hidden rounded-[4px] border border-[#E5E2DC] bg-white p-7 sm:p-8 flex flex-col justify-between shadow-sm transition-all duration-300 hover:shadow-ambient hover:border-[#DFDCD5]">
+        {/* ================= FRONT FACE ================= */}
+        <div className="absolute inset-0 backface-hidden rounded-2xl border border-[#E4DDD3] bg-[#FFFDF9] p-6 sm:p-7 flex flex-col justify-between shadow-calm transition-all duration-300 hover:shadow-calm-hover hover:border-[#D8CDBE]">
           <div>
-            {/* Top 16:7 Visual Placeholder */}
-            <div className="mb-6">
-              <EditorialImagePlaceholder
-                aspectRatio="16:7"
-                label={`[ Visual Placeholder — 16:7 · ${track.category} ]`}
-              />
-            </div>
-
             {/* Category & Match Badge */}
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs uppercase tracking-wider text-[#57575F] font-sans font-semibold">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <span className="text-xs font-medium text-[#655F59] bg-[#F1ECE3] px-2.5 py-1 rounded-lg">
                 {track.category}
               </span>
-              <span className="text-xs font-sans font-medium text-[#111111] bg-[#F5F3EF] px-2.5 py-0.5 rounded-[2px] border border-[#E5E2DC]">
+              <span className="text-xs font-medium text-[#788A75] bg-[#788A75]/10 px-2.5 py-1 rounded-lg border border-[#788A75]/20">
                 Match {track.matchScore}%
               </span>
             </div>
 
-            {/* Role Title in Editorial Serif */}
-            <h3 className="font-serif font-normal text-2xl sm:text-3xl text-[#111111] leading-tight">
+            {/* Role Title */}
+            <h3 className="font-sans font-semibold text-xl sm:text-2xl text-[#22211F] leading-snug">
               {track.title}
             </h3>
 
             {/* Estimated Income */}
-            <div className="mt-3 flex items-center gap-2 text-sm text-[#57575F] font-sans">
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45 shrink-0" />
-              <span>Est. Income:</span>
-              <span className="text-[#111111] font-semibold">{track.incomeTier}</span>
+            <div className="mt-3 flex items-center gap-2 text-xs text-[#655F59] font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B65E44] shrink-0" />
+              <span>Referensi tier:</span>
+              <span className="text-[#22211F] font-medium">{track.incomeTier}</span>
             </div>
 
             {/* Summary */}
-            <p className="mt-3.5 text-sm leading-relaxed text-[#57575F] font-sans">
+            <p className="mt-3.5 text-sm leading-relaxed text-[#655F59] font-sans">
               {track.frontSummary}
             </p>
           </div>
 
           {/* Bottom Bar & Strategy Cue */}
-          <div className="pt-6 border-t border-[#E5E2DC] flex items-center justify-between text-xs font-sans text-[#57575F]">
+          <div className="pt-5 border-t border-[#E4DDD3] flex items-center justify-between gap-3 text-xs font-sans text-[#655F59]">
             <span className="truncate max-w-[200px]">
               {track.targetEntities.slice(0, 2).join(" · ")}
             </span>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#111111] text-white text-xs font-medium hover:bg-neutral-800 transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#22211F] text-[#FFFDF9] text-xs font-medium hover:bg-[#363430] transition-colors shrink-0"
             >
-              <span>Lihat Strategi & Peringatan</span>
-              <RotateCcw strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+              <span>Lihat Strategi</span>
+              <RotateCcw strokeWidth={1.5} className="w-3.5 h-3.5 text-[#B65E44]" />
             </button>
           </div>
         </div>
 
-        {/* ================= BACK FACE (HIGH-CONTRAST #111111) ================= */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[4px] border border-neutral-800 bg-[#111111] p-7 sm:p-8 flex flex-col justify-between text-white overflow-y-auto shadow-lift">
+        {/* ================= BACK FACE ================= */}
+        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-[#22211F] bg-[#22211F] p-6 sm:p-7 flex flex-col justify-between text-[#FFFDF9] overflow-y-auto shadow-calm-hover">
           <div>
             {/* Header */}
-            <div className="flex items-center justify-between mb-3 pb-3 border-b border-neutral-800">
+            <div className="flex items-center justify-between mb-3 pb-3 border-b border-[#FFFDF9]/12">
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
-                <span className="text-xs uppercase tracking-wider text-neutral-400 font-sans font-medium">
-                  Taktik &amp; Panduan Eksekusi
+                <span className="w-1.5 h-1.5 rounded-full bg-[#B65E44]" />
+                <span className="text-xs uppercase tracking-wider text-[#D8CDBE] font-sans font-medium">
+                  Playbook &amp; Taktik
                 </span>
               </div>
-              <span className="text-xs text-neutral-400 font-sans flex items-center gap-1 hover:text-white">
+              <span className="text-xs text-[#D8CDBE] font-sans flex items-center gap-1 hover:text-white">
                 Kembali <RotateCcw strokeWidth={1.5} className="w-3 h-3" />
               </span>
             </div>
 
-            {/* Title in Editorial Serif */}
-            <h4 className="font-serif font-normal text-2xl text-white mb-4">
+            <h4 className="font-sans font-semibold text-lg text-[#FFFDF9] mb-4">
               {track.title}
             </h4>
 
             {/* Portfolio Highlight */}
             <div className="mb-4">
-              <div className="text-xs uppercase tracking-wider text-neutral-300 font-sans font-semibold mb-2 flex items-center gap-1.5">
-                <Check strokeWidth={2.5} className="w-3.5 h-3.5 text-[#EA580C]" />
-                Highlight Portofolio Ardli:
+              <div className="text-xs uppercase tracking-wider text-[#D8CDBE] font-sans font-semibold mb-2 flex items-center gap-1.5">
+                <Check strokeWidth={2.5} className="w-3.5 h-3.5 text-[#788A75]" />
+                Highlight Portofolio:
               </div>
               <ul className="space-y-1.5">
                 {track.highlightPortfolio.map((item, idx) => (
-                  <li key={idx} className="text-xs text-neutral-300 font-sans leading-relaxed flex items-start gap-2">
-                    <span className="text-[#EA580C] mt-1 text-[8px]">■</span>
+                  <li key={idx} className="text-xs text-[#F1ECE3] font-sans leading-relaxed flex items-start gap-2">
+                    <span className="text-[#788A75] mt-1 text-[8px]">●</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -121,14 +111,14 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
 
             {/* Entry Tactics */}
             <div className="mb-4">
-              <div className="text-xs uppercase tracking-wider text-neutral-300 font-sans font-semibold mb-2 flex items-center gap-1.5">
-                <ArrowRight strokeWidth={2} className="w-3.5 h-3.5 text-neutral-400" />
-                Taktik Masuk &amp; Screening:
+              <div className="text-xs uppercase tracking-wider text-[#D8CDBE] font-sans font-semibold mb-2 flex items-center gap-1.5">
+                <ArrowRight strokeWidth={2} className="w-3.5 h-3.5 text-[#D8CDBE]" />
+                Langkah Masuk:
               </div>
               <ul className="space-y-1.5">
                 {track.entryTactics.map((tactic, idx) => (
-                  <li key={idx} className="text-xs text-neutral-400 font-sans leading-relaxed flex items-start gap-2">
-                    <span className="text-neutral-500 mt-1 text-[8px]">→</span>
+                  <li key={idx} className="text-xs text-[#D8CDBE] font-sans leading-relaxed flex items-start gap-2">
+                    <span className="text-[#8C857D] mt-0.5">→</span>
                     <span>{tactic}</span>
                   </li>
                 ))}
@@ -137,17 +127,16 @@ export const FlipCard: React.FC<FlipCardProps> = ({ track }) => {
 
             {/* Red Flag Warning */}
             {track.warningRedFlags && (
-              <div className="p-3.5 rounded-[4px] bg-neutral-900 border-l-2 border-[#EA580C] text-xs text-neutral-300 font-sans leading-relaxed flex items-start gap-2.5">
-                <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-[#2E2C29] border-l-2 border-[#B65E44] text-xs text-[#F1ECE3] font-sans leading-relaxed flex items-start gap-2.5">
+                <AlertTriangle strokeWidth={1.5} className="w-4 h-4 text-[#B65E44] shrink-0 mt-0.5" />
                 <span>{track.warningRedFlags}</span>
               </div>
             )}
           </div>
 
-          {/* Bottom Return Cue */}
-          <div className="pt-4 border-t border-neutral-800 text-center">
-            <span className="text-xs text-neutral-400 font-sans hover:text-white transition-colors">
-              Klik kartu ini untuk kembali ke ringkasan
+          <div className="pt-4 border-t border-[#FFFDF9]/12 text-center">
+            <span className="text-xs text-[#8C857D] font-sans hover:text-[#FFFDF9] transition-colors">
+              Klik kartu untuk kembali
             </span>
           </div>
         </div>

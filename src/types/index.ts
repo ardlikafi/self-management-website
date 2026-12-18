@@ -93,7 +93,26 @@ export interface ActiveOpsState {
   applications: JobApplication[];
 }
 
+export interface InboxItem {
+  id: string;
+  text: string;
+  tag?: string;
+  createdAt: string;
+}
+
+export interface TodayFocusItem {
+  id: string;
+  text: string;
+  completed: boolean;
+  tag?: string;
+  sourceHorizon?: TimeHorizon;
+}
+
 export interface AppState {
+  version: number;
+  inboxItems: InboxItem[];
+  todayFocus: TodayFocusItem[];
+  nextAction: string;
   roadmaps: Record<TimeHorizon, RoadmapTarget>;
   careerTracks: CareerTrack[];
   portals: JobPortal[];

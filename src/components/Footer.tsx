@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import { Download, ArrowUp } from "lucide-react";
 
@@ -11,38 +10,38 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-white border-t border-[#E5E2DC] py-12 text-xs font-sans text-[#57575F]">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-        {/* Left: Author & Title */}
-        <div className="flex items-center gap-3">
-          <div className="w-5 h-5 border border-[#111111]/20 rounded-[3px] flex items-center justify-center bg-[#F5F3EF]">
-            <div className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
-          </div>
-          <span className="text-[#111111] font-semibold">
-            Ardli Kafi Murobby — Personal Career OS
+    <footer className="bg-[#FFFDF9] border-t border-[#E4DDD3] py-8 text-xs font-sans text-[#655F59]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5">
+          <img
+            src="/assets/brand/life-os-mark.svg"
+            alt="Personal Life OS"
+            className="w-5 h-5 rounded-md border border-[#E4DDD3]"
+          />
+          <span className="text-[#22211F] font-medium">
+            Ardli Kafi Murobby — Personal Life OS
           </span>
-          <span className="hidden sm:inline text-neutral-300">·</span>
-          <span className="hidden sm:inline text-[#82828C]">
-            D4 Informatika · Top 1 Facilitator Google Cloud Arcade 2026
+          <span className="hidden sm:inline text-[#D8CDBE]">·</span>
+          <span className="hidden sm:inline text-[#655F59]">
+            Data tersimpan lokal di browser
           </span>
         </div>
 
-        {/* Right: Export Backup & Scroll Up */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5">
           <button
             onClick={exportBackupJson}
-            className="flex items-center gap-1.5 text-[#57575F] hover:text-[#111111] transition-colors"
+            className="flex items-center gap-1.5 text-[#655F59] hover:text-[#22211F] transition-colors"
           >
-            <Download strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C]" />
+            <Download strokeWidth={1.75} className="w-3.5 h-3.5 text-[#B65E44]" />
             <span>Ekspor Backup JSON</span>
           </button>
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-[#57575F] hover:text-[#111111] transition-colors"
+            className="flex items-center gap-1.5 text-[#655F59] hover:text-[#22211F] transition-colors"
           >
-            <span>Kembali ke Atas</span>
-            <ArrowUp strokeWidth={1.5} className="w-3.5 h-3.5" />
+            <span>Ke Atas</span>
+            <ArrowUp strokeWidth={1.75} className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

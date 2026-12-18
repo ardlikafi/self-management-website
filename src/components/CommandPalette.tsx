@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ExternalLink, ArrowRight, Bookmark, X } from "lucide-react";
+import { Search, ArrowRight, Bookmark, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
 
 interface CommandPaletteProps {
@@ -61,13 +61,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       isBookmarked: false,
     }));
 
-  // Quick navigation pages
   const pageResults = [
-    { type: "page" as const, id: "pg-home", title: "Halaman Utama (Overview)", category: "Navigasi", note: "Dashboard & Live Pulse Metrik", url: "/", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-roadmap", title: "Horizon & Target Roadmap", category: "Navigasi", note: "Sprint, Sinta 2, dan Target Karir", url: "/roadmap", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-karir", title: "Jalur Karir & Playbook", category: "Navigasi", note: "8 Jalur Karir & Strategi Eksekusi", url: "/karir", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-portal", title: "Direktori Portal Loker", category: "Navigasi", note: "26+ Kanal Loker Terverifikasi", url: "/portal", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-ops", title: "Active Ops & Pipeline", category: "Navigasi", note: "Status TA, Freelance & Lamaran", url: "/ops", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-home", title: "Today & Quick Capture", category: "Halaman", note: "Fokus hari ini, Brain Dump Inbox, dan Next Action", url: "/", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-roadmap", title: "Horizon & Target Roadmap", category: "Halaman", note: "Sprint mingguan, Sinta 2, dan visi karir", url: "/roadmap", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-karir", title: "Jalur Karir & Playbook", category: "Halaman", note: "8 jalur karir dan strategi eksekusi", url: "/karir", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-portal", title: "Direktori Portal Loker", category: "Halaman", note: "Daftar kanal loker dan tracking pengecekan", url: "/portal", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-ops", title: "Active Ops & Pipeline", category: "Halaman", note: "Progres TA, proyek freelance, dan lamaran", url: "/ops", isExternal: false, isBookmarked: false },
   ].filter(
     (pg) =>
       pg.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -110,25 +109,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 sm:px-6">
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#22211F]/40 backdrop-blur-xs"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.98, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="relative w-full max-w-2xl rounded-[4px] border border-[#E5E2DC] bg-white shadow-lift z-10 overflow-hidden font-sans"
+            transition={{ duration: 0.18 }}
+            className="relative w-full max-w-2xl rounded-2xl border border-[#E4DDD3] bg-[#FFFDF9] shadow-calm-hover z-10 overflow-hidden font-sans"
           >
-            {/* Top Search Input */}
-            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#E5E2DC]">
-              <Search strokeWidth={1.5} className="w-5 h-5 text-[#82828C]" />
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-[#E4DDD3]">
+              <Search strokeWidth={1.75} className="w-5 h-5 text-[#655F59]" />
               <input
                 ref={inputRef}
                 type="text"
@@ -137,23 +135,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Cari portal kerja, role karir, JIIPE, Upwork, Sinta 2, atau halaman..."
-                className="w-full bg-transparent text-sm text-[#111111] placeholder:text-[#82828C] focus:outline-none"
+                placeholder="Cari halaman, portal loker, JIIPE, Upwork, atau jalur karir..."
+                className="w-full bg-transparent text-sm text-[#22211F] placeholder:text-[#8C857D] focus:outline-none"
               />
               {query && (
-                <button onClick={() => setQuery("")} className="text-[#82828C] hover:text-[#111111]">
-                  <X strokeWidth={1.5} className="w-4 h-4" />
+                <button onClick={() => setQuery("")} className="text-[#8C857D] hover:text-[#22211F]">
+                  <X strokeWidth={1.75} className="w-4 h-4" />
                 </button>
               )}
-              <span className="font-mono text-[11px] text-[#57575F] bg-[#F5F3EF] px-2 py-0.5 rounded-[2px] border border-[#DFDCD5]">
+              <span className="font-mono text-[11px] text-[#655F59] bg-[#F1ECE3] px-2 py-0.5 rounded-md border border-[#E4DDD3]">
                 ESC
               </span>
             </div>
 
-            {/* Results */}
-            <div className="max-h-[380px] overflow-y-auto p-2">
+            <div className="max-h-[380px] overflow-y-auto p-2 space-y-1">
               {allResults.length === 0 ? (
-                <div className="py-12 text-center text-[#82828C] text-sm">
+                <div className="py-12 text-center text-[#655F59] text-sm">
                   Tidak ada hasil untuk "{query}".
                 </div>
               ) : (
@@ -164,32 +161,32 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       key={item.id}
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => handleSelect(item)}
-                      className={`flex items-center justify-between p-3.5 rounded-[3px] cursor-pointer transition-colors ${
+                      className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-colors ${
                         isSelected
-                          ? "bg-[#F5F3EF] border border-[#DFDCD5] text-[#111111]"
-                          : "hover:bg-[#F5F3EF]/60 border border-transparent text-[#57575F]"
+                          ? "bg-[#F1ECE3] border border-[#E4DDD3] text-[#22211F]"
+                          : "hover:bg-[#F8F6F1] border border-transparent text-[#655F59]"
                       }`}
                     >
                       <div className="min-w-0 pr-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-sm text-[#111111] truncate">
+                          <span className="font-semibold text-sm text-[#22211F] truncate">
                             {item.title}
                           </span>
-                          <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-white text-[#57575F] border border-[#E5E2DC]">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#FFFDF9] text-[#655F59] border border-[#E4DDD3]">
                             {item.category}
                           </span>
                           {item.isBookmarked && (
-                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#EA580C] fill-[#EA580C]" />
+                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#B65E44] fill-[#B65E44]" />
                           )}
                         </div>
-                        <p className="text-xs text-[#57575F] truncate mt-1">
+                        <p className="text-xs text-[#655F59] truncate mt-1">
                           {item.note}
                         </p>
                       </div>
 
                       <div className="shrink-0">
                         {isSelected && (
-                          <span className="flex items-center gap-1 text-xs text-[#EA580C] font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-[#B65E44] font-semibold">
                             Buka <ArrowRight strokeWidth={2} className="w-3.5 h-3.5" />
                           </span>
                         )}
@@ -200,10 +197,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               )}
             </div>
 
-            {/* Bottom Bar */}
-            <div className="px-5 py-2.5 bg-[#FAF7F2] border-t border-[#E5E2DC] flex items-center justify-between text-xs text-[#82828C] font-sans">
-              <span>↑↓ Navigasi · ↵ Pilih · ESC Tutup</span>
-              <span className="text-[#57575F] font-medium">Ardli Kafi OS</span>
+            <div className="px-5 py-2.5 bg-[#F1ECE3]/60 border-t border-[#E4DDD3] flex items-center justify-between text-xs text-[#655F59] font-sans">
+              <span>↑↓ Navigasi · ↵ Buka · ESC Tutup</span>
+              <span className="font-medium text-[#22211F]">Personal Life OS</span>
             </div>
           </motion.div>
         </div>

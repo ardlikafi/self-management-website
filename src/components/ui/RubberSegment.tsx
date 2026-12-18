@@ -71,11 +71,11 @@ export function RubberSegment<T extends string>({
       tabIndex={0}
       role="tablist"
       aria-label="Horizon Roadmap"
-      className={`relative inline-flex items-center p-1.5 rounded-[4px] bg-[#EFECE6] border border-[#E0DCD4] select-none outline-none focus-visible:ring-1 focus-visible:ring-black/30 overflow-x-auto max-w-full shadow-inner ${className}`}
+      className={`relative inline-flex items-center p-1.5 rounded-2xl bg-[#F1ECE3] border border-[#E4DDD3] select-none outline-none focus-visible:ring-2 focus-visible:ring-[#B65E44]/40 overflow-x-auto max-w-full ${className}`}
     >
-      {/* Elastic Rubber Thumb: Pure White with crisp subtle shadow */}
+      {/* Elastic Rubber Thumb */}
       <motion.div
-        className="absolute top-1.5 bottom-1.5 rounded-[3px] bg-white shadow-sm border border-black/5"
+        className="absolute top-1.5 bottom-1.5 rounded-xl bg-[#FFFDF9] shadow-calm border border-[#E4DDD3]"
         initial={false}
         animate={{
           left: thumbStyle.left,
@@ -93,7 +93,6 @@ export function RubberSegment<T extends string>({
         }}
       />
 
-      {/* Strict Single-Line Labels */}
       {options.map((option) => {
         const isActive = option.value === value;
         return (
@@ -103,10 +102,10 @@ export function RubberSegment<T extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(option.value)}
-            className={`relative z-10 px-5 py-2.5 text-xs sm:text-sm font-sans tracking-wide whitespace-nowrap transition-colors duration-150 outline-none ${
+            className={`relative z-10 px-4 py-2 text-xs sm:text-sm font-sans whitespace-nowrap transition-colors duration-150 outline-none ${
               isActive
-                ? "text-[#111111] font-semibold"
-                : "text-[#57575F] hover:text-[#111111]"
+                ? "text-[#22211F] font-semibold"
+                : "text-[#655F59] hover:text-[#22211F]"
             }`}
           >
             {option.label}

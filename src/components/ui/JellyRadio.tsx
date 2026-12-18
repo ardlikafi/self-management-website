@@ -40,7 +40,7 @@ export function JellyRadio<T extends string>({
             aria-checked={isSelected}
             onClick={() => onChange(option.value)}
             animate={{
-              scale: isSelected ? [1, 1.08, 0.98, 1] : 1,
+              scale: isSelected ? [1, 1.06, 0.98, 1] : 1,
               x: isSelected ? 0 : [0, nudgeX, 0],
             }}
             transition={{
@@ -57,23 +57,22 @@ export function JellyRadio<T extends string>({
             }}
             whileHover={{ scale: isSelected ? 1 : 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className={`group relative inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-sans tracking-wide transition-colors duration-150 outline-none ${
+            className={`group relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-sans transition-colors duration-150 outline-none ${
               isSelected
-                ? "bg-[#111111] text-white font-semibold shadow-sm"
-                : "bg-white border border-[#DFDCD5] text-[#57575F] hover:text-[#111111] hover:border-[#111111]/30 shadow-xs"
+                ? "bg-[#22211F] text-[#FFFDF9] font-semibold shadow-calm"
+                : "bg-[#FFFDF9] border border-[#E4DDD3] text-[#655F59] hover:text-[#22211F] hover:border-[#D8CDBE]"
             }`}
           >
-            {/* Orange diamond dot for active state */}
             {isSelected && (
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B65E44] shrink-0" />
             )}
             <span className="whitespace-nowrap">{option.label}</span>
             {typeof option.count === "number" && (
               <span
                 className={`text-[11px] ${
                   isSelected
-                    ? "text-neutral-300"
-                    : "text-[#82828C] group-hover:text-[#57575F]"
+                    ? "text-[#D8CDBE]"
+                    : "text-[#8C857D] group-hover:text-[#655F59]"
                 }`}
               >
                 ({option.count})

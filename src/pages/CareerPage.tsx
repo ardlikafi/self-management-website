@@ -4,11 +4,12 @@ import { FlipCard } from "../components/ui/FlipCard";
 import { CareerCategory } from "../types";
 import { useApp } from "../context/AppContext";
 import {
-  TextReveal,
   StaggerContainer,
   StaggerItem,
   PageTransition,
 } from "../components/motion/ScrollMotion";
+import { SectionHeader } from "../components/ui/SectionHeader";
+import { Card } from "../components/ui/Card";
 
 export const CareerPage: React.FC = () => {
   const { state } = useApp();
@@ -39,26 +40,15 @@ export const CareerPage: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="bg-white min-h-screen py-16 sm:py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#EA580C] font-sans font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
-              <span>Matriks Peluang &amp; Jalur Karir</span>
-            </div>
-            <TextReveal as="h1">
-              <h1 className="font-serif font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
-                Rekomendasi Jalur &amp; Strategi Eksekusi
-              </h1>
-            </TextReveal>
-            <p className="mt-4 text-[#57575F] font-sans text-base max-w-2xl mx-auto">
-              8 Jalur karir terverifikasi yang dipetakan langsung dari keunggulan komparatif Ardli: D4 Informatika, Top 1 Fasil Google Cloud, dan otomasi browser extension.
-            </p>
-          </div>
+      <div className="bg-[#F8F6F1] py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+          <SectionHeader
+            eyebrow="Matriks Jalur Karir"
+            title="Rekomendasi Jalur & Strategi Eksekusi"
+            description="Catatan eksplorasi jalur karir yang relevan dengan latar belakang D4 Informatika, Google Cloud Arcade, dan otomasi web. Klik kartu untuk membalik taktik."
+          />
 
-          {/* JellyRadio Filter Bar */}
-          <div className="flex justify-center mb-12 overflow-x-auto pb-2">
+          <div className="overflow-x-auto pb-1">
             <JellyRadio
               options={categoryOptions}
               value={selectedCategory}
@@ -66,8 +56,7 @@ export const CareerPage: React.FC = () => {
             />
           </div>
 
-          {/* Spacious 2-Column Grid */}
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredTracks.map((track) => (
               <StaggerItem key={track.id}>
                 <FlipCard track={track} />
@@ -75,16 +64,15 @@ export const CareerPage: React.FC = () => {
             ))}
           </StaggerContainer>
 
-          {/* Dual Engine Strategic Callout */}
-          <div className="mt-16 p-8 rounded-[4px] border border-[#E5E2DC] bg-[#F5F3EF] shadow-xs">
-            <div className="flex items-center gap-2 mb-2 font-semibold text-[#111111] uppercase tracking-wider text-xs">
-              <span className="w-1.5 h-1.5 bg-[#EA580C] rotate-45" />
-              Strategi Dual-Engine
+          <Card variant="raised" padding="lg">
+            <div className="flex items-center gap-2 mb-1.5 font-semibold text-[#22211F] text-xs uppercase tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B65E44]" />
+              <span>Catatan Strategi</span>
             </div>
-            <p className="text-sm text-[#57575F] leading-relaxed font-sans">
-              Gunakan <span className="text-[#111111] font-semibold">Corporate Industri</span> (JIIPE, Freeport, Interbat, Japfa) sebagai basis stabilitas legal & karir formal jangka panjang, sembari memonetisasi <span className="text-[#111111] font-semibold">High-Value Freelance</span> (Upwork, Chrome Extensions) & <span className="text-[#111111] font-semibold">AI Evaluation</span> untuk likuiditas cashflow dan portofolio global.
+            <p className="text-sm text-[#655F59] leading-relaxed">
+              Posisikan <span className="text-[#22211F] font-medium">Corporate Industri</span> sebagai jalur stabilitas utama, sementara <span className="text-[#22211F] font-medium">Freelance &amp; Evaluasi AI</span> berfungsi sebagai kanal eksperimen fleksibel dan tambahan portofolio.
             </p>
-          </div>
+          </Card>
         </div>
       </div>
     </PageTransition>

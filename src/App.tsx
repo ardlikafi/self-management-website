@@ -56,7 +56,7 @@ export const AppContent: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] selection:bg-[#EA580C]/15 selection:text-[#EA580C] font-sans flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F8F6F1] text-[#22211F] selection:bg-[#B65E44]/15 selection:text-[#22211F] font-sans flex flex-col justify-between">
       <ScrollToTop />
       <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
       <main className="flex-1">

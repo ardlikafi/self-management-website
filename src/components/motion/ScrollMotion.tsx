@@ -14,7 +14,7 @@ export const ScrollProgressBar: React.FC = () => {
 
   return (
     <motion.div
-      className="fixed top-[72px] inset-x-0 h-[2.5px] bg-[#EA580C] origin-left z-50 pointer-events-none"
+      className="fixed top-[64px] inset-x-0 h-[2px] bg-[#B65E44] origin-left z-50 pointer-events-none"
       style={{ scaleX }}
     />
   );

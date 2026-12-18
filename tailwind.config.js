@@ -7,35 +7,44 @@ export default {
   theme: {
     extend: {
       colors: {
-        page: "#FFFFFF",
-        paper: "#F5F3EF",
-        card: "#FFFFFF",
+        canvas: "#F8F6F1",
+        surface: {
+          DEFAULT: "#FFFDF9",
+          raised: "#F1ECE3",
+        },
         ink: {
-          DEFAULT: "#111111",
-          muted: "#57575F",
-          light: "#82828C",
+          DEFAULT: "#22211F",
+          muted: "#655F59",
+          subtle: "#8C857D",
         },
-        border: {
-          hairline: "#E5E2DC",
-          subtle: "#EAE7E1",
-          strong: "#DFDCD5",
+        line: {
+          DEFAULT: "#E4DDD3",
+          strong: "#D8CDBE",
         },
-        accent: {
-          DEFAULT: "#EA580C",
-          hover: "#C2410C",
-          muted: "rgba(234, 88, 12, 0.12)",
+        terracotta: {
+          DEFAULT: "#B65E44",
+          hover: "#9F4F37",
+          soft: "rgba(182, 94, 68, 0.12)",
+        },
+        sage: {
+          DEFAULT: "#788A75",
+          soft: "rgba(120, 138, 117, 0.14)",
         },
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', '"Newsreader"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
+      borderRadius: {
+        card: "16px",
+        "card-lg": "20px",
+      },
       boxShadow: {
-        'ambient': '0 16px 40px -16px rgba(0, 0, 0, 0.08)',
-        'lift': '0 20px 48px -12px rgba(0, 0, 0, 0.12)',
-      }
+        calm: "0 1px 2px rgba(34, 33, 31, 0.04)",
+        "calm-hover": "0 8px 24px -8px rgba(34, 33, 31, 0.08)",
+      },
     },
   },
   plugins: [],
-}
+};

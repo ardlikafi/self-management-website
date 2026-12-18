@@ -1,6 +1,10 @@
 import { AppState } from "../types";
 
 export const initialData: AppState = {
+  version: 2,
+  inboxItems: [],
+  todayFocus: [],
+  nextAction: "",
   roadmaps: {
     "minggu-ini": {
       id: "rm-1",

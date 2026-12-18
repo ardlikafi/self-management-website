@@ -1,28 +1,56 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal } from "../types";
+import {
+  AppState,
+  TimeHorizon,
+  SintaStatus,
+  ApplicationStatus,
+  JobApplication,
+  JobPortal,
+  InboxItem,
+  TodayFocusItem,
+} from "../types";
 import { initialData } from "../data/defaultData";
 
-const STORAGE_KEY = "ardli_career_os_v1";
+export const LEGACY_STORAGE_KEY = "ardli_career_os_v1";
+export const STORAGE_KEY = "personal_life_os_v2";
 
 interface AppContextType {
   state: AppState;
+  hasLegacyBackup: boolean;
+  exportLegacyBackupJson: () => void;
+
+  // Inbox / Brain Dump actions
+  addInboxItem: (text: string, tag?: string) => void;
+  deleteInboxItem: (id: string) => void;
+  promoteInboxToToday: (id: string) => void;
+  promoteInboxToRoadmap: (id: string, horizon?: TimeHorizon) => void;
+
+  // Today Focus & Next Action
+  addTodayFocus: (text: string, tag?: string, sourceHorizon?: TimeHorizon) => void;
+  toggleTodayFocus: (id: string) => void;
+  deleteTodayFocus: (id: string) => void;
+  updateNextAction: (text: string) => void;
+
+  // Roadmap actions
   updateRoadmapFocus: (horizon: TimeHorizon, statement: string) => void;
   toggleChecklistItem: (horizon: TimeHorizon, itemId: string) => void;
   addChecklistItem: (horizon: TimeHorizon, text: string, priority?: "p0" | "p1" | "p2", tag?: string) => void;
   deleteChecklistItem: (horizon: TimeHorizon, itemId: string) => void;
-  
+
+  // Portal actions
   togglePortalBookmark: (portalId: string) => void;
   markPortalChecked: (portalId: string) => void;
   addCustomPortal: (portal: Omit<JobPortal, "id" | "checkCount">) => void;
-  
+
+  // Active Ops actions
   updateTaProgress: (progress: number) => void;
   updateSintaStatus: (status: SintaStatus) => void;
   updateFreelanceProgress: (progress: number, milestone?: string) => void;
-  
   addApplication: (app: Omit<JobApplication, "id">) => void;
   updateApplicationStatus: (id: string, status: ApplicationStatus) => void;
   deleteApplication: (id: string) => void;
 
+  // Backup & Migration
   exportBackupJson: () => void;
   importBackupJson: (jsonString: string) => boolean;
   resetToDefaults: () => void;
@@ -30,19 +58,46 @@ interface AppContextType {
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+function migrateState(raw: Record<string, unknown>): AppState {
+  return {
+    ...initialData,
+    ...(raw as Partial<AppState>),
+    version: 2,
+    inboxItems: Array.isArray(raw.inboxItems) ? (raw.inboxItems as InboxItem[]) : [],
+    todayFocus: Array.isArray(raw.todayFocus) ? (raw.todayFocus as TodayFocusItem[]) : [],
+    nextAction: typeof raw.nextAction === "string" ? raw.nextAction : "",
+    roadmaps: {
+      ...initialData.roadmaps,
+      ...((raw.roadmaps as AppState["roadmaps"]) || {}),
+    },
+    activeOps: {
+      ...initialData.activeOps,
+      ...((raw.activeOps as AppState["activeOps"]) || {}),
+    },
+  };
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [hasLegacyBackup, setHasLegacyBackup] = useState<boolean>(() => {
+    try {
+      return Boolean(localStorage.getItem(LEGACY_STORAGE_KEY));
+    } catch {
+      return false;
+    }
+  });
+
   const [state, setState] = useState<AppState>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        // Ensure structure compatibility
-        return {
-          ...initialData,
-          ...parsed,
-          roadmaps: { ...initialData.roadmaps, ...(parsed.roadmaps || {}) },
-          activeOps: { ...initialData.activeOps, ...(parsed.activeOps || {}) },
-        };
+      const savedV2 = localStorage.getItem(STORAGE_KEY);
+      if (savedV2) {
+        return migrateState(JSON.parse(savedV2));
+      }
+
+      // Reversible migration: read v1 WITHOUT deleting ardli_career_os_v1
+      const savedV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (savedV1) {
+        const parsedV1 = JSON.parse(savedV1);
+        return migrateState(parsedV1);
       }
     } catch (e) {
       console.warn("Failed to load state from localStorage:", e);
@@ -53,11 +108,120 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setHasLegacyBackup(Boolean(localStorage.getItem(LEGACY_STORAGE_KEY)));
     } catch (e) {
       console.warn("Failed to save state to localStorage:", e);
     }
   }, [state]);
 
+  // --- Inbox / Brain Dump ---
+  const addInboxItem = (text: string, tag?: string) => {
+    if (!text.trim()) return;
+    const item: InboxItem = {
+      id: "inbox-" + Date.now(),
+      text: text.trim(),
+      tag: tag?.trim() || undefined,
+      createdAt: new Date().toISOString(),
+    };
+    setState((prev) => ({
+      ...prev,
+      inboxItems: [item, ...prev.inboxItems],
+    }));
+  };
+
+  const deleteInboxItem = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      inboxItems: prev.inboxItems.filter((i) => i.id !== id),
+    }));
+  };
+
+  const promoteInboxToToday = (id: string) => {
+    setState((prev) => {
+      const target = prev.inboxItems.find((i) => i.id === id);
+      if (!target) return prev;
+      const newFocus: TodayFocusItem = {
+        id: "focus-" + Date.now(),
+        text: target.text,
+        completed: false,
+        tag: target.tag || "Today",
+      };
+      return {
+        ...prev,
+        inboxItems: prev.inboxItems.filter((i) => i.id !== id),
+        todayFocus: [newFocus, ...prev.todayFocus].slice(0, 3),
+      };
+    });
+  };
+
+  const promoteInboxToRoadmap = (id: string, horizon: TimeHorizon = "minggu-ini") => {
+    setState((prev) => {
+      const target = prev.inboxItems.find((i) => i.id === id);
+      if (!target) return prev;
+      const newItem = {
+        id: "item-" + Date.now(),
+        text: target.text,
+        completed: false,
+        priority: "p1" as const,
+        tag: target.tag || "Inbox",
+      };
+      return {
+        ...prev,
+        inboxItems: prev.inboxItems.filter((i) => i.id !== id),
+        roadmaps: {
+          ...prev.roadmaps,
+          [horizon]: {
+            ...prev.roadmaps[horizon],
+            checklist: [newItem, ...prev.roadmaps[horizon].checklist],
+          },
+        },
+      };
+    });
+  };
+
+  // --- Today Focus & Next Action ---
+  const addTodayFocus = (text: string, tag?: string, sourceHorizon?: TimeHorizon) => {
+    if (!text.trim()) return;
+    setState((prev) => {
+      if (prev.todayFocus.length >= 3) return prev;
+      const item: TodayFocusItem = {
+        id: "focus-" + Date.now(),
+        text: text.trim(),
+        completed: false,
+        tag: tag?.trim() || undefined,
+        sourceHorizon,
+      };
+      return {
+        ...prev,
+        todayFocus: [...prev.todayFocus, item],
+      };
+    });
+  };
+
+  const toggleTodayFocus = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      todayFocus: prev.todayFocus.map((item) =>
+        item.id === id ? { ...item, completed: !item.completed } : item
+      ),
+    }));
+  };
+
+  const deleteTodayFocus = (id: string) => {
+    setState((prev) => ({
+      ...prev,
+      todayFocus: prev.todayFocus.filter((item) => item.id !== id),
+    }));
+  };
+
+  const updateNextAction = (text: string) => {
+    setState((prev) => ({
+      ...prev,
+      nextAction: text,
+    }));
+  };
+
+  // --- Roadmaps ---
   const updateRoadmapFocus = (horizon: TimeHorizon, statement: string) => {
     setState((prev) => ({
       ...prev,
@@ -131,6 +295,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
+  // --- Portals ---
   const togglePortalBookmark = (portalId: string) => {
     setState((prev) => ({
       ...prev,
@@ -167,6 +332,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
+  // --- Active Ops ---
   const updateTaProgress = (progress: number) => {
     setState((prev) => ({
       ...prev,
@@ -243,23 +409,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
-  const exportBackupJson = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+  // --- Backup & Export ---
+  const triggerJsonDownload = (obj: unknown, filename: string) => {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(obj, null, 2));
     const downloadAnchor = document.createElement("a");
     downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `ardli-career-os-backup-${new Date().toISOString().slice(0, 10)}.json`);
+    downloadAnchor.setAttribute("download", filename);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
   };
 
+  const exportBackupJson = () => {
+    triggerJsonDownload(state, `personal-life-os-backup-${new Date().toISOString().slice(0, 10)}.json`);
+  };
+
+  const exportLegacyBackupJson = () => {
+    const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return;
+    try {
+      triggerJsonDownload(JSON.parse(raw), `ardli-career-os-v1-legacy-${new Date().toISOString().slice(0, 10)}.json`);
+    } catch {
+      // fallback raw text
+    }
+  };
+
   const importBackupJson = (jsonString: string): boolean => {
     try {
       const parsed = JSON.parse(jsonString);
-      if (parsed.roadmaps && parsed.portals) {
+      if (parsed && typeof parsed === "object" && (parsed.roadmaps || parsed.portals)) {
+        const migrated = migrateState(parsed);
         setState({
-          ...initialData,
-          ...parsed,
+          ...migrated,
           lastBackupDate: new Date().toISOString(),
         });
         return true;
@@ -271,7 +452,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const resetToDefaults = () => {
-    if (window.confirm("Kembalikan seluruh data ke konfigurasi awal?")) {
+    if (window.confirm("Kembalikan seluruh data ke konfigurasi awal? (Key v1 lama tetap aman jika ada)")) {
       setState(initialData);
       localStorage.removeItem(STORAGE_KEY);
     }
@@ -281,6 +462,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     <AppContext.Provider
       value={{
         state,
+        hasLegacyBackup,
+        exportLegacyBackupJson,
+        addInboxItem,
+        deleteInboxItem,
+        promoteInboxToToday,
+        promoteInboxToRoadmap,
+        addTodayFocus,
+        toggleTodayFocus,
+        deleteTodayFocus,
+        updateNextAction,
         updateRoadmapFocus,
         toggleChecklistItem,
         addChecklistItem,
