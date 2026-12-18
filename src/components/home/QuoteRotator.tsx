@@ -18,7 +18,14 @@ export const QuoteRotator: React.FC = () => {
   useEffect(() => {
     if (paused || reduceMotion) return;
     timer.current = window.setInterval(() => go(1), ROTATE_MS);
-    return (
+    return () => {
+      if (timer.current) window.clearInterval(timer.current);
+    };
+  }, [paused, reduceMotion, go, index]);
+
+  const quote = quotes[index];
+
+  return (
     <div
       className="rounded-2xl border border-lavender-200/80 bg-white px-5 py-5 shadow-[0_14px_32px_-26px_rgba(41,23,71,0.45)]"
       onMouseEnter={() => setPaused(true)}
@@ -68,7 +75,9 @@ export const QuoteRotator: React.FC = () => {
       </div>
       <div className="mt-4 flex items-center justify-between border-t border-lavender-100 pt-3 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-light">
         <span>Kutipan pilihan</span>
-        <span className="font-mono tabular-nums">{String(index + 1).padStart(2, "0")} / {String(quotes.length).padStart(2, "0")}</span>
+        <span className="font-mono tabular-nums">
+          {String(index + 1).padStart(2, "0")} / {String(quotes.length).padStart(2, "0")}
+        </span>
       </div>
     </div>
   );
