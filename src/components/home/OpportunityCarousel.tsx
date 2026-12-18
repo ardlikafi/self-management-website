@@ -116,7 +116,12 @@ export const OpportunityCarousel: React.FC = () => {
 
   const go = (dir: number) => {
     if (saved.length === 0) return;
-    setIndex((i) => Math.min(maxIndex, Math.max(0, i + dir)));
+    const next = Math.min(maxIndex, Math.max(0, index + dir));
+    setIndex(next);
+    viewportRef.current?.scrollTo({
+      left: next * step,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
   };
 
   if (saved.length === 0) {
@@ -158,10 +163,13 @@ export const OpportunityCarousel: React.FC = () => {
     <div className="relative">
       <div
         ref={viewportRef}
-        className="overflow-hidden py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 rounded-[1.4rem]"
+        className="no-scrollbar snap-x snap-mandatory touch-pan-x overflow-x-auto overflow-y-hidden overscroll-x-contain py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 rounded-[1.4rem]"
+        onScroll={(event) => {
+          if (step > 0) setIndex(Math.min(maxIndex, Math.round(event.currentTarget.scrollLeft / step)));
+        }}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Carousel peluang tersimpan, gunakan tombol panah kiri dan kanan"
+        aria-label="Carousel peluang tersimpan. Geser dua jari di trackpad, swipe di layar sentuh, atau gunakan tombol panah."
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") {
@@ -174,32 +182,17 @@ export const OpportunityCarousel: React.FC = () => {
           }
         }}
       >
-        <motion.div
-          data-track
-          className="flex cursor-grab active:cursor-grabbing"
-          animate={{ x: -index * step }}
-          transition={
-            reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 28 }
-          }
-          drag={reduceMotion ? false : "x"}
-          dragConstraints={{ left: -maxIndex * step, right: 0 }}
-          dragElastic={0.12}
-          onDragEnd={(_, info) => {
-            const swipe = info.offset.x + info.velocity.x * 0.18;
-            if (swipe < -60) go(1);
-            else if (swipe > 60) go(-1);
-          }}
-        >
+        <div data-track className="flex">
           {saved.map((portal, i) => (
             <div
               key={portal.id}
               data-slide
-              className="w-[78%] shrink-0 pr-4 min-[480px]:w-[52%] sm:w-[46%] xl:w-[47%]"
+              className="w-[78%] shrink-0 snap-start pr-4 min-[480px]:w-[52%] sm:w-[46%] xl:w-[47%]"
             >
               <OpportunityCard portal={portal} active={i === index} />
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <div className="mt-1 flex items-center justify-between gap-2">
@@ -210,7 +203,7 @@ export const OpportunityCarousel: React.FC = () => {
             return (
               <button
                 key={i}
-                onClick={() => setIndex(target)}
+                onClick={() => { setIndex(target); viewportRef.current?.scrollTo({ left: target * step, behavior: reduceMotion ? "auto" : "smooth" }); }}
                 aria-label={`Ke peluang ${target + 1}: ${saved[target]?.name ?? saved[saved.length - 1]?.name}`}
                 aria-current={active}
                 className="grid h-6 w-6 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"

@@ -1,6 +1,6 @@
 import React, { useId } from "react";
 
-/* Original flat editorial artwork drawn for Personal Management & Assistant. */
+/* Original flat editorial artwork drawn for King Ardli Room. */
 
 export const LogoMark: React.FC<{ className?: string }> = ({ className = "h-9 w-9" }) => {
   const gid = useId().replace(/:/g, "");
@@ -12,8 +12,7 @@ export const LogoMark: React.FC<{ className?: string }> = ({ className = "h-9 w-
           <stop offset="1" stopColor="#874BEC" />
         </linearGradient>
       </defs>
-      <path d="M11 8v19a5 5 0 0 0 5 5h17" fill="none" stroke={`url(#${gid})`} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="22" y="8" width="11" height="8" rx="3" fill="#C5ACF9" />
+      <path d="M12 7v26M15 20 32 8M15 20l17 12" fill="none" stroke={`url(#${gid})`} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 };

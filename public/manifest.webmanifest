@@ -1,7 +1,7 @@
 {
-  "name": "LifeOS — Personal Life OS",
-  "short_name": "LifeOS",
-  "description": "Ruang kerja pribadi untuk mengatur tugas, proyek, karier, dan peluang dalam satu tempat.",
+  "name": "King Ardli Room",
+  "short_name": "Ardli Room",
+  "description": "Ruang kerja pribadi Ardli untuk mengatur tugas, proyek, karier, pemasukan, dan peluang dalam satu tempat.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",

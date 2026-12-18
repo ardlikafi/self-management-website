@@ -254,7 +254,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-lavender-200/70 pt-5 text-[12px] font-semibold text-ink-light">
-          <span>LifeOS · Personal Life OS · Ardli Kafi</span>
+          <span>King Ardli Room · Ardli Kafi</span>
           <span>Data tersinkron di akunmu. Kamu juga bisa mengekspor salinan dari menu Arsip &amp; Cadangan.</span>
         </footer>
       </div>
