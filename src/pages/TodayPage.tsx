@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck2,
+  ChevronDown,
   Check,
   Flag,
   Inbox,
@@ -45,6 +46,7 @@ const FocusTimer: React.FC<{
     } catch { return 25; }
   });
   const [taskId, setTaskId] = useState<string>("");
+  const [taskPickerOpen, setTaskPickerOpen] = useState(false);
   const [remaining, setRemaining] = useState(preset * 60);
   const [running, setRunning] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -71,7 +73,10 @@ const FocusTimer: React.FC<{
   }, [running]);
 
   const choosePreset = (m: number) => {
-    setPreset(m); setRemaining(m * 60); setRunning(false); setFinished(false);
+    setPreset(m);
+    setRemaining(m * 60);
+    setRunning(false);
+    setFinished(false);
   };
   const reset = () => { setRemaining(preset * 60); setRunning(false); setFinished(false); };
   const mm = String(Math.floor(remaining / 60)).padStart(2, "0");
@@ -82,64 +87,116 @@ const FocusTimer: React.FC<{
   const CIRC = 2 * Math.PI * R;
 
   return (
-    <section aria-label="Timer fokus" className="mt-6 rounded-bento border border-border-hairline bg-plum-900 p-6 text-white shadow-lift">
-      <div className="flex flex-col items-center gap-6 sm:flex-row">
-        <div className="relative h-36 w-36 shrink-0">
+    <section aria-label="Timer fokus" className="mt-6 rounded-[1.5rem] border border-white/10 bg-[#24162F] p-5 text-white shadow-card sm:p-6">
+      <div className="grid items-center gap-5 sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-6">
+        <div className="relative mx-auto h-32 w-32 shrink-0 sm:h-[132px] sm:w-[132px]">
           <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90" role="progressbar" aria-valuenow={Math.round((1 - frac) * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Progres timer fokus">
-            <circle cx="64" cy="64" r={R} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="10" />
-            <circle cx="64" cy="64" r={R} fill="none" stroke={finished ? "#4ADE80" : "#A87FEE"} strokeWidth="10" strokeLinecap="round"
+            <circle cx="64" cy="64" r={R} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="8" />
+            <circle cx="64" cy="64" r={R} fill="none" stroke={finished ? "#65C99A" : "#B9A2D6"} strokeWidth="8" strokeLinecap="round"
               strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - frac)}
               style={{ transition: reduceMotion ? "none" : "stroke-dashoffset 0.3s linear" }} />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-display text-3xl font-extrabold tabular-nums" aria-live="off">{mm}:{ss}</span>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-lavender-300">{finished ? "Selesai" : running ? "Fokus" : "Siap"}</span>
+            <span className="font-display text-[30px] font-bold tabular-nums tracking-tight" aria-live="off">{mm}:{ss}</span>
+            <span className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-lavender-200">{finished ? "Selesai" : running ? "Fokus" : remaining < total ? "Dijeda" : "Siap"}</span>
           </div>
         </div>
-        <div className="min-w-0 flex-1 text-center sm:text-left">
-          <h2 className="flex items-center justify-center gap-2 font-display text-lg font-bold sm:justify-start">
-            <Timer className="h-5 w-5 text-coral" /> Timer fokus
-          </h2>
+
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/[0.08] text-lavender-200">
+                <Timer className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="font-display text-lg font-bold leading-tight">Timer fokus</h2>
+                <p className="mt-0.5 text-xs text-white/60">Satu sesi, satu tugas, tanpa terburu-buru.</p>
+              </div>
+            </div>
+            <span className="rounded-full bg-white/[0.08] px-3 py-1 text-[11px] font-semibold text-lavender-100">
+              {running ? "Sesi berjalan" : finished ? "Sesi selesai" : "Siap memulai"}
+            </span>
+          </div>
+
           {tasks.length === 0 ? (
-            <p className="mt-2 text-sm text-lavender-100/90">Tidak ada tugas terbuka. Tambahkan tugas dulu, lalu fokuskan timer ke sana.</p>
+            <p className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/75">
+              Belum ada tugas terbuka. Tambahkan tugas dulu, lalu pilih untuk sesi fokus.
+            </p>
           ) : (
-            <>
-              <label className="mt-3 block text-xs font-bold text-lavender-300" htmlFor="focus-task">Fokus ke tugas</label>
-              <select id="focus-task" value={activeTask?.id ?? ""} onChange={(e) => setTaskId(e.target.value)}
-                className="mt-1 w-full max-w-md rounded-full border border-white/20 bg-plum-800 px-4 py-2.5 text-sm font-semibold text-white outline-none focus:border-coral">
-                {tasks.map((t) => <option key={t.id} value={t.id}>{t.text}</option>)}
-              </select>
-            </>
+            <div className="mt-4">
+              <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-white/55" htmlFor="focus-task-picker">
+                Fokus ke tugas
+              </label>
+              <button
+                id="focus-task-picker"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={taskPickerOpen}
+                aria-controls="focus-task-options"
+                disabled={running}
+                onClick={() => setTaskPickerOpen((open) => !open)}
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/[0.1] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]"
+              >
+                <span className="min-w-0 flex-1 truncate">{activeTask?.text ?? "Pilih tugas untuk sesi ini"}</span>
+                <ChevronDown className={`h-4 w-4 shrink-0 text-white/55 transition-transform ${taskPickerOpen ? "rotate-180" : ""}`} />
+              </button>
+              {taskPickerOpen && (
+                <ul
+                  id="focus-task-options"
+                  role="listbox"
+                  aria-label="Pilih tugas fokus"
+                  onKeyDown={(event) => { if (event.key === "Escape") setTaskPickerOpen(false); }}
+                  className="mt-2 max-h-36 overflow-y-auto rounded-xl border border-white/10 bg-[#F7F3EC] p-1 text-plum-900 shadow-lg"
+                >
+                  {tasks.map((task) => (
+                    <li key={task.id} role="option" aria-selected={activeTask?.id === task.id}>
+                      <button
+                        type="button"
+                        onClick={() => { setTaskId(task.id); setTaskPickerOpen(false); }}
+                        className="flex min-h-10 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-[#EDE7DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                      >
+                        <span className="min-w-0 flex-1 truncate">{task.text}</span>
+                        {activeTask?.id === task.id && <Check className="h-4 w-4 shrink-0 text-brand" strokeWidth={2.5} />}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start" role="group" aria-label="Durasi fokus">
+
+          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Durasi fokus">
+            <span className="mr-1 text-xs font-medium text-white/55">Durasi</span>
             {PRESETS.map((m) => (
-              <button key={m} onClick={() => choosePreset(m)} aria-pressed={preset === m}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral ${preset === m ? "bg-coral text-plum-950" : "bg-white/10 text-white hover:bg-white/20"}`}>
+              <button key={m} type="button" onClick={() => choosePreset(m)} aria-pressed={preset === m} disabled={running}
+                className={`min-h-9 rounded-lg border px-3.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9] ${preset === m ? "border-[#B9A2D6] bg-[#B9A2D6] text-[#24162F]" : "border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.11]"}`}>
                 {m} menit
               </button>
             ))}
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             {running ? (
-              <button onClick={() => setRunning(false)} className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-plum-950 shadow-pop transition hover:bg-lavender-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
-                <Pause className="h-4 w-4" /> Jeda
+              <button type="button" onClick={() => setRunning(false)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#B9A2D6] px-5 text-sm font-bold text-[#24162F] transition-colors hover:bg-[#CBB9E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <Pause className="h-4 w-4" /> Jeda sesi
               </button>
             ) : (
-              <button onClick={() => { if (finished) reset(); setFinished(false); setRunning(true); }} disabled={tasks.length === 0}
-                className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-2.5 text-sm font-bold text-plum-950 shadow-pop transition hover:brightness-105 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                <Play className="h-4 w-4" /> {remaining < total && !finished ? "Lanjut fokus" : "Mulai fokus"}
+              <button type="button" onClick={() => { if (finished) reset(); setFinished(false); setRunning(true); }} disabled={tasks.length === 0}
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#B9A2D6] px-5 text-sm font-bold text-[#24162F] transition-colors hover:bg-[#CBB9E1] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <Play className="h-4 w-4" /> {finished ? "Mulai lagi" : remaining < total ? "Lanjutkan sesi" : "Mulai fokus"}
               </button>
             )}
-            <button onClick={reset} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+            <button type="button" onClick={() => { reset(); setTaskPickerOpen(false); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/80 transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]">
               <RotateCcw className="h-4 w-4" /> Reset
             </button>
           </div>
+
           {finished && (
-            <div className="mt-4 rounded-2xl bg-mint/20 px-4 py-3 text-sm" role="status">
-              <p className="font-bold text-mint-pale">Waktu fokus selesai. Kerja bagus.</p>
+            <div className="mt-4 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-4 py-3 text-sm" role="status">
+              <p className="font-semibold text-emerald-100">Sesi selesai. Ambil jeda sebentar atau tandai tugas ini selesai.</p>
               {activeTask && (
-                <button onClick={() => { onCompleteTask(activeTask.id); setFinished(false); reset(); }}
-                  className="mt-2 inline-flex items-center gap-2 rounded-full bg-mint px-5 py-2 text-xs font-bold text-plum-950 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <button type="button" onClick={() => { onCompleteTask(activeTask.id); setFinished(false); reset(); }}
+                  className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg bg-emerald-300 px-4 text-xs font-bold text-[#16261F] transition-colors hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                   <Check className="h-4 w-4" /> Tandai tugas selesai
                 </button>
               )}
