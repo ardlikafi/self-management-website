@@ -6,7 +6,7 @@ import { KNOWLEDGE_CATEGORIES, KNOWLEDGE_SEED, domainOf, type KnowledgeEntry } f
 import type { KnowledgeCategory } from "../types";
 
 /* Knowledge Corner: direktori web berguna terkurasi per kategori.
-   Daftar bawaan 28 situs, tambahan pengguna tersimpan lokal. */
+   Daftar bawaan 44 situs, tambahan pengguna tersimpan lokal. */
 
 const inputCls =
   "mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-4 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#8A8496] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/20";
@@ -85,7 +85,7 @@ export const KnowledgePage: React.FC = () => {
             <span className="font-light text-[#D8D0EC]">{entries.length} situs.</span>
           </h1>
           <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#E9E3F7]">
-            Koleksi situs buat menambah pengetahuan, dikelompokkan per kategori. Temukan yang bagus saat berburu, simpan di sini.
+            Koleksi situs buat menambah pengetahuan, dari UI dan coding sampai psikologi, sains, luar angkasa, dan pengembangan diri. Temukan yang bagus saat berburu, simpan di sini.
           </p>
           <dl className="mt-6 flex flex-wrap border-t border-white/15 pt-4">
             {[

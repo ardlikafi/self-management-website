@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
     { to: "/discover", label: "Opportunities", icon: Compass, dot: true },
     { to: "/today", label: "Today", icon: CalendarCheck2 },
     { to: "/projects", label: "Projects", icon: Layers },
-    { to: "/karir", label: "Income Lab", icon: Wallet },
+    { to: "/income", label: "Income Lab", icon: Wallet },
     { to: "/karir", label: "Career", icon: Briefcase },
     { to: "/roadmap", label: "Vision & Reflection", icon: Leaf },
   ];
@@ -129,7 +129,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
     { to: "/", label: "Home", icon: Home, end: true },
     { to: "/today", label: "Today", icon: CalendarCheck2 },
     { to: "/discover", label: "Discover", icon: Compass },
-    { to: "/karir", label: "Income", icon: Wallet },
+    { to: "/income", label: "Income", icon: Wallet },
   ];
 
   return (
@@ -264,6 +264,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
             { to: "/projects", label: "Projects", icon: Layers, badge: 0 },
             { to: "/knowledge", label: "Knowledge Corner", icon: BookOpen, badge: 0 },
+            { to: "/income", label: "Income Lab", icon: Wallet, badge: 0 },
             { to: "/karir", label: "Career", icon: Briefcase, badge: 0 },
             { to: "/roadmap", label: "Vision & Reflection", icon: Leaf, badge: 0 },
           ].map((item) => (

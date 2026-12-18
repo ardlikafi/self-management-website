@@ -142,7 +142,7 @@ export interface ProjectItem {
   createdAt: string;
 }
 
-export type KnowledgeCategory = "uiux" | "components" | "coding" | "umum" | "unik";
+export type KnowledgeCategory = "uiux" | "components" | "coding" | "umum" | "psikologi" | "sains" | "diri" | "unik";
 
 export interface KnowledgeSite {
   id: string;
@@ -152,6 +152,31 @@ export interface KnowledgeSite {
   description: string;
   access: "gratis" | "sebagian-berbayar";
   createdAt: string;
+}
+
+export type IncomeTrack = "Affiliate" | "Microstock" | "Freelance" | "Survei & Riset Pengguna" | "User Testing" | "Microtask" | "Produk Digital" | "Lainnya";
+export type IncomeStage = "ide" | "riset" | "uji" | "validasi" | "aktif" | "jeda" | "arsip";
+export type IncomeTxType = "pemasukan" | "pengeluaran" | "pending";
+
+export interface IncomeTransaction {
+  id: string;
+  date: string; // yyyy-mm-dd
+  type: IncomeTxType;
+  amount: number; // rupiah, diisi pengguna dari bukti nyata
+  note: string;
+}
+
+export interface IncomeExperiment {
+  id: string;
+  title: string;
+  track: IncomeTrack;
+  platform: string;
+  hypothesis: string;
+  stage: IncomeStage;
+  nextAction: string;
+  timeBudget?: string;
+  createdAt: string;
+  transactions: IncomeTransaction[];
 }
 
 export interface AppState {
@@ -167,5 +192,8 @@ export interface AppState {
   builtinProjectStatus?: { academic?: ProjectStatus; freelance?: ProjectStatus };
   // Situs Knowledge Corner tambahan pengguna; kosong berarti hanya daftar bawaan.
   knowledgeSites?: KnowledgeSite[];
+  // Modul 4, opsional agar backup lama tetap valid.
+  savedCareerTrackIds?: string[];
+  incomeExperiments?: IncomeExperiment[];
   lastBackupDate?: string;
 }

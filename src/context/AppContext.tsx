@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
@@ -17,6 +17,12 @@ interface AppContextType {
   setBuiltinProjectStatus: (which: "academic" | "freelance", status: ProjectStatus) => void;
   addKnowledgeSite: (site: Omit<KnowledgeSite, "id" | "createdAt">) => void;
   deleteKnowledgeSite: (siteId: string) => void;
+  toggleSavedCareerTrack: (trackId: string) => void;
+  addIncomeExperiment: (exp: Omit<IncomeExperiment, "id" | "createdAt" | "transactions">) => void;
+  updateIncomeExperiment: (id: string, patch: Partial<Omit<IncomeExperiment, "id" | "createdAt" | "transactions">>) => void;
+  deleteIncomeExperiment: (id: string) => void;
+  addIncomeTransaction: (experimentId: string, tx: Omit<IncomeTransaction, "id">) => void;
+  deleteIncomeTransaction: (experimentId: string, txId: string) => void;
   updateAcademic: (patch: Partial<AppState["activeOps"]["academic"]>) => void;
   updateFreelance: (patch: Partial<AppState["activeOps"]["freelance"]>) => void;
   
@@ -61,6 +67,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           captures: Array.isArray(parsed.captures) ? parsed.captures : [],
           projects: Array.isArray(parsed.projects) ? parsed.projects : [],
           knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
+          savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
+          incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
         };
       }
     } catch (e) {
@@ -209,6 +217,56 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const deleteKnowledgeSite = (siteId: string) => {
     setState((prev) => ({ ...prev, knowledgeSites: (prev.knowledgeSites ?? []).filter((site) => site.id !== siteId) }));
+  };
+
+  const toggleSavedCareerTrack = (trackId: string) => {
+    setState((prev) => {
+      const saved = prev.savedCareerTrackIds ?? [];
+      return { ...prev, savedCareerTrackIds: saved.includes(trackId) ? saved.filter((id) => id !== trackId) : [...saved, trackId] };
+    });
+  };
+
+  const addIncomeExperiment: AppContextType["addIncomeExperiment"] = (exp) => {
+    if (!exp.title.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      incomeExperiments: [
+        { ...exp, title: exp.title.trim(), id: "income-" + Date.now(), createdAt: new Date().toISOString(), transactions: [] },
+        ...(prev.incomeExperiments ?? []),
+      ],
+    }));
+  };
+
+  const updateIncomeExperiment: AppContextType["updateIncomeExperiment"] = (id, patch) => {
+    setState((prev) => ({
+      ...prev,
+      incomeExperiments: (prev.incomeExperiments ?? []).map((e) => (e.id === id ? { ...e, ...patch } : e)),
+    }));
+  };
+
+  const deleteIncomeExperiment = (id: string) => {
+    setState((prev) => ({ ...prev, incomeExperiments: (prev.incomeExperiments ?? []).filter((e) => e.id !== id) }));
+  };
+
+  const addIncomeTransaction: AppContextType["addIncomeTransaction"] = (experimentId, tx) => {
+    if (!Number.isFinite(tx.amount) || tx.amount <= 0) return;
+    setState((prev) => ({
+      ...prev,
+      incomeExperiments: (prev.incomeExperiments ?? []).map((e) =>
+        e.id === experimentId
+          ? { ...e, transactions: [{ ...tx, id: "tx-" + Date.now() }, ...(e.transactions ?? [])] }
+          : e
+      ),
+    }));
+  };
+
+  const deleteIncomeTransaction = (experimentId: string, txId: string) => {
+    setState((prev) => ({
+      ...prev,
+      incomeExperiments: (prev.incomeExperiments ?? []).map((e) =>
+        e.id === experimentId ? { ...e, transactions: (e.transactions ?? []).filter((t) => t.id !== txId) } : e
+      ),
+    }));
   };
 
   const updateAcademic: AppContextType["updateAcademic"] = (patch) => {
@@ -464,6 +522,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           captures: Array.isArray(parsed.captures) ? parsed.captures : [],
           projects: Array.isArray(parsed.projects) ? parsed.projects : [],
           knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
+          savedCareerTrackIds: Array.isArray(parsed.savedCareerTrackIds) ? parsed.savedCareerTrackIds : [],
+          incomeExperiments: Array.isArray(parsed.incomeExperiments) ? parsed.incomeExperiments : [],
           lastBackupDate: new Date().toISOString(),
         });
         return true;
@@ -496,6 +556,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setBuiltinProjectStatus,
         addKnowledgeSite,
         deleteKnowledgeSite,
+        toggleSavedCareerTrack,
+        addIncomeExperiment,
+        updateIncomeExperiment,
+        deleteIncomeExperiment,
+        addIncomeTransaction,
+        deleteIncomeTransaction,
         updateAcademic,
         updateFreelance,
         togglePortalBookmark,

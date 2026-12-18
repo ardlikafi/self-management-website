@@ -55,7 +55,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       id: c.id,
       title: c.title,
       category: c.category,
-      note: `${c.incomeTier} · Match ${c.matchScore}%`,
+      note: "Jalur eksplorasi, bukan lowongan aktif",
       url: "/karir",
       isExternal: false,
       isBookmarked: false,
@@ -65,7 +65,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const pageResults = [
     { type: "page" as const, id: "pg-home", title: "Halaman Utama (Overview)", category: "Navigasi", note: "Dashboard & Live Pulse Metrik", url: "/", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-roadmap", title: "Horizon & Target Roadmap", category: "Navigasi", note: "Sprint, Sinta 2, dan Target Karir", url: "/roadmap", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-karir", title: "Jalur Karir & Playbook", category: "Navigasi", note: "8 Jalur Karir & Strategi Eksekusi", url: "/karir", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-karir", title: "Career — Jalur & Lamaran", category: "Navigasi", note: "Jalur eksplorasi dan pipeline lamaran", url: "/karir", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-income", title: "Income Lab", category: "Navigasi", note: "Eksperimen penghasilan dan transaksi nyata", url: "/income", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-portal", title: "Discover — Kanal Peluang", category: "Navigasi", note: "Kanal karier, freelance, dan penghasilan online", url: "/discover", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-ops", title: "Active Ops & Pipeline", category: "Navigasi", note: "Status TA, Freelance & Lamaran", url: "/ops", isExternal: false, isBookmarked: false },
   ].filter(

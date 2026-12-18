@@ -462,7 +462,7 @@ const IncomeExperiments: React.FC<{ index: number }> = ({ index }) => {
         iconClass="bg-coral-pale text-coral-strong"
         title="Income Experiments"
         subtitle="Pantau eksperimen income dan hasilnya."
-        action={<ViewLink to="/karir" />}
+        action={<ViewLink to="/income" />}
       />
       <img
         src="/assets/opportunity-os/income-experiments.webp"
@@ -512,7 +512,7 @@ const IncomeExperiments: React.FC<{ index: number }> = ({ index }) => {
         })}
       </ul>
       <Link
-        to="/karir"
+        to="/income"
         className="mt-2 flex items-center gap-3 rounded-2xl bg-lavender-50 px-4 py-3 transition-colors hover:bg-lavender-100"
       >
         <FlaskConical className="h-5 w-5 shrink-0 text-brand" strokeWidth={2} />
