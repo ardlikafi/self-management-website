@@ -1,8 +1,9 @@
-import React, { useRef, useState } from "react";
-import { Cloud, CloudOff, DatabaseBackup, Download, LogOut, Moon, RefreshCw, Settings2, Timer, Upload, UserRound } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Cloud, CloudOff, DatabaseBackup, Download, LogOut, Moon, RefreshCw, Settings2, Smartphone, Timer, Upload, UserRound } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { useMood, MOOD_LABELS, type MoodMode } from "../components/home/LivingWorkspace";
 import { PageHero, btnPrimary, btnSoft, cardCls, inputCls } from "../components/PageShell";
+import { applyUpdate, getDeferredInstall, hasWaitingUpdate, isStandalone, promptInstall } from "../lib/pwa";
 
 /* Settings: preferensi nyata yang sudah ada di aplikasi.
    Mood Living Workspace, preset focus timer, nama tampilan,
@@ -37,6 +38,25 @@ export const SettingsPage: React.FC = () => {
   const [authPassword, setAuthPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [canInstall, setCanInstall] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  const [updateReady, setUpdateReady] = useState(false);
+  const [installMessage, setInstallMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const refresh = () => {
+      setCanInstall(Boolean(getDeferredInstall()));
+      setInstalled(isStandalone());
+      setUpdateReady(hasWaitingUpdate());
+    };
+    refresh();
+    window.addEventListener("lifeos:install-availability", refresh);
+    window.addEventListener("lifeos:update-available", refresh);
+    return () => {
+      window.removeEventListener("lifeos:install-availability", refresh);
+      window.removeEventListener("lifeos:update-available", refresh);
+    };
+  }, []);
 
   const runAuth = async (mode: "in" | "up") => {
     setAuthBusy(true);
@@ -179,6 +199,39 @@ export const SettingsPage: React.FC = () => {
         </section>
       </div>
 
+
+      <section aria-label="Aplikasi di perangkat" className={`${cardCls} mt-4 p-5 sm:p-7`}>
+        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
+          <Smartphone className="h-5 w-5 text-[#7038E8]" /> Aplikasi di perangkat
+        </h2>
+        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+          Pasang LifeOS sebagai aplikasi supaya terbuka layar penuh dari layar utama dan tetap bisa dibuka saat koneksi putus. Data lokal tetap di perangkat ini, sinkronisasi Supabase tetap berjalan seperti sebelumnya, dan data akun tidak disimpan di cache aplikasi.
+        </p>
+        <p className="mt-3 text-[14px] font-medium text-[#231637]" role="status">
+          {installed ? "Sudah terpasang dan berjalan sebagai aplikasi." : canInstall ? "Siap dipasang di perangkat ini." : "Browser ini belum menawarkan pemasangan otomatis."}
+        </p>
+        {!installed && !canInstall && (
+          <p className="mt-2 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#675E75]">
+            Di Chrome atau Edge, buka menu browser lalu pilih Pasang aplikasi. Di iPhone atau iPad, buka menu Bagikan di Safari lalu Tambahkan ke Layar Utama.
+          </p>
+        )}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {canInstall && !installed && (
+            <button className={btnPrimary} onClick={async () => {
+              const result = await promptInstall();
+              setInstallMessage(result === "accepted" ? "LifeOS sedang dipasang." : result === "dismissed" ? "Pemasangan dibatalkan, kamu bisa memasangnya kapan saja dari sini." : "Browser belum menyediakan pemasangan otomatis.");
+            }}>
+              <Smartphone className="h-4 w-4" /> Pasang LifeOS
+            </button>
+          )}
+          {updateReady && (
+            <button className={btnSoft} onClick={applyUpdate}>
+              <RefreshCw className="h-4 w-4" /> Muat ulang untuk versi baru
+            </button>
+          )}
+        </div>
+        {installMessage && <p className="mt-3 text-[13.5px] font-light text-[#4A4457]" role="status">{installMessage}</p>}
+      </section>
 
       <section aria-label="Akun dan sinkronisasi" className={`${cardCls} mt-4 p-5 sm:p-7`}>
         <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">

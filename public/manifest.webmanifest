@@ -1,0 +1,23 @@
+{
+  "name": "LifeOS — Creative Opportunity OS",
+  "short_name": "LifeOS",
+  "description": "Ruang kerja personal untuk menangkap ide, mengejar peluang, dan mengelola proyek serta target jangka panjang.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F9F7FF",
+  "theme_color": "#24143B",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "/today", "description": "Fokus hari ini" },
+    { "name": "Inbox", "url": "/inbox", "description": "Tangkap dan olah ide" },
+    { "name": "Discover", "url": "/discover", "description": "Jelajahi peluang" }
+  ]
+}
