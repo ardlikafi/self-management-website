@@ -366,14 +366,14 @@ const OpportunityRadar: React.FC<{ index: number }> = ({ index }) => {
       icon: Briefcase,
       tile: "bg-lavender-100 text-brand",
       meta: `${savedPortals(["Mainstream Indo", "Corporate Jatim & ATS"])}/${countPortals(["Mainstream Indo", "Corporate Jatim & ATS"])} portal tersimpan`,
-      to: "/portal",
+      to: "/discover",
     },
     {
       label: "Freelance",
       icon: Code2,
       tile: "bg-[#E3ECFF] text-[#3157C9]",
       meta: `${savedPortals(["Freelance Lokal", "Freelance Global"])}/${countPortals(["Freelance Lokal", "Freelance Global"])} portal tersimpan`,
-      to: "/portal",
+      to: "/discover",
     },
     {
       label: "Affiliate",
@@ -401,7 +401,7 @@ const OpportunityRadar: React.FC<{ index: number }> = ({ index }) => {
       icon: LayoutGrid,
       tile: "bg-[#F3E2FB] text-[#86198F]",
       meta: `${state.portals.length} portal total`,
-      to: "/portal",
+      to: "/discover",
     },
   ];
 
@@ -412,7 +412,7 @@ const OpportunityRadar: React.FC<{ index: number }> = ({ index }) => {
         iconClass="bg-lavender-100 text-brand"
         title="Opportunity Radar"
         subtitle="Temukan peluang baru dari berbagai sumber."
-        action={<ViewLink to="/portal" />}
+        action={<ViewLink to="/discover" />}
       />
       <div className="grid grid-cols-3 gap-2.5">
         {tiles.map((tile) => (

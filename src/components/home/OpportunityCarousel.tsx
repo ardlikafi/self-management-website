@@ -250,7 +250,7 @@ export const OpportunityCarousel: React.FC = () => {
             Tandai portal yang menarik dengan ikon bookmark, nanti kanal pilihanmu muncul di sini.
           </p>
           <Link
-            to="/portal"
+            to="/discover"
             className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-gradient-to-br from-coral to-coral-strong px-5 text-sm font-bold text-white shadow-[0_14px_30px_-10px_rgba(249,115,79,0.8),inset_0_1px_0_rgba(255,255,255,0.55)] ring-1 ring-white/50 transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Compass className="h-4 w-4" strokeWidth={2.2} />

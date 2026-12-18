@@ -197,7 +197,7 @@ export const HomePage: React.FC = () => {
                 Capture Ide
               </button>
               <Link
-                to="/portal"
+                to="/discover"
                 className="inline-flex min-h-12 items-center gap-2 rounded-full border border-lavender-200 bg-white whitespace-nowrap px-3.5 font-display text-[13px] font-bold text-plum-900 shadow-card transition-colors hover:border-brand hover:text-brand"
               >
                 <Compass className="h-[18px] w-[18px]" strokeWidth={2.1} />
@@ -230,7 +230,7 @@ export const HomePage: React.FC = () => {
                 </p>
               </div>
               <Link
-                to="/portal"
+                to="/discover"
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1.5 text-[13px] font-bold text-brand transition-colors hover:bg-lavender-50"
               >
                 Lihat Semua

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
@@ -25,6 +25,10 @@ interface AppContextType {
 
   addCapture: (kind: CaptureKind, text: string) => void;
   deleteCapture: (captureId: string) => void;
+  updateCapture: (captureId: string, patch: Partial<Pick<CaptureItem, "kind" | "status" | "text">>) => void;
+  convertCaptureToTask: (captureId: string) => void;
+  setPortalPipeline: (portalId: string, status: PortalPipelineStatus | undefined) => void;
+  setPortalVerification: (portalId: string, verification: PortalVerification) => void;
 
   exportBackupJson: () => void;
   importBackupJson: (jsonString: string) => boolean;
@@ -271,6 +275,89 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
+  const updateCapture = (
+    captureId: string,
+    patch: Partial<Pick<CaptureItem, "kind" | "status" | "text">>
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      captures: (prev.captures ?? []).map((c) =>
+        c.id === captureId
+          ? {
+              ...c,
+              ...patch,
+              processedAt:
+                patch.status && patch.status !== "aktif"
+                  ? new Date().toISOString()
+                  : patch.status === "aktif"
+                    ? undefined
+                    : c.processedAt,
+            }
+          : c
+      ),
+    }));
+  };
+
+  const convertCaptureToTask = (captureId: string) => {
+    setState((prev) => {
+      const capture = (prev.captures ?? []).find((c) => c.id === captureId);
+      if (!capture) return prev;
+      const alreadyTask = prev.roadmaps["minggu-ini"].checklist.some(
+        (item) => item.text === capture.text
+      );
+      return {
+        ...prev,
+        roadmaps: alreadyTask
+          ? prev.roadmaps
+          : {
+              ...prev.roadmaps,
+              "minggu-ini": {
+                ...prev.roadmaps["minggu-ini"],
+                checklist: [
+                  {
+                    id: "item-" + Date.now(),
+                    text: capture.text,
+                    completed: false,
+                    priority: "p1" as const,
+                    tag: "Inbox",
+                  },
+                  ...prev.roadmaps["minggu-ini"].checklist,
+                ],
+              },
+            },
+        captures: (prev.captures ?? []).map((c) =>
+          c.id === captureId
+            ? { ...c, kind: "tugas" as CaptureKind, status: "selesai" as const, processedAt: new Date().toISOString() }
+            : c
+        ),
+      };
+    });
+  };
+
+  const setPortalPipeline = (portalId: string, status: PortalPipelineStatus | undefined) => {
+    setState((prev) => ({
+      ...prev,
+      portals: prev.portals.map((p) =>
+        p.id === portalId ? { ...p, pipelineStatus: status } : p
+      ),
+    }));
+  };
+
+  const setPortalVerification = (portalId: string, verification: PortalVerification) => {
+    setState((prev) => ({
+      ...prev,
+      portals: prev.portals.map((p) =>
+        p.id === portalId
+          ? {
+              ...p,
+              verification,
+              verifiedAt: verification === "belum" ? undefined : new Date().toISOString(),
+            }
+          : p
+      ),
+    }));
+  };
+
   const exportBackupJson = () => {
     const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
     const downloadAnchor = document.createElement("a");
@@ -325,6 +412,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deleteApplication,
         addCapture,
         deleteCapture,
+        updateCapture,
+        convertCaptureToTask,
+        setPortalPipeline,
+        setPortalVerification,
         exportBackupJson,
         importBackupJson,
         resetToDefaults,

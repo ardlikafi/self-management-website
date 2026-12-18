@@ -66,7 +66,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     { type: "page" as const, id: "pg-home", title: "Halaman Utama (Overview)", category: "Navigasi", note: "Dashboard & Live Pulse Metrik", url: "/", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-roadmap", title: "Horizon & Target Roadmap", category: "Navigasi", note: "Sprint, Sinta 2, dan Target Karir", url: "/roadmap", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-karir", title: "Jalur Karir & Playbook", category: "Navigasi", note: "8 Jalur Karir & Strategi Eksekusi", url: "/karir", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-portal", title: "Direktori Portal Loker", category: "Navigasi", note: "26+ Kanal Loker Terverifikasi", url: "/portal", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-portal", title: "Discover — Kanal Peluang", category: "Navigasi", note: "Kanal karier, freelance, dan penghasilan online", url: "/discover", isExternal: false, isBookmarked: false },
     { type: "page" as const, id: "pg-ops", title: "Active Ops & Pipeline", category: "Navigasi", note: "Status TA, Freelance & Lamaran", url: "/ops", isExternal: false, isBookmarked: false },
   ].filter(
     (pg) =>

@@ -31,6 +31,7 @@ interface NavItem {
   end?: boolean;
   badge?: number;
   dot?: boolean;
+  noActive?: boolean;
 }
 
 interface SidebarProps {
@@ -40,14 +41,15 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
   const { state, exportBackupJson, importBackupJson, resetToDefaults } = useApp();
   const [backupOpen, setBackupOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [importText, setImportText] = useState("");
   const [importStatus, setImportStatus] = useState<"idle" | "success" | "error">("idle");
 
-  const captureCount = state.captures?.length ?? 0;
+  const captureCount = (state.captures ?? []).filter((c) => (c.status ?? "aktif") === "aktif").length;
 
   const mainNav: NavItem[] = [
     { to: "/", label: "Home", icon: Home, end: true },
-    { to: "/portal", label: "Opportunities", icon: Compass, dot: true },
+    { to: "/discover", label: "Opportunities", icon: Compass, dot: true },
     { to: "/roadmap", label: "Today", icon: CalendarCheck2 },
     { to: "/ops", label: "Projects", icon: Layers },
     { to: "/karir", label: "Income Lab", icon: Wallet },
@@ -55,8 +57,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
     { to: "/roadmap", label: "Vision & Reflection", icon: Leaf },
   ];
   const subNav: NavItem[] = [
-    { to: "/#quick-capture", label: "Inbox", icon: Inbox, badge: captureCount },
-    { to: "/portal", label: "Resources", icon: BookOpen },
+    { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
+    { to: "/discover", label: "Resources", icon: BookOpen, noActive: true },
   ];
 
   const handleImport = () => {
@@ -93,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
         end={item.end}
         className={({ isActive }) =>
           `relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-semibold transition-colors ${
-            isActive && item.end
+            isActive && !item.noActive
               ? "text-white"
               : "text-lavender-100/75 hover:bg-white/[0.07] hover:text-white"
           }`
@@ -101,7 +103,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
       >
         {({ isActive }) => (
           <>
-            {isActive && item.end && (
+            {isActive && !item.noActive && (
               <motion.span
                 layoutId={layoutId}
                 className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand to-[#A855F7] shadow-pop"
@@ -126,7 +128,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
   const mobileNav: NavItem[] = [
     { to: "/", label: "Home", icon: Home, end: true },
     { to: "/roadmap", label: "Today", icon: CalendarCheck2 },
-    { to: "/portal", label: "Discover", icon: Compass },
+    { to: "/discover", label: "Discover", icon: Compass },
     { to: "/karir", label: "Income", icon: Wallet },
   ];
 
@@ -246,14 +248,51 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
           </NavLink>
         ))}
         <button
-          onClick={() => setBackupOpen(true)}
+          onClick={() => setMoreOpen(true)}
           className="flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 rounded-[1.05rem] px-1 py-2 text-[10px] font-semibold text-lavender-100/65"
-          aria-label="Lainnya: backup dan restore data"
+          aria-label="Lainnya: Inbox, proyek, karier, dan backup"
         >
           <MoreHorizontal className="h-5 w-5" strokeWidth={1.9} />
           <span>More</span>
         </button>
       </nav>
+
+      {/* ===== Mobile More sheet ===== */}
+      <Modal isOpen={moreOpen} onClose={() => setMoreOpen(false)} title="Lainnya">
+        <nav className="grid grid-cols-2 gap-2" aria-label="Navigasi lainnya">
+          {[
+            { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
+            { to: "/ops", label: "Projects", icon: Layers, badge: 0 },
+            { to: "/karir", label: "Career", icon: Briefcase, badge: 0 },
+            { to: "/roadmap", label: "Vision & Reflection", icon: Leaf, badge: 0 },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              onClick={() => setMoreOpen(false)}
+              className="relative flex min-h-14 items-center gap-2.5 rounded-2xl bg-lavender-50 px-4 py-3 text-sm font-bold text-ink"
+            >
+              <item.icon className="h-5 w-5 shrink-0 text-brand" strokeWidth={1.9} />
+              <span className="truncate">{item.label}</span>
+              {item.badge > 0 && (
+                <span className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-coral-strong px-1 text-[11px] font-bold text-white">
+                  {item.badge}
+                </span>
+              )}
+            </Link>
+          ))}
+          <button
+            onClick={() => {
+              setMoreOpen(false);
+              setBackupOpen(true);
+            }}
+            className="col-span-2 flex min-h-14 items-center gap-2.5 rounded-2xl bg-plum-900 px-4 py-3 text-left text-sm font-bold text-white"
+          >
+            <Archive className="h-5 w-5 shrink-0" strokeWidth={1.9} />
+            Archive &amp; Backup
+          </button>
+        </nav>
+      </Modal>
 
       {/* ===== Backup modal (preserved functionality) ===== */}
       <Modal

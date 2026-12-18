@@ -56,7 +56,15 @@ export interface JobPortal {
   isBookmarked: boolean;
   lastCheckedAt?: string; // ISO string
   checkCount: number;
+  // Optional Module 2 fields; old backups stay valid without them.
+  pipelineStatus?: PortalPipelineStatus;
+  verification?: PortalVerification;
+  verifiedAt?: string; // ISO string, set only when the user marks a check
+  personalNote?: string;
 }
+
+export type PortalPipelineStatus = "dievaluasi" | "aktif" | "arsip";
+export type PortalVerification = "belum" | "diperiksa" | "berisiko";
 
 export type ApplicationStatus = "Wishlist" | "Applied" | "Interview" | "Offer" | "Rejected";
 
@@ -95,11 +103,16 @@ export interface ActiveOpsState {
 
 export type CaptureKind = "ide" | "tugas" | "peluang" | "refleksi";
 
+export type CaptureStatus = "aktif" | "selesai" | "arsip";
+
 export interface CaptureItem {
   id: string;
   kind: CaptureKind;
   text: string;
   createdAt: string; // ISO string
+  // Optional Module 2 triage fields; old backups stay valid without them.
+  status?: CaptureStatus;
+  processedAt?: string; // ISO string
 }
 
 export interface AppState {

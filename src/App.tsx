@@ -9,7 +9,8 @@ import { CommandPalette } from "./components/CommandPalette";
 import { HomePage } from "./pages/HomePage";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { CareerPage } from "./pages/CareerPage";
-import { PortalPage } from "./pages/PortalPage";
+import { DiscoverPage } from "./pages/DiscoverPage";
+import { InboxPage } from "./pages/InboxPage";
 import { ActiveOpsPage } from "./pages/ActiveOpsPage";
 
 // Scroll to top on route change (unless an in-page anchor was requested)
@@ -34,7 +35,9 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/karir" element={<CareerPage />} />
-        <Route path="/portal" element={<PortalPage />} />
+        <Route path="/discover" element={<DiscoverPage />} />
+        <Route path="/inbox" element={<InboxPage />} />
+        <Route path="/portal" element={<Navigate to="/discover" replace />} />
         <Route path="/ops" element={<ActiveOpsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
