@@ -18,7 +18,14 @@ export const QuoteRotator: React.FC = () => {
   useEffect(() => {
     if (paused || reduceMotion) return;
     timer.current = window.setInterval(() => go(1), ROTATE_MS);
-    return (
+    return () => {
+      if (timer.current) window.clearInterval(timer.current);
+    };
+  }, [paused, reduceMotion, go, index]);
+
+  const quote = quotes[index];
+
+  return (
     <div
       className="relative overflow-hidden rounded-2xl bg-[#24162F] px-5 py-5 text-[#F7F2E9] shadow-[0_18px_40px_-28px_rgba(29,15,51,0.6)] sm:px-6"
       onMouseEnter={() => setPaused(true)}
@@ -38,16 +45,30 @@ export const QuoteRotator: React.FC = () => {
               exit={{ opacity: 0, y: reduceMotion ? 0 : direction >= 0 ? -8 : 8 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="font-serif text-[20px] font-normal leading-[1.35] text-[#F7F2E9] sm:text-[22px]">{quote.text}</p>
-              <footer className="mt-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/65">{quote.author}</footer>
+              <p className="font-serif text-[20px] font-normal leading-[1.35] text-[#F7F2E9] sm:text-[22px]">
+                {quote.text}
+              </p>
+              <footer className="mt-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/65">
+                {quote.author}
+              </footer>
             </motion.blockquote>
           </AnimatePresence>
         </div>
         <div className="flex shrink-0 flex-col gap-1">
-          <button onClick={() => go(-1)} className="grid h-9 w-9 place-items-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]" aria-label="Kutipan sebelumnya" title="Kutipan sebelumnya">
+          <button
+            onClick={() => go(-1)}
+            className="grid h-9 w-9 place-items-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]"
+            aria-label="Kutipan sebelumnya"
+            title="Kutipan sebelumnya"
+          >
             <ArrowLeft className="h-4 w-4" strokeWidth={2} />
           </button>
-          <button onClick={() => go(1)} className="grid h-9 w-9 place-items-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]" aria-label="Kutipan berikutnya" title="Kutipan berikutnya">
+          <button
+            onClick={() => go(1)}
+            className="grid h-9 w-9 place-items-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]"
+            aria-label="Kutipan berikutnya"
+            title="Kutipan berikutnya"
+          >
             <ArrowRight className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
