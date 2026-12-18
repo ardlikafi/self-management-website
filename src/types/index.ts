@@ -115,6 +115,45 @@ export interface CaptureItem {
   processedAt?: string; // ISO string
 }
 
+export type ProjectStatus = "ide" | "direncanakan" | "berjalan" | "ditunda" | "selesai" | "arsip";
+
+export type ProjectArtwork =
+  | "project-thesis"
+  | "project-freelance"
+  | "project-creative"
+  | "project-income"
+  | "project-study"
+  | "project-launch"
+  // Nilai lama tetap valid untuk backup sebelumnya.
+  | "hero-creator"
+  | "career-growth"
+  | "creative-assets"
+  | "income-experiments";
+
+export interface ProjectItem {
+  id: string;
+  title: string;
+  purpose?: string;
+  status: ProjectStatus;
+  progress: number; // 0 - 100, diisi pengguna
+  nextAction: string;
+  deadline?: string; // yyyy-mm-dd, opsional
+  artwork?: ProjectArtwork;
+  createdAt: string;
+}
+
+export type KnowledgeCategory = "uiux" | "components" | "coding" | "umum" | "unik";
+
+export interface KnowledgeSite {
+  id: string;
+  name: string;
+  url: string;
+  category: KnowledgeCategory;
+  description: string;
+  access: "gratis" | "sebagian-berbayar";
+  createdAt: string;
+}
+
 export interface AppState {
   roadmaps: Record<TimeHorizon, RoadmapTarget>;
   careerTracks: CareerTrack[];
@@ -122,5 +161,11 @@ export interface AppState {
   activeOps: ActiveOpsState;
   // Optional so backups/localStorage from before Phase 1 stay valid.
   captures?: CaptureItem[];
+  // Optional Module 3 field; old backups stay valid without it.
+  projects?: ProjectItem[];
+  // Status Kanban proyek bawaan (akademik/freelance); kosong berarti diturunkan dari data Active Ops.
+  builtinProjectStatus?: { academic?: ProjectStatus; freelance?: ProjectStatus };
+  // Situs Knowledge Corner tambahan pengguna; kosong berarti hanya daftar bawaan.
+  knowledgeSites?: KnowledgeSite[];
   lastBackupDate?: string;
 }

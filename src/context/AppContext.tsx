@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite } from "../types";
 import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
@@ -10,6 +10,15 @@ interface AppContextType {
   toggleChecklistItem: (horizon: TimeHorizon, itemId: string) => void;
   addChecklistItem: (horizon: TimeHorizon, text: string, priority?: "p0" | "p1" | "p2", tag?: string) => void;
   deleteChecklistItem: (horizon: TimeHorizon, itemId: string) => void;
+  updateChecklistItem: (horizon: TimeHorizon, itemId: string, patch: { text?: string; priority?: "p0" | "p1" | "p2"; tag?: string }) => void;
+  addProject: (project: Omit<ProjectItem, "id" | "createdAt">) => void;
+  updateProject: (projectId: string, patch: Partial<Omit<ProjectItem, "id" | "createdAt">>) => void;
+  deleteProject: (projectId: string) => void;
+  setBuiltinProjectStatus: (which: "academic" | "freelance", status: ProjectStatus) => void;
+  addKnowledgeSite: (site: Omit<KnowledgeSite, "id" | "createdAt">) => void;
+  deleteKnowledgeSite: (siteId: string) => void;
+  updateAcademic: (patch: Partial<AppState["activeOps"]["academic"]>) => void;
+  updateFreelance: (patch: Partial<AppState["activeOps"]["freelance"]>) => void;
   
   togglePortalBookmark: (portalId: string) => void;
   markPortalChecked: (portalId: string) => void;
@@ -50,6 +59,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           roadmaps: { ...initialData.roadmaps, ...(parsed.roadmaps || {}) },
           activeOps: { ...initialData.activeOps, ...(parsed.activeOps || {}) },
           captures: Array.isArray(parsed.captures) ? parsed.captures : [],
+          projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+          knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
         };
       }
     } catch (e) {
@@ -136,6 +147,81 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           checklist: prev.roadmaps[horizon].checklist.filter((i) => i.id !== itemId),
         },
       },
+    }));
+  };
+
+  const updateChecklistItem: AppContextType["updateChecklistItem"] = (horizon, itemId, patch) => {
+    setState((prev) => ({
+      ...prev,
+      roadmaps: {
+        ...prev.roadmaps,
+        [horizon]: {
+          ...prev.roadmaps[horizon],
+          checklist: prev.roadmaps[horizon].checklist.map((i) => (i.id === itemId ? { ...i, ...patch } : i)),
+        },
+      },
+    }));
+  };
+
+  const addProject: AppContextType["addProject"] = (project) => {
+    if (!project.title.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      projects: [
+        { ...project, title: project.title.trim(), id: "project-" + Date.now(), createdAt: new Date().toISOString() },
+        ...(prev.projects ?? []),
+      ],
+    }));
+  };
+
+  const updateProject: AppContextType["updateProject"] = (projectId, patch) => {
+    setState((prev) => ({
+      ...prev,
+      projects: (prev.projects ?? []).map((pr) =>
+        pr.id === projectId
+          ? { ...pr, ...patch, progress: Math.min(100, Math.max(0, patch.progress ?? pr.progress)) }
+          : pr
+      ),
+    }));
+  };
+
+  const deleteProject = (projectId: string) => {
+    setState((prev) => ({ ...prev, projects: (prev.projects ?? []).filter((pr) => pr.id !== projectId) }));
+  };
+
+  const setBuiltinProjectStatus: AppContextType["setBuiltinProjectStatus"] = (which, status) => {
+    setState((prev) => ({
+      ...prev,
+      builtinProjectStatus: { ...(prev.builtinProjectStatus ?? {}), [which]: status },
+    }));
+  };
+
+  const addKnowledgeSite: AppContextType["addKnowledgeSite"] = (site) => {
+    if (!site.name.trim() || !site.url.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      knowledgeSites: [
+        { ...site, name: site.name.trim(), url: site.url.trim(), description: site.description.trim(), id: "knowledge-" + Date.now(), createdAt: new Date().toISOString() },
+        ...(prev.knowledgeSites ?? []),
+      ],
+    }));
+  };
+
+  const deleteKnowledgeSite = (siteId: string) => {
+    setState((prev) => ({ ...prev, knowledgeSites: (prev.knowledgeSites ?? []).filter((site) => site.id !== siteId) }));
+  };
+
+  const updateAcademic: AppContextType["updateAcademic"] = (patch) => {
+    setState((prev) => ({
+      ...prev,
+      activeOps: { ...prev.activeOps, academic: { ...prev.activeOps.academic, ...patch } },
+    }));
+  };
+
+  const updateFreelance: AppContextType["updateFreelance"] = (patch) => {
+    setState((prev) => ({
+      ...prev,
+      activeOps: { ...prev.activeOps, freelance: { ...prev.activeOps.freelance, ...patch } },
     }));
   };
 
@@ -376,6 +462,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           ...initialData,
           ...parsed,
           captures: Array.isArray(parsed.captures) ? parsed.captures : [],
+          projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+          knowledgeSites: Array.isArray(parsed.knowledgeSites) ? parsed.knowledgeSites : [],
           lastBackupDate: new Date().toISOString(),
         });
         return true;
@@ -401,6 +489,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleChecklistItem,
         addChecklistItem,
         deleteChecklistItem,
+        updateChecklistItem,
+        addProject,
+        updateProject,
+        deleteProject,
+        setBuiltinProjectStatus,
+        addKnowledgeSite,
+        deleteKnowledgeSite,
+        updateAcademic,
+        updateFreelance,
         togglePortalBookmark,
         markPortalChecked,
         addCustomPortal,

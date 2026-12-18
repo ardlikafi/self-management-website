@@ -16,7 +16,7 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-family: "Inter Tight", Inter, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 

@@ -21,7 +21,7 @@ export default {
       fontFamily: {
         display: ['"Inter Tight"','Inter','system-ui','sans-serif'],
         serif: ['"Instrument Serif"','"Newsreader"','Georgia','serif'],
-        sans: ['Inter','"Plus Jakarta Sans"','system-ui','sans-serif'],
+        sans: ['"Inter Tight"','Inter','system-ui','sans-serif'],
         mono: ['"JetBrains Mono"','monospace'],
       },
       boxShadow: {

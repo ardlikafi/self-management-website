@@ -11,6 +11,9 @@ import { RoadmapPage } from "./pages/RoadmapPage";
 import { CareerPage } from "./pages/CareerPage";
 import { DiscoverPage } from "./pages/DiscoverPage";
 import { InboxPage } from "./pages/InboxPage";
+import { TodayPage } from "./pages/TodayPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { KnowledgePage } from "./pages/KnowledgePage";
 import { ActiveOpsPage } from "./pages/ActiveOpsPage";
 
 // Scroll to top on route change (unless an in-page anchor was requested)
@@ -37,6 +40,9 @@ const AnimatedRoutes: React.FC = () => {
         <Route path="/karir" element={<CareerPage />} />
         <Route path="/discover" element={<DiscoverPage />} />
         <Route path="/inbox" element={<InboxPage />} />
+        <Route path="/today" element={<TodayPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/knowledge" element={<KnowledgePage />} />
         <Route path="/portal" element={<Navigate to="/discover" replace />} />
         <Route path="/ops" element={<ActiveOpsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
