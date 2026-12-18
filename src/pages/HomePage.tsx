@@ -129,13 +129,13 @@ export const HomePage: React.FC = () => {
         </header>
 
         {/* ===== Hybrid hero ===== */}
-        <section className="relative mt-6 grid items-start gap-10 xl:mt-4 xl:grid-cols-[minmax(0,47fr)_minmax(0,53fr)] xl:gap-6">
+        <section className="relative mt-6 grid items-start gap-10 xl:mt-4 xl:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] xl:gap-7">
           <motion.div
             aria-hidden
             initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute left-[26%] top-16 z-0 hidden w-[372px] opacity-95 xl:block"
+            className="pointer-events-none absolute left-[22%] top-[72px] z-0 hidden w-[310px] opacity-90 xl:block"
           >
             <img
               src="/assets/opportunity-os/hero-creator.webp"
@@ -217,7 +217,7 @@ export const HomePage: React.FC = () => {
             initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 min-w-0 xl:pl-16"
+            className="relative z-10 min-w-0 xl:pl-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
