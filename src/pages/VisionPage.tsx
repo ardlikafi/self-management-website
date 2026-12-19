@@ -12,11 +12,11 @@ import { PageHero, ThinRing, btnPrimary, btnSoft, cardCls, inputCls } from "../c
    kutipan favorit dan kutipan sendiri. Tidak ada pencapaian karangan. */
 
 const HORIZONS: { id: TimeHorizon; label: string; span: string }[] = [
-  { id: "minggu-ini", label: "Minggu Ini", span: "Sprint terdekat" },
-  { id: "bulan-depan", label: "Bulan Depan", span: "Fokus berikutnya" },
+  { id: "minggu-ini", label: "Minggu Ini", span: "Fokus terdekat" },
+  { id: "bulan-depan", label: "Bulan Depan", span: "Target berikutnya" },
   { id: "3-6-bulan", label: "3–6 Bulan", span: "Target menengah" },
-  { id: "1-tahun", label: "1 Tahun", span: "Konsolidasi" },
-  { id: "visi-karir", label: "Visi Karir", span: "North star" },
+  { id: "1-tahun", label: "1 Tahun", span: "Target tahunan" },
+  { id: "visi-karir", label: "Visi Karier", span: "Arah karier" },
 ];
 
 const REVIEW_PROMPTS = [
@@ -42,6 +42,7 @@ export const VisionPage: React.FC = () => {
   const [quoteText, setQuoteText] = useState("");
   const [quoteAuthor, setQuoteAuthor] = useState("");
   const [quoteIndex, setQuoteIndex] = useState(0);
+  const [showQuoteForm, setShowQuoteForm] = useState(false);
 
   const vision = state.roadmaps["visi-karir"];
   const current = state.roadmaps[active];
@@ -69,12 +70,12 @@ export const VisionPage: React.FC = () => {
       <PageHero
         variant="paper"
         eyebrow={<><Leaf className="h-4 w-4" /> Visi dan refleksi</>}
-        title="Rencana jangka panjang"
+        title="Arah dan tujuan"
         desc={totalItems === 0
-          ? "Belum ada langkah tersimpan. Mulai dari horizon yang paling dekat dengan menambahkan satu target."
+          ? "Belum ada langkah tersimpan. Mulai dengan menambahkan satu target untuk waktu terdekat."
           : totalDone === totalItems
-            ? `Semua ${totalItems} langkah di lima horizon sudah ditandai selesai. Tinjau kembali arah berikutnya atau catat refleksi minggu ini.`
-            : `${totalItems - totalDone} langkah masih terbuka di lima horizon. Pilih satu tahap untuk meninjau target dan memperbarui rencanamu.`}
+            ? `Semua ${totalItems} langkah rencana sudah selesai. Tinjau tujuan berikutnya atau catat refleksi minggu ini.`
+            : `${totalItems - totalDone} langkah rencana masih terbuka. Pilih tahap waktu untuk melihat target dan memperbarui langkahnya.`}
         stats={[
           { n: `${totalDone}/${totalItems}`, label: "Langkah selesai" },
           { n: reflections.length, label: "Refleksi" },
@@ -83,15 +84,15 @@ export const VisionPage: React.FC = () => {
       />
 
       {/* Timeline horizon */}
-      <section aria-label="Lima horizon roadmap" className="mt-8">
+      <section aria-label="Rencana berdasarkan tahap waktu" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Lima horizon</h2>
-            <p className="mt-1 text-[14px] font-light text-[#4A4457]">Dari sprint minggu ini sampai north star karir. Pilih horizon buat melihat checklist aslinya.</p>
+            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Tahap waktu</h2>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#4A4457]">Pilih rentang waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
           </div>
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih horizon">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih tahap waktu">
           {HORIZONS.map((h) => {
             const rm = state.roadmaps[h.id];
             const d = rm.checklist.filter((i) => i.completed).length;
@@ -232,40 +233,63 @@ export const VisionPage: React.FC = () => {
 
         <div className="space-y-4">
           {/* Kutipan */}
-          <section aria-label="Kutipan" className="relative overflow-hidden rounded-[16px] border border-[#1E0F38]/35 bg-[#1E0F38] p-5 text-white sm:p-7">
-            <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
-            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#C5ACF9]">
-              <QuoteIcon className="h-4 w-4" /> Kutipan pengingat
+          <section aria-label="Kutipan pilihan" className="rounded-[18px] border border-[#E3D9EE] bg-[linear-gradient(135deg,#F3EFF8_0%,#F8F5F0_100%)] p-5 text-[#24162F] sm:p-7">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-[#6D5A7D]">
+              <QuoteIcon className="h-4 w-4 text-[#874BEC]" /> Kutipan pilihan
             </p>
             {quote && (
               <>
-                <blockquote className="mt-4 text-[24px] font-light leading-snug [text-wrap:balance]">“{quote.text}”</blockquote>
-                <p className="mt-2 text-[13.5px] font-light text-[#CFC6E4]">— {quote.author}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <button className={btnSoft} onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}>Kutipan berikutnya</button>
-                  <button className={btnSoft} aria-pressed={isFav} onClick={() => toggleFavoriteQuote(quote.text)}>
-                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : ""}`} /> {isFav ? "Favorit" : "Jadikan favorit"}
+                <blockquote className="mt-4 max-w-[40ch] font-serif text-[23px] leading-[1.3] text-[#24162F] sm:text-[26px]">
+                  “{quote.text}”
+                </blockquote>
+                <p className="mt-3 text-[13px] font-medium text-[#6D6278]">— {quote.author}</p>
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#D9CEE7] bg-white/75 px-3.5 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white" onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}>
+                    Kutipan lain <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70" aria-pressed={isFav} onClick={() => toggleFavoriteQuote(quote.text)}>
+                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : ""}`} /> {isFav ? "Tersimpan di favorit" : "Simpan favorit"}
                   </button>
                   {quote.id && (
-                    <button className={btnSoft} onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}>
-                      <Trash2 className="h-4 w-4" /> Hapus kutipanku
+                    <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-[#6D6278] transition hover:bg-white/70 hover:text-red-700" onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}>
+                      <Trash2 className="h-4 w-4" /> Hapus kutipan
                     </button>
                   )}
                 </div>
               </>
             )}
-            <form
-              className="mt-6 space-y-2 border-t border-white/15 pt-5"
-              onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); } }}
-            >
-              <label htmlFor="quote-text" className="text-[13.5px] font-medium text-[#E9E3F7]">Tambah kutipan sendiri</label>
-              <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Kalimat yang mau kamu ingat…" className={inputCls} />
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
-                <input id="quote-author" value={quoteAuthor} onChange={(e) => setQuoteAuthor(e.target.value)} placeholder="Sumber / penulis (kosong = catatan sendiri)" className={inputCls} />
-                <button type="submit" disabled={!quoteText.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Simpan</button>
-              </div>
-            </form>
+            <div className="mt-5 border-t border-[#24162F]/10 pt-4">
+              <button
+                type="button"
+                aria-expanded={showQuoteForm}
+                aria-controls="custom-quote-form"
+                onClick={() => setShowQuoteForm((open) => !open)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70"
+              >
+                <Plus className="h-4 w-4" /> {showQuoteForm ? "Tutup form" : "Tambah kutipan"}
+              </button>
+              <AnimatePresence initial={false}>
+                {showQuoteForm && (
+                  <motion.form
+                    id="custom-quote-form"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                    className="mt-3 space-y-2 overflow-hidden"
+                    onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); setShowQuoteForm(false); } }}
+                  >
+                    <label htmlFor="quote-text" className="text-[13px] font-medium text-[#3B2A63]">Tulis kutipan</label>
+                    <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Masukkan kalimat yang ingin disimpan" className={inputCls} />
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
+                      <input id="quote-author" value={quoteAuthor} onChange={(e) => setQuoteAuthor(e.target.value)} placeholder="Nama sumber (opsional)" className={inputCls} />
+                      <button type="submit" disabled={!quoteText.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Simpan</button>
+                    </div>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
           </section>
 
           {/* Refleksi */}
