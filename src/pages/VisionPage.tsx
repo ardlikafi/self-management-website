@@ -7,11 +7,9 @@ import type { TimeHorizon } from "../types";
 import { quotes } from "../data/quotes";
 import { PageHero, ThinRing, btnPrimary, btnSoft, cardCls, inputCls } from "../components/PageShell";
 
-/* Vision & Reflection: visi dari roadmap lima horizon yang sudah ada,
-   refleksi dari capture jenis refleksi, review mingguan lima pertanyaan,
-   kutipan favorit dan kutipan sendiri. Tidak ada pencapaian karangan. */
+/* Vision & Reflection: periode rencana, refleksi, review mingguan, dan kutipan yang berganti otomatis. */
 
-const HORIZONS: { id: TimeHorizon; label: string; span: string }[] = [
+const PLAN_PERIODS: { id: TimeHorizon; label: string; span: string }[] = [
   { id: "minggu-ini", label: "Minggu Ini", span: "Fokus terdekat" },
   { id: "bulan-depan", label: "Bulan Depan", span: "Target berikutnya" },
   { id: "3-6-bulan", label: "3–6 Bulan", span: "Target menengah" },
@@ -57,10 +55,10 @@ export const VisionPage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [allQuotes.length]);
 
-  const totalDone = HORIZONS.reduce(
+  const totalDone = PLAN_PERIODS.reduce(
     (sum, h) => sum + state.roadmaps[h.id].checklist.filter((i) => i.completed).length, 0
   );
-  const totalItems = HORIZONS.reduce((sum, h) => sum + state.roadmaps[h.id].checklist.length, 0);
+  const totalItems = PLAN_PERIODS.reduce((sum, h) => sum + state.roadmaps[h.id].checklist.length, 0);
 
   const saveReview = () => {
     addReview(review);
@@ -87,16 +85,16 @@ export const VisionPage: React.FC = () => {
         ]}
       />
 
-      {/* Timeline horizon */}
-      <section aria-label="Rencana berdasarkan jangka waktu" className="mt-8">
+      {/* Periode rencana */}
+      <section aria-label="Rencana berdasarkan periode rencana" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="text-[22px] font-semibold tracking-tight text-[#252748]">Rencana per periode</h2>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">Pilih jangka waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">Pilih periode rencana untuk melihat target dan langkah yang sudah kamu catat.</p>
           </div>
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih jangka waktu">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih periode rencana">
           {HORIZONS.map((h) => {
             const rm = state.roadmaps[h.id];
             const d = rm.checklist.filter((i) => i.completed).length;
@@ -122,7 +120,7 @@ export const VisionPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Detail horizon aktif */}
+      {/* Detail periode rencana aktif */}
       <section aria-label={`Detail ${current.title}`} className={`${cardCls} mt-4 p-5 sm:p-7`}>
         <div className="flex flex-wrap items-start gap-5">
           <ThinRing progress={pct} size={80} label={current.title} />
@@ -178,15 +176,15 @@ export const VisionPage: React.FC = () => {
             ))}
           </AnimatePresence>
           {current.checklist.length === 0 && (
-            <li className="py-6 text-[14.5px] font-light text-[#555D77]">Belum ada checklist di horizon ini. Tambahkan langkah pertama di bawah.</li>
+            <li className="py-6 text-[14.5px] font-light text-[#555D77]">Belum ada checklist untuk periode rencana ini. Tambahkan langkah pertama di bawah.</li>
           )}
         </ul>
         <form
           className="mt-4 flex flex-col gap-2 sm:flex-row"
           onSubmit={(e) => { e.preventDefault(); if (newItem.trim()) { addChecklistItem(active, newItem.trim(), "p1", "Vision"); setNewItem(""); } }}
         >
-          <label className="sr-only" htmlFor="vision-new-item">Langkah baru di horizon ini</label>
-          <input id="vision-new-item" value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Tambah langkah di horizon ini…" className={inputCls} />
+          <label className="sr-only" htmlFor="vision-new-item">Langkah baru untuk periode rencana ini</label>
+          <input id="vision-new-item" value={newItem} onChange={(e) => setNewItem(e.target.value)} placeholder="Tambah langkah untuk periode rencana ini…" className={inputCls} />
           <button type="submit" disabled={!newItem.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Tambah langkah</button>
         </form>
       </section>

@@ -111,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             {isActive && !item.noActive && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand to-[#8B83E8] shadow-pop"
+                className="absolute inset-0 rounded-xl bg-[#5865D9] shadow-pop"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
@@ -140,7 +140,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
   return (
     <>
       {/* ===== Desktop sidebar ===== */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col overflow-y-auto bg-gradient-to-b from-plum-900 via-[#2E1A4E] to-plum-800 text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col overflow-y-auto bg-[#252748] text-white lg:flex">
         <div className="px-5 pb-4 pt-5">
           <Link to="/" className="flex items-center gap-3" aria-label="King Ardli Room — beranda">
             <LogoMark className="h-10 w-10 shrink-0" />
