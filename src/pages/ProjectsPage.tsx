@@ -754,7 +754,7 @@ export const ProjectsPage: React.FC = () => {
                 </div>
               </fieldset>
               <div className="flex gap-2 sm:col-span-2">
-                <button type="submit" disabled={!title.trim()} className="min-h-11 rounded-[10px] bg-[#7038E8] px-6 text-[15px] font-medium text-white transition hover:bg-[#5B21B6] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]">Simpan proyek</button>
+                <button type="submit" disabled={!title.trim()} className="min-h-11 rounded-[10px] bg-[#7038E8] px-6 text-[15px] font-medium text-white transition hover:bg-[#5B21B6] disabled:cursor-not-allowed disabled:saturate-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]">Simpan proyek</button>
                 <button type="button" onClick={() => setShowForm(false)} className="min-h-11 rounded-[10px] border border-[#E7E3ED] bg-white px-6 text-[15px] font-medium text-[#4B4459] hover:text-[#231637] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]">Batal</button>
               </div>
             </div>

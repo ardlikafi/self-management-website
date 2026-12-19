@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 /* Shared page primitives: cool surfaces, blue actions, violet as a secondary accent. */
 
 export const btnPrimary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#4653C2] px-5 text-[14px] font-medium text-white transition hover:bg-[#3945AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9] focus-visible:ring-offset-2 disabled:opacity-40";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#4653C2] px-5 text-[14px] font-medium text-white transition hover:bg-[#3945AE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:saturate-75";
 export const btnSoft =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#B7B9EC] bg-[#E9E7FA] px-4 text-[13.5px] font-semibold text-[#373293] transition hover:border-[#7773D7] hover:bg-[#DAD8F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9] focus-visible:ring-offset-2 disabled:opacity-40";
 export const inputCls =

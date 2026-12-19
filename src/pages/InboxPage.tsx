@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Archive,
@@ -50,6 +50,45 @@ function formatTime(iso: string): string {
   const time = d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
   if (sameDay) return `Hari ini ${time}`;
   return `${d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })} ${time}`;
+}
+
+// GIF tetap utuh agar animasinya tidak hilang. Gambar lain diperkecil sebelum masuk snapshot.
+async function prepareImage(file: File): Promise<NonNullable<CaptureItem["image"]>> {
+  const read = (blob: Blob) => new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === "string" ? resolve(reader.result) : reject(new Error("Gambar tidak dapat dibaca."));
+    reader.onerror = () => reject(new Error("Gambar tidak dapat dibaca."));
+    reader.readAsDataURL(blob);
+  });
+  if (file.type === "image/gif") {
+    if (file.size > 512 * 1024) throw new Error("GIF maksimal 512 KB agar animasinya tetap utuh.");
+    return { dataUrl: await read(file), name: file.name };
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    if (!img.naturalWidth || !img.naturalHeight) throw new Error("Gambar tidak dapat dibaca.");
+    let scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    for (let attempt = 0; attempt < 5; attempt++) {
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Perangkat tidak dapat memproses gambar ini.");
+      context.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.78));
+      if (blob && blob.size <= 350 * 1024) {
+        const ext = blob.type === "image/webp" ? ".webp" : ".png";
+        return { dataUrl: await read(blob), name: file.name.replace(/\.[^.]+$/, "") + ext };
+      }
+      scale *= 0.72;
+    }
+    throw new Error("Gambar belum bisa diperkecil hingga 350 KB. Coba gambar lain.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
@@ -198,23 +237,31 @@ export const InboxPage: React.FC = () => {
   const [image, setImage] = useState<CaptureItem["image"]>();
   const [imageError, setImageError] = useState("");
 
-  const selectImage = (file?: File) => {
-    setImageError("");
+  const [processingImage, setProcessingImage] = useState(false);
+  const imageRequest = useRef(0);
+
+  const selectImage = async (file?: File) => {
     if (!file) return;
+    const request = ++imageRequest.current;
+    setImageError("");
+    setProcessingImage(false);
     if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
       setImageError("Pilih gambar JPG, PNG, WebP, atau GIF.");
       return;
     }
-    if (file.size > 512 * 1024) {
-      setImageError("Ukuran gambar maksimal 512 KB.");
+    if (file.size > 15 * 1024 * 1024) {
+      setImageError("Ukuran gambar sebelum kompresi maksimal 15 MB.");
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") setImage({ dataUrl: reader.result, name: file.name });
-    };
-    reader.onerror = () => setImageError("Gambar tidak dapat dibaca. Coba pilih lagi.");
-    reader.readAsDataURL(file);
+    setProcessingImage(true);
+    try {
+      const result = await prepareImage(file);
+      if (request === imageRequest.current) setImage(result);
+    } catch (error) {
+      if (request === imageRequest.current) setImageError(error instanceof Error ? error.message : "Gambar tidak dapat diproses.");
+    } finally {
+      if (request === imageRequest.current) setProcessingImage(false);
+    }
   };
 
   const captures = useMemo(
@@ -236,7 +283,7 @@ export const InboxPage: React.FC = () => {
 
   const submit = () => {
     const trimmed = draft.trim();
-    if (!trimmed && !image) return;
+    if (processingImage || (!trimmed && !image)) return;
     const text = trimmed || `Gambar: ${image!.name}`;
     if (!addCapture(kind, text, image)) {
       setImageError("Gagal menyimpan. Penyimpanan perangkat mungkin penuh; hapus data yang tidak diperlukan lalu coba lagi.");
@@ -324,8 +371,8 @@ export const InboxPage: React.FC = () => {
           />
           <button
             onClick={submit}
-            disabled={!draft.trim() && !image}
-            className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-40 disabled:shadow-none"
+            disabled={processingImage || (!draft.trim() && !image)}
+            className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95 disabled:cursor-not-allowed disabled:saturate-75 disabled:shadow-none"
           >
             <Send className="h-4 w-4" /> Simpan catatan
           </button>
@@ -335,9 +382,10 @@ export const InboxPage: React.FC = () => {
             <ImagePlus className="h-4 w-4" /> {image ? "Ganti gambar" : "Tambahkan gambar"}
             <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" onChange={(e) => { selectImage(e.target.files?.[0]); e.target.value = ""; }} />
           </label>
-          <span className="text-xs text-ink-muted">JPG, PNG, WebP, atau GIF · maks. 512 KB</span>
+          <span className="text-xs text-ink-muted">JPG, PNG, WebP hingga 15 MB dikompresi otomatis · GIF maks. 512 KB</span>
         </div>
-        {image && <div className="mt-3 flex items-center gap-3"><img src={image.dataUrl} alt={image.name} className="h-20 w-20 rounded-lg object-cover" /><span className="min-w-0 break-all text-sm text-ink">{image.name}</span><button type="button" onClick={() => setImage(undefined)} className="rounded-full px-3 py-2 text-sm font-semibold text-[#5146B5] hover:bg-lavender-100">Hapus gambar</button></div>}
+        {processingImage && <p className="mt-2 text-sm text-ink-muted" role="status">Mengompresi gambar…</p>}
+        {image && <div className="mt-3 flex items-center gap-3"><img src={image.dataUrl} alt={image.name} className="h-20 w-20 rounded-lg object-cover" /><span className="min-w-0 break-all text-sm text-ink">{image.name}</span><button type="button" onClick={() => { imageRequest.current++; setProcessingImage(false); setImage(undefined); }} className="rounded-full px-3 py-2 text-sm font-semibold text-[#5146B5] hover:bg-lavender-100">Hapus gambar</button></div>}
         {imageError && <p role="alert" className="mt-2 text-sm font-medium text-red-700">{imageError}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Jenis tangkapan baru">
           {KINDS.map((k) => {

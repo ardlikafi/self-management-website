@@ -181,7 +181,7 @@ const FocusTimer: React.FC<{
               </button>
             ) : (
               <button type="button" onClick={() => { if (finished) reset(); setFinished(false); setRunning(true); }} disabled={tasks.length === 0}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#B9A2D6] px-5 text-sm font-bold text-[#24162F] transition-colors hover:bg-[#CBB9E1] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#B9A2D6] px-5 text-sm font-bold text-[#24162F] transition-colors hover:bg-[#CBB9E1] disabled:cursor-not-allowed disabled:cursor-not-allowed disabled:saturate-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                 <Play className="h-4 w-4" /> {finished ? "Mulai lagi" : remaining < total ? "Lanjutkan sesi" : "Mulai fokus"}
               </button>
             )}
@@ -373,7 +373,7 @@ export const TodayPage: React.FC = () => {
           <option value="p1">Penting</option>
           <option value="p2">Santai</option>
         </select>
-        <button type="submit" disabled={!newTask.trim()} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition hover:bg-brand-strong disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+        <button type="submit" disabled={!newTask.trim()} className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition hover:bg-brand-strong disabled:cursor-not-allowed disabled:saturate-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">
           <Plus className="h-4 w-4" /> Tambah tugas
         </button>
       </form>
