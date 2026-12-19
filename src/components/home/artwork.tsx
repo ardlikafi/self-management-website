@@ -12,7 +12,7 @@ export const LogoMark: React.FC<{ className?: string }> = ({ className = "h-9 w-
           <stop offset="1" stopColor="#874BEC" />
         </linearGradient>
       </defs>
-      <path d="M12 7v26M15 20 32 8M15 20l17 12" fill="none" stroke={`url(#${gid})`} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 7v26M32 8 12 20l20 13" fill="none" stroke={`url(#${gid})`} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 };
