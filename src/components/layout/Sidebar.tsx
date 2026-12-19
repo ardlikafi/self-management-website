@@ -111,7 +111,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             {isActive && !item.noActive && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand to-[#A855F7] shadow-pop"
+                className="absolute inset-0 rounded-xl bg-gradient-to-r from-brand to-[#8B83E8] shadow-pop"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
