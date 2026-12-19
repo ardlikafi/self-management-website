@@ -69,9 +69,9 @@ export const ThinRing: React.FC<{ progress: number; size?: number; label: string
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${label}: ${pct} persen`}>
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#E8E2EC" strokeWidth="7" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#E9E1F3" strokeWidth="7" />
         <circle
-          cx="50" cy="50" r={r} fill="none" stroke="#76538D" strokeWidth="7" strokeLinecap="round"
+          cx="50" cy="50" r={r} fill="none" stroke="#874BEC" strokeWidth="7" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c - (pct / 100) * c}
           style={{ transition: "stroke-dashoffset .45s ease" }}
         />
