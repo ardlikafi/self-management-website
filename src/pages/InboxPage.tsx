@@ -11,7 +11,6 @@ import {
   NotebookPen,
   Search,
   Send,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -241,21 +240,30 @@ export const InboxPage: React.FC = () => {
           className="pointer-events-none absolute -right-8 top-1/2 hidden h-[160%] -translate-y-1/2 opacity-30 [mask-image:radial-gradient(closest-side,black,transparent)] sm:block"
         />
         <div className="relative">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-lavender-300">
-            <Inbox className="h-3.5 w-3.5" /> Inbox · Brain Dump
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-lavender-200">
+            <Inbox className="h-3.5 w-3.5" /> Inbox
           </p>
-          <h1 className="mt-2 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight sm:text-[44px]">
-            Tangkap dulu, <span className="italic text-coral-soft">pilah nanti</span>
+          <h1 className="mt-2 font-display text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-[40px]">
+            {activeCount > 0
+              ? `${activeCount} catatan menunggu`
+              : captures.length > 0
+                ? "Semua catatan sudah ditangani"
+                : "Apa yang perlu dicatat?"}
           </h1>
           <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-lavender-100/85">
-            Semua tangkapan dari Home dan halaman ini berkumpul di sini. Ubah jadi tugas, tandai
-            selesai, atau arsipkan tanpa rasa bersalah.
+            {activeCount > 0
+              ? "Pilih catatan untuk dijadikan tugas, tandai selesai, atau arsipkan."
+              : captures.length > 0
+                ? "Tambahkan catatan baru di sini saat ada hal yang ingin kamu simpan."
+                : "Tulis tugas, ide, atau peluang yang ingin kamu ingat. Pilah saat kamu siap."}
           </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-bold">
-            <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{activeCount} perlu dipilah</span>
-            <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{doneCount} selesai</span>
-            <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{archivedCount} arsip</span>
-          </div>
+          {captures.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-semibold">
+              <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{activeCount} perlu dipilah</span>
+              <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{doneCount} selesai</span>
+              <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{archivedCount} diarsipkan</span>
+            </div>
+          )}
         </div>
       </header>
 
@@ -403,21 +411,28 @@ export const InboxPage: React.FC = () => {
       </p>
 
       {filtered.length === 0 ? (
-        <div className="mt-4 rounded-[1.6rem] bg-white px-6 py-12 text-center ring-1 ring-border-hairline">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-[1.4rem] bg-lavender-100 text-brand" aria-hidden>
-            <Sparkles className="h-8 w-8" />
-          </span>
-          <h2 className="mt-4 font-display text-xl font-extrabold text-ink">
+        <div className="mt-4 rounded-[1.6rem] border border-border-hairline bg-white px-6 py-12 text-center shadow-card">
+          <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
             {captures.length === 0
-              ? "Inbox masih bersih"
-              : statusFilter === "aktif"
-                ? "Semua sudah terpilah"
-                : "Tidak ada tangkapan di filter ini"}
+              ? "Belum ada catatan"
+              : query.trim() || kindFilter !== "semua"
+                ? "Tidak ada yang cocok"
+                : statusFilter === "aktif"
+                  ? "Tidak ada catatan yang perlu dipilah"
+                  : statusFilter === "selesai"
+                    ? "Belum ada catatan selesai"
+                    : statusFilter === "arsip"
+                      ? "Belum ada catatan di arsip"
+                      : "Belum ada catatan"}
           </h2>
-          <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
             {captures.length === 0
-              ? "Tulis satu hal yang sedang mengganjal di pikiranmu di kotak atas. Tidak perlu rapi, memilahnya bisa nanti."
-              : "Coba ubah filter status atau jenis, atau bersihkan pencarian."}
+              ? "Tulis tugas, ide, atau peluang di kotak atas. Setelah tersimpan, kamu bisa memilih apa yang perlu dilakukan."
+              : query.trim() || kindFilter !== "semua"
+                ? "Coba kata kunci lain atau hapus pencarian dan filter jenis."
+                : statusFilter === "aktif"
+                  ? "Semua catatan sudah ditangani. Buka tab Selesai atau Arsip untuk melihatnya."
+                  : "Belum ada catatan di bagian ini."}
           </p>
           {captures.length > 0 && (
             <button
