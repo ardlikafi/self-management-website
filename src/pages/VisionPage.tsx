@@ -89,8 +89,8 @@ export const VisionPage: React.FC = () => {
       <section aria-label="Rencana berdasarkan jangka waktu" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Rencana per periode</h2>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#4A4457]">Pilih jangka waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
+            <h2 className="text-[22px] font-semibold tracking-tight text-[#252748]">Rencana per periode</h2>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">Pilih jangka waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
           </div>
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -103,17 +103,17 @@ export const VisionPage: React.FC = () => {
             return (
               <button
                 key={h.id} role="tab" aria-selected={selected} onClick={() => { setActive(h.id); setEditingFocus(false); }}
-                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#5865D9]/40 ${selected ? "border-[#7038E8]/60 ring-2 ring-[#7038E8]/15" : ""}`}
+                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#5865D9]/40 ${selected ? "border-[#5865D9]/60 ring-2 ring-[#5865D9]/15" : ""}`}
               >
                 <span className="flex items-start justify-between gap-2">
                   <span>
-                    <span className="block text-[15px] font-semibold text-[#231637]">{h.label}</span>
+                    <span className="block text-[15px] font-semibold text-[#252748]">{h.label}</span>
                     <span className="mt-0.5 block text-[12.5px] font-light text-[#626781]">{h.span}</span>
                   </span>
                   <ThinRing progress={p} size={44} label={h.label} />
                 </span>
-                <span className="mt-3 block text-[13px] font-light leading-snug text-[#4A4457]">{rm.title}</span>
-                <span className="mt-2 block text-[12.5px] font-light tabular-nums text-[#675E75]">{d} dari {rm.checklist.length} selesai</span>
+                <span className="mt-3 block text-[13px] font-light leading-snug text-[#555D77]">{rm.title}</span>
+                <span className="mt-2 block text-[12.5px] font-light tabular-nums text-[#626781]">{d} dari {rm.checklist.length} selesai</span>
               </button>
             );
           })}
@@ -125,7 +125,7 @@ export const VisionPage: React.FC = () => {
         <div className="flex flex-wrap items-start gap-5">
           <ThinRing progress={pct} size={80} label={current.title} />
           <div className="min-w-0 flex-1">
-            <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-[#231637]">{current.title}</h2>
+            <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-[#252748]">{current.title}</h2>
             {editingFocus ? (
               <div className="mt-3 space-y-2">
                 <label className="sr-only" htmlFor="vision-focus">Pernyataan fokus</label>
@@ -137,7 +137,7 @@ export const VisionPage: React.FC = () => {
               </div>
             ) : (
               <>
-                <p className="mt-2 max-w-[62ch] text-[15px] font-light leading-relaxed text-[#4A4457]">{current.focusStatement}</p>
+                <p className="mt-2 max-w-[62ch] text-[15px] font-light leading-relaxed text-[#555D77]">{current.focusStatement}</p>
                 <button className={`${btnSoft} mt-3`} onClick={() => { setFocusDraft(current.focusStatement); setEditingFocus(true); }}>
                   <Pencil className="h-4 w-4" /> Ubah pernyataan fokus
                 </button>
@@ -146,7 +146,7 @@ export const VisionPage: React.FC = () => {
           </div>
         </div>
 
-        <ul className="mt-6 divide-y divide-[#231637]/[0.07] border-t border-[#231637]/[0.07]">
+        <ul className="mt-6 divide-y divide-[#252748]/[0.07] border-t border-[#252748]/[0.07]">
           <AnimatePresence initial={false}>
             {current.checklist.map((item) => (
               <motion.li
@@ -157,18 +157,18 @@ export const VisionPage: React.FC = () => {
                   onClick={() => toggleChecklistItem(active, item.id)}
                   aria-pressed={item.completed}
                   aria-label={item.completed ? `Tandai belum selesai: ${item.text}` : `Tandai selesai: ${item.text}`}
-                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition ${item.completed ? "border-[#2563EB] bg-[#2563EB] text-white" : "border-[#231637]/25 bg-white text-transparent hover:border-[#7038E8]"}`}
+                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition ${item.completed ? "border-[#5865D9] bg-[#5865D9] text-white" : "border-[#252748]/25 bg-white text-transparent hover:border-[#5865D9]"}`}
                 >
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                 </button>
                 <span className="min-w-0 flex-1">
-                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#8A8496] line-through" : "text-[#30334C]"}`}>{item.text}</span>
-                  {item.tag && <span className="mt-1 inline-block rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#30385F]">{item.tag}</span>}
+                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#858AA3] line-through" : "text-[#30334C]"}`}>{item.text}</span>
+                  {item.tag && <span className="mt-1 inline-block rounded-full bg-[#EEF1FA] px-2.5 py-0.5 text-[12px] font-medium text-[#30385F]">{item.tag}</span>}
                 </span>
                 <button
                   onClick={() => deleteChecklistItem(active, item.id)}
                   aria-label={`Hapus: ${item.text}`}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#E8EDFA] hover:text-[#354C9A]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#626781] transition hover:bg-[#E8EDFA] hover:text-[#354C9A]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -176,7 +176,7 @@ export const VisionPage: React.FC = () => {
             ))}
           </AnimatePresence>
           {current.checklist.length === 0 && (
-            <li className="py-6 text-[14.5px] font-light text-[#4A4457]">Belum ada checklist di horizon ini. Tambahkan langkah pertama di bawah.</li>
+            <li className="py-6 text-[14.5px] font-light text-[#555D77]">Belum ada checklist di horizon ini. Tambahkan langkah pertama di bawah.</li>
           )}
         </ul>
         <form
@@ -192,12 +192,12 @@ export const VisionPage: React.FC = () => {
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
         {/* Review mingguan */}
         <section aria-label="Review mingguan" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Review mingguan</h2>
-          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">Lima pertanyaan, jawab seperlunya. Tersimpan lokal dan ikut backup, tidak dibagikan ke mana pun.</p>
+          <h2 className="text-[20px] font-semibold tracking-tight text-[#252748]">Review mingguan</h2>
+          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#555D77]">Lima pertanyaan, jawab seperlunya. Tersimpan lokal dan ikut backup, tidak dibagikan ke mana pun.</p>
           <div className="mt-4 space-y-3">
             {REVIEW_PROMPTS.map((p) => (
               <div key={p.key}>
-                <label htmlFor={`review-${p.key}`} className="text-[13.5px] font-medium text-[#3B2A63]">{p.label}</label>
+                <label htmlFor={`review-${p.key}`} className="text-[13.5px] font-medium text-[#30385F]">{p.label}</label>
                 <textarea
                   id={`review-${p.key}`} rows={2} value={review[p.key]}
                   onChange={(e) => setReview((r) => ({ ...r, [p.key]: e.target.value }))}
@@ -211,20 +211,20 @@ export const VisionPage: React.FC = () => {
           </button>
 
           {(state.reviews ?? []).length > 0 && (
-            <ul className="mt-6 space-y-3 border-t border-[#231637]/[0.07] pt-5">
+            <ul className="mt-6 space-y-3 border-t border-[#252748]/[0.07] pt-5">
               {(state.reviews ?? []).map((r) => (
                 <li key={r.id} className="rounded-[12px] bg-[#F1F4FC] p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-[13px] font-medium tabular-nums text-[#675E75]">
+                    <p className="text-[13px] font-medium tabular-nums text-[#626781]">
                       {new Date(r.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#675E75] hover:bg-[#EDE4FD] hover:text-[#4C1D95]">
+                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#626781] hover:bg-[#E8EDFA] hover:text-[#354C9A]">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                   {REVIEW_PROMPTS.filter((p) => r[p.key]?.trim()).map((p) => (
-                    <p key={p.key} className="mt-2 text-[14px] font-light leading-relaxed text-[#241D36]">
-                      <span className="font-medium text-[#3B2A63]">{p.label.replace("?", "")}: </span>{r[p.key]}
+                    <p key={p.key} className="mt-2 text-[14px] font-light leading-relaxed text-[#30334C]">
+                      <span className="font-medium text-[#30385F]">{p.label.replace("?", "")}: </span>{r[p.key]}
                     </p>
                   ))}
                 </li>
@@ -243,29 +243,29 @@ export const VisionPage: React.FC = () => {
               </p>
               {quote && (
                 <>
-                  <blockquote className="mt-3 max-w-[38ch] font-serif text-[22px] font-medium leading-[1.35] text-[#24162F] sm:text-[24px]">
+                  <blockquote className="mt-3 max-w-[38ch] font-serif text-[22px] font-medium leading-[1.35] text-[#242744] sm:text-[24px]">
                     “{quote.text}”
                   </blockquote>
-                  <p className="mt-2 text-[13px] font-medium text-[#6D6278]">— {quote.author}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#24162F]/10 pt-3">
+                  <p className="mt-2 text-[13px] font-medium text-[#626781]">— {quote.author}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#242744]/10 pt-3">
                     <button
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#30385F] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9]"
                       onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}
                     >
                       Kutipan lain <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                     <button
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#30385F] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9]"
                       aria-pressed={isFav}
                       aria-label={isFav ? "Hapus kutipan dari favorit" : "Simpan kutipan ke favorit"}
                       onClick={() => toggleFavoriteQuote(quote.text)}
                     >
-                      <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : "text-[#3B2A63]"}`} />
+                      <Heart className={`h-4 w-4 ${isFav ? "fill-[#5865D9] text-[#5865D9]" : "text-[#30385F]"}`} />
                       {isFav ? "Tersimpan" : "Simpan favorit"}
                     </button>
                     {quote.id && (
                       <button
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#6D6278] transition hover:bg-white/70 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#626781] transition hover:bg-white/70 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9]"
                         onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}
                       >
                         <Trash2 className="h-4 w-4" /> Hapus kutipan
@@ -280,7 +280,7 @@ export const VisionPage: React.FC = () => {
                   aria-expanded={showQuoteForm}
                   aria-controls="custom-quote-form"
                   onClick={() => setShowQuoteForm((open) => !open)}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[#30385F] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5865D9]"
                 >
                   <Plus className="h-4 w-4" /> {showQuoteForm ? "Tutup" : "Tambah kutipan"}
                 </button>
@@ -295,7 +295,7 @@ export const VisionPage: React.FC = () => {
                       className="mt-3 space-y-2 overflow-hidden"
                       onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); setShowQuoteForm(false); } }}
                     >
-                      <label htmlFor="quote-text" className="text-[13px] font-medium text-[#3B2A63]">Tulis kutipan</label>
+                      <label htmlFor="quote-text" className="text-[13px] font-medium text-[#30385F]">Tulis kutipan</label>
                       <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Kalimat yang ingin kamu simpan" className={inputCls} />
                       <div className="flex flex-col gap-2 sm:flex-row">
                         <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
@@ -311,8 +311,8 @@ export const VisionPage: React.FC = () => {
 
           {/* Refleksi */}
           <section aria-label="Jurnal refleksi" className={`${cardCls} p-5 sm:p-7`}>
-            <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Jurnal refleksi</h2>
-            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">
+            <h2 className="text-[20px] font-semibold tracking-tight text-[#252748]">Jurnal refleksi</h2>
+            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#555D77]">
               Catatan refleksi dari Inbox tampil di sini. Pribadi, tersimpan lokal, tidak dibagikan.
             </p>
             <form
@@ -324,17 +324,17 @@ export const VisionPage: React.FC = () => {
               <button type="submit" disabled={!reflection.trim()} className={btnPrimary}><Plus className="h-4 w-4" /> Simpan refleksi</button>
             </form>
             {reflections.length === 0 ? (
-              <p className="mt-5 border-t border-[#231637]/[0.07] pt-4 text-[14px] font-light text-[#4A4457]">
+              <p className="mt-5 border-t border-[#252748]/[0.07] pt-4 text-[14px] font-light text-[#555D77]">
                 Belum ada refleksi tercatat. Tulis satu kalimat saja, atau tangkap lewat <Link className="font-medium text-[#4653C2] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
               </p>
             ) : (
-              <ul className="mt-5 space-y-3 border-t border-[#231637]/[0.07] pt-5">
+              <ul className="mt-5 space-y-3 border-t border-[#252748]/[0.07] pt-5">
                 {reflections.map((c) => (
-                  <li key={c.id} className="rounded-[12px] bg-[#F7F4FF] p-4">
-                    <p className="text-[12.5px] font-light tabular-nums text-[#675E75]">
+                  <li key={c.id} className="rounded-[12px] bg-[#F1F4FC] p-4">
+                    <p className="text-[12.5px] font-light tabular-nums text-[#626781]">
                       {new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <p className="mt-1.5 text-[14.5px] font-light leading-relaxed text-[#241D36]">{c.text}</p>
+                    <p className="mt-1.5 text-[14.5px] font-light leading-relaxed text-[#30334C]">{c.text}</p>
                   </li>
                 ))}
               </ul>
