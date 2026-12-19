@@ -235,17 +235,19 @@ export const VisionPage: React.FC = () => {
 
         <div className="space-y-4">
           {/* Kutipan berganti otomatis, tanpa kontrol interaktif */}
-          <section aria-label="Kutipan pilihan" aria-live="polite" className="relative overflow-hidden rounded-[20px] border border-[#DCE4F3] bg-[#F1F4FC] p-5 text-[#242744] shadow-[0_8px_24px_-18px_rgba(37,39,72,.18)] sm:p-6">
-            <div className="absolute inset-y-5 left-0 w-[3px] rounded-full bg-[#5865D9]" aria-hidden="true" />
-            <AnimatePresence mode="wait" initial={false}>
-              {quote && (
-                <motion.div key={quoteIndex} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="pl-2">
-                  <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5865D9]">Kutipan pilihan</p>
-                  <blockquote className="mt-4 max-w-[38ch] font-serif text-[23px] font-medium leading-[1.38] text-[#242744] sm:text-[27px]">“{quote.text}”</blockquote>
-                  <p className="mt-3 text-[14px] font-medium text-[#626781]">— {quote.author}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <section aria-label="Kutipan pilihan" aria-live="polite" className="relative overflow-hidden border-l-[3px] border-[#5865D9] bg-[#252748] px-5 py-5 text-white sm:px-7 sm:py-6">
+            <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3">
+              <span aria-hidden="true" className="font-serif text-[58px] leading-[0.8] text-[#8B83E8]">“</span>
+              <AnimatePresence mode="wait" initial={false}>
+                {quote && (
+                  <motion.div key={quoteIndex} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#BBC9F0]">Kutipan pilihan</p>
+                    <blockquote className="mt-3 max-w-[38ch] font-serif text-[23px] font-medium leading-[1.38] text-white sm:text-[27px]">“{quote.text}”</blockquote>
+                    <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.1em] text-[#D8E1F7]">— {quote.author}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </section>
 
           {/* Refleksi */}
