@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Heart, Leaf, Pencil, Plus, Quote as QuoteIcon, Trash2 } from "lucide-react";
+import { ArrowRight, Check, Heart, Leaf, Pencil, Plus, Trash2 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import type { TimeHorizon } from "../types";
 import { quotes } from "../data/quotes";
@@ -235,62 +235,77 @@ export const VisionPage: React.FC = () => {
 
         <div className="space-y-4">
           {/* Kutipan */}
-          <section aria-label="Kutipan pilihan" className="rounded-[18px] border border-[#E3D9EE] bg-[linear-gradient(135deg,#F3EFF8_0%,#F8F5F0_100%)] p-5 text-[#24162F] sm:p-7">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-[#6D5A7D]">
-              <QuoteIcon className="h-4 w-4 text-[#874BEC]" /> Kutipan pilihan
-            </p>
-            {quote && (
-              <>
-                <blockquote className="mt-4 max-w-[40ch] font-serif text-[23px] leading-[1.3] text-[#24162F] sm:text-[26px]">
-                  “{quote.text}”
-                </blockquote>
-                <p className="mt-3 text-[13px] font-medium text-[#6D6278]">— {quote.author}</p>
-                <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#D9CEE7] bg-white/75 px-3.5 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white" onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}>
-                    Kutipan lain <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                  <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70" aria-pressed={isFav} onClick={() => toggleFavoriteQuote(quote.text)}>
-                    <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : ""}`} /> {isFav ? "Tersimpan di favorit" : "Simpan favorit"}
-                  </button>
-                  {quote.id && (
-                    <button className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium text-[#6D6278] transition hover:bg-white/70 hover:text-red-700" onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}>
-                      <Trash2 className="h-4 w-4" /> Hapus kutipan
+          <section aria-label="Kutipan pilihan" className="relative overflow-hidden rounded-[16px] bg-[#F2EEE7] p-5 text-[#24162F] sm:p-6">
+            <div className="absolute inset-y-0 left-0 w-1 bg-[#874BEC]" aria-hidden="true" />
+            <div className="relative">
+              <p className="text-[13px] font-semibold text-[#6D6278]">
+                {quote?.id ? "Kutipanmu" : "Kutipan pilihan"}
+              </p>
+              {quote && (
+                <>
+                  <blockquote className="mt-3 max-w-[38ch] font-serif text-[22px] font-medium leading-[1.35] text-[#24162F] sm:text-[24px]">
+                    “{quote.text}”
+                  </blockquote>
+                  <p className="mt-2 text-[13px] font-medium text-[#6D6278]">— {quote.author}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#24162F]/10 pt-3">
+                    <button
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                      onClick={() => setQuoteIndex((i) => (i + 1) % allQuotes.length)}
+                    >
+                      Kutipan lain <ArrowRight className="h-3.5 w-3.5" />
                     </button>
+                    <button
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                      aria-pressed={isFav}
+                      aria-label={isFav ? "Hapus kutipan dari favorit" : "Simpan kutipan ke favorit"}
+                      onClick={() => toggleFavoriteQuote(quote.text)}
+                    >
+                      <Heart className={`h-4 w-4 ${isFav ? "fill-[#874BEC] text-[#874BEC]" : "text-[#3B2A63]"}`} />
+                      {isFav ? "Tersimpan" : "Simpan favorit"}
+                    </button>
+                    {quote.id && (
+                      <button
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium text-[#6D6278] transition hover:bg-white/70 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                        onClick={() => { if (quote.id) deleteCustomQuote(quote.id); setQuoteIndex(0); }}
+                      >
+                        <Trash2 className="h-4 w-4" /> Hapus kutipan
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
+              <div className="mt-3">
+                <button
+                  type="button"
+                  aria-expanded={showQuoteForm}
+                  aria-controls="custom-quote-form"
+                  onClick={() => setShowQuoteForm((open) => !open)}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#874BEC]"
+                >
+                  <Plus className="h-4 w-4" /> {showQuoteForm ? "Tutup" : "Tambah kutipan"}
+                </button>
+                <AnimatePresence initial={false}>
+                  {showQuoteForm && (
+                    <motion.form
+                      id="custom-quote-form"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+                      className="mt-3 space-y-2 overflow-hidden"
+                      onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); setShowQuoteForm(false); } }}
+                    >
+                      <label htmlFor="quote-text" className="text-[13px] font-medium text-[#3B2A63]">Tulis kutipan</label>
+                      <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Kalimat yang ingin kamu simpan" className={inputCls} />
+                      <div className="flex flex-col gap-2 sm:flex-row">
+                        <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
+                        <input id="quote-author" value={quoteAuthor} onChange={(e) => setQuoteAuthor(e.target.value)} placeholder="Penulis atau sumber (opsional)" className={inputCls} />
+                        <button type="submit" disabled={!quoteText.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Simpan</button>
+                      </div>
+                    </motion.form>
                   )}
-                </div>
-              </>
-            )}
-            <div className="mt-5 border-t border-[#24162F]/10 pt-4">
-              <button
-                type="button"
-                aria-expanded={showQuoteForm}
-                aria-controls="custom-quote-form"
-                onClick={() => setShowQuoteForm((open) => !open)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[#3B2A63] transition hover:bg-white/70"
-              >
-                <Plus className="h-4 w-4" /> {showQuoteForm ? "Tutup form" : "Tambah kutipan"}
-              </button>
-              <AnimatePresence initial={false}>
-                {showQuoteForm && (
-                  <motion.form
-                    id="custom-quote-form"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                    className="mt-3 space-y-2 overflow-hidden"
-                    onSubmit={(e) => { e.preventDefault(); if (quoteText.trim()) { addCustomQuote({ text: quoteText, author: quoteAuthor }); setQuoteText(""); setQuoteAuthor(""); setShowQuoteForm(false); } }}
-                  >
-                    <label htmlFor="quote-text" className="text-[13px] font-medium text-[#3B2A63]">Tulis kutipan</label>
-                    <input id="quote-text" value={quoteText} onChange={(e) => setQuoteText(e.target.value)} placeholder="Masukkan kalimat yang ingin disimpan" className={inputCls} />
-                    <div className="flex flex-col gap-2 sm:flex-row">
-                      <label className="sr-only" htmlFor="quote-author">Sumber atau penulis</label>
-                      <input id="quote-author" value={quoteAuthor} onChange={(e) => setQuoteAuthor(e.target.value)} placeholder="Nama sumber (opsional)" className={inputCls} />
-                      <button type="submit" disabled={!quoteText.trim()} className={`${btnPrimary} shrink-0`}><Plus className="h-4 w-4" /> Simpan</button>
-                    </div>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+                </AnimatePresence>
+              </div>
             </div>
           </section>
 
