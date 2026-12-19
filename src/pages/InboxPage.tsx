@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Archive,
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import type { CaptureItem, CaptureKind, CaptureStatus } from "../types";
+import { supabase } from "../lib/supabaseClient";
 
 const KIND_META: Record<
   CaptureKind,
@@ -62,7 +63,7 @@ async function prepareImage(file: File): Promise<NonNullable<CaptureItem["image"
   });
   if (file.type === "image/gif") {
     if (file.size > 512 * 1024) throw new Error("GIF maksimal 512 KB agar animasinya tetap utuh.");
-    return { dataUrl: await read(file), name: file.name };
+    return { dataUrl: await read(file), name: file.name, contentType: file.type, size: file.size };
   }
   const url = URL.createObjectURL(file);
   try {
@@ -81,7 +82,7 @@ async function prepareImage(file: File): Promise<NonNullable<CaptureItem["image"
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.78));
       if (blob && blob.size <= 350 * 1024) {
         const ext = blob.type === "image/webp" ? ".webp" : ".png";
-        return { dataUrl: await read(blob), name: file.name.replace(/\.[^.]+$/, "") + ext };
+        return { dataUrl: await read(blob), name: file.name.replace(/\.[^.]+$/, "") + ext, contentType: blob.type, size: blob.size };
       }
       scale *= 0.72;
     }
@@ -95,6 +96,16 @@ const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
   const { deleteCapture, updateCapture, convertCaptureToTask } = useApp();
   const reduceMotion = useReducedMotion();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [imageUrl, setImageUrl] = useState(capture.image?.dataUrl ?? "");
+  useEffect(() => {
+    let active = true;
+    if (capture.image?.dataUrl) { setImageUrl(capture.image.dataUrl); return () => { active = false; }; }
+    if (capture.image?.storagePath && supabase) {
+      void supabase.storage.from("capture-images").createSignedUrl(capture.image.storagePath, 3600)
+        .then(({ data }) => { if (active && data?.signedUrl) setImageUrl(data.signedUrl); });
+    }
+    return () => { active = false; };
+  }, [capture.image?.dataUrl, capture.image?.storagePath]);
   const meta = KIND_META[capture.kind];
   const status = statusOf(capture);
   const Icon = meta.icon;
@@ -121,9 +132,9 @@ const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
           >
             {capture.text}
           </p>
-          {capture.image && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(capture.image.dataUrl) && (
-            <a href={capture.image.dataUrl} download={capture.image.name} className="mt-3 block w-fit" aria-label={`Unduh gambar ${capture.image.name}`}>
-              <img src={capture.image.dataUrl} alt={capture.image.name} className="max-h-64 max-w-full rounded-xl object-contain" />
+          {capture.image && imageUrl && (
+            <a href={imageUrl} download={capture.image.name} className="mt-3 block w-fit" aria-label={`Unduh gambar ${capture.image.name}`}>
+              <img src={imageUrl} alt={capture.image.name} className="max-h-64 max-w-full rounded-xl object-contain" />
             </a>
           )}
           <p className="mt-1 text-[12px] font-medium text-ink-light">
@@ -169,7 +180,7 @@ const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
               onClick={() => convertCaptureToTask(capture.id)}
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 text-[12px] font-bold text-white shadow-pop transition-transform hover:scale-[1.03] active:scale-95"
             >
-              <ListTodo className="h-3.5 w-3.5" /> Jadikan tugas
+              <ListTodo className="h-3.5 w-3.5" /> Masukkan ke checklist minggu ini
             </button>
             <button
               onClick={() => updateCapture(capture.id, { status: "selesai" })}

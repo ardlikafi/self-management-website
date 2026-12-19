@@ -7,6 +7,7 @@ import { initialData } from "../data/defaultData";
 
 const STORAGE_KEY = "ardli_career_os_v1";
 const SYNC_META_KEY = "creative-opportunity-os:sync-meta";
+const CAPTURE_IMAGE_BUCKET = "capture-images";
 
 export type SyncStatus = "not-configured" | "signed-out" | "syncing" | "synced" | "conflict" | "error" | "offline";
 
@@ -42,6 +43,21 @@ function normalizeState(parsed: Record<string, unknown>): AppState {
     favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
     preferences: parsed.preferences && typeof parsed.preferences === "object" ? (parsed.preferences as UserPreferences) : {},
   } as AppState;
+}
+
+function syncHash(state: AppState): string {
+  return hashState({ ...state, captures: (state.captures ?? []).map(({ image, ...capture }) => ({
+    ...capture,
+    ...(image ? { image: { ...image, dataUrl: undefined, storagePath: undefined } } : {}),
+  })) });
+}
+
+function dataUrlToBlob(dataUrl: string): Blob {
+  const [header, encoded] = dataUrl.split(",");
+  const contentType = header.match(/^data:([^;]+)/)?.[1] ?? "application/octet-stream";
+  const binary = atob(encoded ?? "");
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new Blob([bytes], { type: contentType });
 }
 
 function loadSyncMeta(): SyncMeta | null {
@@ -169,9 +185,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return false;
     }
     setSync((prev) => ({ ...prev, status: "syncing", error: null }));
-    const { data, error } = await supabase
+    let syncedState: AppState;
+    try {
+      syncedState = {
+        ...snapshot,
+        captures: await Promise.all((snapshot.captures ?? []).map(async (capture) => {
+        const image = capture.image;
+        if (!image?.dataUrl) return capture;
+        const blob = dataUrlToBlob(image.dataUrl);
+        const extension = image.contentType === "image/gif" ? "gif" : image.contentType === "image/png" ? "png" : "webp";
+        const path = `${user.id}/${capture.id}.${extension}`;
+        const { error: imageError } = await supabase!.storage.from(CAPTURE_IMAGE_BUCKET).upload(path, blob, {
+          contentType: image.contentType ?? blob.type,
+          upsert: true,
+        });
+        if (imageError) throw imageError;
+        return { ...capture, image: { ...image, storagePath: path, dataUrl: undefined, size: blob.size } };
+        })),
+      };
+    } catch (imageError) {
+      setSync((prev) => ({ ...prev, status: "error", error: imageError instanceof Error ? imageError.message : "Gagal mengunggah gambar." }));
+      return false;
+    }
+    let { data, error } = await supabase
       .from(SYNC_TABLE)
-      .upsert({ user_id: user.id, state: snapshot, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+      .upsert({ user_id: user.id, state: syncedState, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
       .select("updated_at")
       .single();
     if (error) {
@@ -179,7 +217,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return false;
     }
     const syncedAt = (data?.updated_at as string) ?? new Date().toISOString();
-    saveMeta({ ...metaFor(user.id), lastSyncedHash: hashState(snapshot), lastSyncedAt: syncedAt });
+    saveMeta({ ...metaFor(user.id), lastSyncedHash: syncHash(snapshot), lastSyncedAt: syncedAt });
     conflictCloudRef.current = null;
     setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: syncedAt, error: null, conflict: null }));
     return true;
@@ -191,7 +229,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     applyingRemoteRef.current = true;
     setState(normalized);
     if (user) {
-      saveMeta({ ...metaFor(user.id), lastSyncedHash: hashState(normalized), lastSyncedAt: updatedAt });
+      saveMeta({ ...metaFor(user.id), lastSyncedHash: syncHash(normalized), lastSyncedAt: updatedAt });
     }
     conflictCloudRef.current = null;
     setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: updatedAt, error: null, conflict: null }));
@@ -219,10 +257,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const meta = metaFor(user.id);
     const decision = decideInitialSync({
       cloudExists: Boolean(data),
-      localHash: hashState(local),
+      localHash: syncHash(local),
       cloudHash: data ? hashState(normalizeState(data.state as Record<string, unknown>)) : null,
       lastSyncedHash: meta.lastSyncedHash,
-      localIsDefault: hashState(local) === hashState(initialData),
+      localIsDefault: syncHash(local) === syncHash(initialData),
     });
     syncReadyRef.current = true;
     if (decision === "upload") {
@@ -231,7 +269,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       downloadSnapshot(data.state as AppState, (data.updated_at as string) ?? null);
     } else if (decision === "synced" && data) {
       const syncedAt = (data.updated_at as string) ?? meta.lastSyncedAt;
-      saveMeta({ ...meta, lastSyncedHash: hashState(local), lastSyncedAt: syncedAt });
+      saveMeta({ ...meta, lastSyncedHash: syncHash(local), lastSyncedAt: syncedAt });
       setSync((prev) => ({ ...prev, status: "synced", lastSyncedAt: syncedAt, error: null, conflict: null }));
     } else if (decision === "conflict" && data) {
       conflictCloudRef.current = {
@@ -278,7 +316,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const user = userRef.current;
     if (!supabase || !user || !syncReadyRef.current || applyingRemoteRef.current) return;
     const meta = metaFor(user.id);
-    if (hashState(state) === meta.lastSyncedHash) return;
+    if (syncHash(state) === meta.lastSyncedHash) return;
     saveMeta({ ...meta, localUpdatedAt: new Date().toISOString() });
     if (sync.status === "conflict") return;
     const timer = window.setTimeout(() => { void uploadSnapshot(stateRef.current); }, 1200);
@@ -663,6 +701,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const deleteCapture = (captureId: string) => {
+    const capture = stateRef.current.captures?.find((item) => item.id === captureId);
+    if (capture?.image?.storagePath && supabase && userRef.current) {
+      void supabase.storage.from(CAPTURE_IMAGE_BUCKET).remove([capture.image.storagePath]);
+    }
     setState((prev) => ({
       ...prev,
       captures: (prev.captures ?? []).filter((c) => c.id !== captureId),
