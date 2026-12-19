@@ -103,12 +103,12 @@ export const VisionPage: React.FC = () => {
             return (
               <button
                 key={h.id} role="tab" aria-selected={selected} onClick={() => { setActive(h.id); setEditingFocus(false); }}
-                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#7038E8]/40 ${selected ? "border-[#7038E8]/60 ring-2 ring-[#7038E8]/15" : ""}`}
+                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#5865D9]/40 ${selected ? "border-[#7038E8]/60 ring-2 ring-[#7038E8]/15" : ""}`}
               >
                 <span className="flex items-start justify-between gap-2">
                   <span>
                     <span className="block text-[15px] font-semibold text-[#231637]">{h.label}</span>
-                    <span className="mt-0.5 block text-[12.5px] font-light text-[#675E75]">{h.span}</span>
+                    <span className="mt-0.5 block text-[12.5px] font-light text-[#626781]">{h.span}</span>
                   </span>
                   <ThinRing progress={p} size={44} label={h.label} />
                 </span>
@@ -162,13 +162,13 @@ export const VisionPage: React.FC = () => {
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                 </button>
                 <span className="min-w-0 flex-1">
-                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#8A8496] line-through" : "text-[#241D36]"}`}>{item.text}</span>
-                  {item.tag && <span className="mt-1 inline-block rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#3B2A63]">{item.tag}</span>}
+                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#8A8496] line-through" : "text-[#30334C]"}`}>{item.text}</span>
+                  {item.tag && <span className="mt-1 inline-block rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#30385F]">{item.tag}</span>}
                 </span>
                 <button
                   onClick={() => deleteChecklistItem(active, item.id)}
                   aria-label={`Hapus: ${item.text}`}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#EDE4FD] hover:text-[#4C1D95]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#675E75] transition hover:bg-[#E8EDFA] hover:text-[#354C9A]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -213,7 +213,7 @@ export const VisionPage: React.FC = () => {
           {(state.reviews ?? []).length > 0 && (
             <ul className="mt-6 space-y-3 border-t border-[#231637]/[0.07] pt-5">
               {(state.reviews ?? []).map((r) => (
-                <li key={r.id} className="rounded-[12px] bg-[#F7F4FF] p-4">
+                <li key={r.id} className="rounded-[12px] bg-[#F1F4FC] p-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-[13px] font-medium tabular-nums text-[#675E75]">
                       {new Date(r.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
@@ -235,10 +235,10 @@ export const VisionPage: React.FC = () => {
 
         <div className="space-y-4">
           {/* Kutipan */}
-          <section aria-label="Kutipan pilihan" className="relative overflow-hidden rounded-[16px] bg-[#F2EEE7] p-5 text-[#24162F] sm:p-6">
-            <div className="absolute inset-y-0 left-0 w-1 bg-[#874BEC]" aria-hidden="true" />
+          <section aria-label="Kutipan pilihan" className="relative overflow-hidden rounded-[20px] border border-[#DCE4F3] bg-gradient-to-br from-[#F0F5FC] via-white to-[#F1EFFB] p-5 text-[#242744] shadow-[0_8px_24px_-18px_rgba(37,39,72,.22)] sm:p-6">
+            <div className="absolute inset-y-5 left-0 w-[3px] rounded-full bg-gradient-to-b from-[#5865D9] to-[#8B83E8]" aria-hidden="true" />
             <div className="relative">
-              <p className="text-[13px] font-semibold text-[#6D6278]">
+              <p className="text-[12px] font-semibold tracking-[0.08em] text-[#5865D9]">
                 {quote?.id ? "Kutipanmu" : "Kutipan pilihan"}
               </p>
               {quote && (
@@ -325,7 +325,7 @@ export const VisionPage: React.FC = () => {
             </form>
             {reflections.length === 0 ? (
               <p className="mt-5 border-t border-[#231637]/[0.07] pt-4 text-[14px] font-light text-[#4A4457]">
-                Belum ada refleksi tercatat. Tulis satu kalimat saja, atau tangkap lewat <Link className="font-medium text-[#5B21B6] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
+                Belum ada refleksi tercatat. Tulis satu kalimat saja, atau tangkap lewat <Link className="font-medium text-[#4653C2] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
               </p>
             ) : (
               <ul className="mt-5 space-y-3 border-t border-[#231637]/[0.07] pt-5">
