@@ -68,7 +68,7 @@ export const VisionPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
-        variant="paper"
+        backgroundImage="/assets/opportunity-os/career-growth.webp"
         eyebrow={<><Leaf className="h-4 w-4" /> Visi dan refleksi</>}
         title="Arah dan tujuan"
         desc={totalItems === 0
@@ -84,10 +84,10 @@ export const VisionPage: React.FC = () => {
           { n: (state.reviews ?? []).length, label: "Review mingguan" },
         ]}
       >
-        <div className="mt-6 max-w-xl border-l-[3px] border-[#7772D6] bg-white/70 px-4 py-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5952AE]">Visi karier</p>
-          <p className="mt-1 text-[15px] font-semibold leading-snug text-[#242744]">{vision.title}</p>
-          {vision.focusStatement && <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">{vision.focusStatement}</p>}
+        <div className="mt-6 max-w-xl border-l-[3px] border-[#8B83E8] bg-[#252748]/90 px-4 py-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8C3FF]">Visi karier</p>
+          <p className="mt-1 text-[15px] font-semibold leading-snug text-white">{vision.title}</p>
+          {vision.focusStatement && <p className="mt-1 text-[14px] leading-relaxed text-[#E5EAF7]">{vision.focusStatement}</p>}
         </div>
       </PageHero>
 

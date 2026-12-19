@@ -19,7 +19,8 @@ export const PageHero: React.FC<{
   stats?: { n: React.ReactNode; label: string }[];
   children?: React.ReactNode;
   variant?: "plum" | "paper";
-}> = ({ eyebrow, title, desc, stats, children, variant = "plum" }) => {
+  backgroundImage?: string;
+}> = ({ eyebrow, title, desc, stats, children, backgroundImage, variant = "plum" }) => {
   const reduceMotion = useReducedMotion();
   const paper = variant === "paper";
   return (
@@ -33,7 +34,10 @@ export const PageHero: React.FC<{
         : "relative overflow-hidden rounded-[18px] border border-[#202344]/35 bg-[#202344] text-white shadow-[0_1px_2px_rgba(37,39,72,.05),0_10px_28px_-14px_rgba(70,83,194,.20)]"}
     >
       {!paper && <div className="absolute inset-y-0 left-0 w-[3px] bg-[#5865D9]" aria-hidden="true" />}
-      <div className="p-6 sm:p-8 lg:p-9">
+      {backgroundImage && (
+        <img src={backgroundImage} alt="" aria-hidden="true" decoding="async" className="pointer-events-none absolute inset-y-0 right-0 h-full w-1/2 object-cover object-center opacity-20 sm:opacity-25" />
+      )}
+      <div className="relative z-10 p-6 sm:p-8 lg:p-9">
         <p className={paper
           ? "flex items-center gap-2 text-[13px] font-medium text-[#626781]"
           : "flex items-center gap-2 text-[12px] font-semibold text-lavender-300"}>{eyebrow}</p>
