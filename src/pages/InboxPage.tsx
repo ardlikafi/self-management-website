@@ -231,7 +231,7 @@ export const InboxPage: React.FC = () => {
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className="mx-auto w-full max-w-[980px] px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8"
     >
-      <header className="relative overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-[#3A2257] via-plum-900 to-plum-950 px-6 py-7 text-white sm:px-8">
+      <header className="relative overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-[#354777] via-plum-900 to-plum-950 px-6 py-7 text-white sm:px-8">
         <img
           src="/assets/opportunity-os/creative-assets.webp"
           alt=""
