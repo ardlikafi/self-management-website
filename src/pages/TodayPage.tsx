@@ -14,7 +14,6 @@ import {
   Play,
   Plus,
   RotateCcw,
-  Sparkles,
   Timer,
   Trash2,
 } from "lucide-react";
@@ -289,23 +288,34 @@ export const TodayPage: React.FC = () => {
 
       {/* One thing + Top 3 */}
       <div className="mt-6 grid gap-5 lg:grid-cols-5">
-        <section aria-label="Fokus utama" className="rounded-bento border border-border-hairline bg-gradient-to-br from-lavender-50 to-peach/60 p-6 shadow-card lg:col-span-2">
-          <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-strong">
-            <Sparkles className="h-4 w-4" /> Kalau cuma satu hal hari ini
-          </p>
+        <section aria-label="Langkah berikutnya" aria-live="polite" className="rounded-bento border border-[#E7E0D7] bg-[#F2EEE7] p-6 shadow-card lg:col-span-2">
+          <div className="flex items-center gap-2">
+            <span aria-hidden className={`h-2 w-2 rounded-full ${oneThing ? "bg-[#76538D]" : "bg-emerald-600"}`} />
+            <p className="text-xs font-semibold text-[#6D6278]">
+              {oneThing ? "Langkah berikutnya" : tasks.length ? "Minggu ini beres" : "Mulai dari sini"}
+            </p>
+          </div>
           {oneThing ? (
             <>
-              <p className="mt-3 font-display text-2xl font-bold leading-snug text-ink">{oneThing.text}</p>
+              <p className="mt-4 font-display text-xl font-bold leading-snug text-[#24162F] sm:text-2xl">{oneThing.text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#6D6278]">
+                {open.length === 1
+                  ? "Ini prioritas terakhir yang masih terbuka minggu ini."
+                  : `Ada ${open.length} tugas yang masih terbuka. Selesaikan ini dulu, lalu lanjutkan ke langkah berikutnya.`}
+              </p>
               <button
                 onClick={() => toggleChecklistItem("minggu-ini", oneThing.id)}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-plum-900 px-5 py-2.5 text-sm font-bold text-white shadow-pop transition hover:bg-plum-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                aria-label={`Tandai selesai: ${oneThing.text}`}
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#24162F] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#382348] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76538D] focus-visible:ring-offset-2"
               >
-                <Check className="h-4 w-4" /> Tandai selesai
+                <Check className="h-4 w-4" strokeWidth={2.5} /> Selesaikan tugas
               </button>
             </>
           ) : (
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Semua tugas minggu ini sudah selesai. Tambahkan satu prioritas baru di bawah, atau nikmati jedanya.
+            <p className="mt-3 text-sm leading-relaxed text-[#6D6278]">
+              {tasks.length
+                ? `Semua ${tasks.length} prioritas minggu ini sudah selesai. Istirahat sejenak atau tambahkan fokus baru kalau ada yang perlu dicatat.`
+                : "Belum ada prioritas yang dicatat. Tambahkan satu hal yang ingin kamu selesaikan, lalu aku bantu susun langkah berikutnya."}
             </p>
           )}
         </section>
