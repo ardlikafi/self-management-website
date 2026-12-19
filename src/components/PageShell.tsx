@@ -19,27 +19,39 @@ export const PageHero: React.FC<{
   desc: string;
   stats?: { n: React.ReactNode; label: string }[];
   children?: React.ReactNode;
-}> = ({ eyebrow, title, desc, stats, children }) => {
+  variant?: "plum" | "paper";
+}> = ({ eyebrow, title, desc, stats, children, variant = "plum" }) => {
   const reduceMotion = useReducedMotion();
+  const paper = variant === "paper";
   return (
     <motion.header
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
+      className={paper
+        ? "relative overflow-hidden rounded-[20px] border border-[#E5DED4] bg-[#F2EEE7] text-[#24162F] shadow-[0_1px_2px_rgba(30,15,56,.04),0_12px_30px_-20px_rgba(36,22,47,.18)]"
+        : "relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"}
     >
-      <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
-      <div className="p-6 sm:p-9">
-        <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-lavender-300">{eyebrow}</p>
-        <h1 className="mt-3 max-w-[18ch] text-[36px] font-bold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-[52px]">{title}</h1>
-        <p className="mt-3 max-w-[54ch] text-base font-normal leading-relaxed text-[#E9E3F7]">{desc}</p>
+      {!paper && <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />}
+      <div className="p-6 sm:p-8 lg:p-9">
+        <p className={paper
+          ? "flex items-center gap-2 text-[13px] font-medium text-[#6D6278]"
+          : "flex items-center gap-2 text-[12px] font-semibold text-lavender-300"}>{eyebrow}</p>
+        <h1 className={paper
+          ? "mt-3 max-w-[24ch] text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] [text-wrap:balance] sm:text-[46px]"
+          : "mt-3 max-w-[18ch] text-[36px] font-bold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-[50px]"}>{title}</h1>
+        <p className={paper
+          ? "mt-3 max-w-[60ch] text-[15px] leading-relaxed text-[#625A69]"
+          : "mt-3 max-w-[54ch] text-base leading-relaxed text-[#E9E3F7]"}>{desc}</p>
         {children}
         {stats && stats.length > 0 && (
-          <dl className="mt-6 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-4">
+          <dl className={paper
+            ? "mt-6 grid max-w-xl grid-cols-3 gap-4 border-t border-[#24162F]/10 pt-4"
+            : "mt-6 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-4"}>
             {stats.map((s, i) => (
-              <div key={s.label} className={i ? "border-l border-white/15 pl-4 sm:pl-6" : ""}>
-                <dd className="text-[29px] font-medium leading-none tabular-nums">{s.n}</dd>
-                <dt className="mt-1 text-[13px] font-light text-[#CFC6E4]">{s.label}</dt>
+              <div key={s.label} className={i ? (paper ? "border-l border-[#24162F]/10 pl-4 sm:pl-6" : "border-l border-white/15 pl-4 sm:pl-6") : ""}>
+                <dd className={paper ? "text-[26px] font-semibold leading-none tabular-nums text-[#24162F]" : "text-[28px] font-medium leading-none tabular-nums"}>{s.n}</dd>
+                <dt className={paper ? "mt-1 text-[13px] text-[#6D6278]" : "mt-1 text-[13px] text-[#CFC6E4]"}>{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -49,23 +61,23 @@ export const PageHero: React.FC<{
   );
 };
 
-/* Progress ring tipis biru, sama seperti Projects. */
+/* Progress ring with a clearer percentage and a quieter track. */
 export const ThinRing: React.FC<{ progress: number; size?: number; label: string }> = ({ progress, size = 64, label }) => {
   const pct = Math.min(100, Math.max(0, Math.round(progress)));
-  const r = 45;
+  const r = 43;
   const c = 2 * Math.PI * r;
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${label}: ${pct} persen`}>
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="50" cy="50" r={r} fill="none" stroke="#E7E7EB" strokeWidth="4" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="#E8E2EC" strokeWidth="7" />
         <circle
-          cx="50" cy="50" r={r} fill="none" stroke="#2563EB" strokeWidth="4" strokeLinecap="butt"
+          cx="50" cy="50" r={r} fill="none" stroke="#76538D" strokeWidth="7" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c - (pct / 100) * c}
-          style={{ transition: "stroke-dashoffset .6s ease" }}
+          style={{ transition: "stroke-dashoffset .45s ease" }}
         />
       </svg>
-      <span className="absolute inset-0 grid place-items-center font-medium tabular-nums text-[#231637]" style={{ fontSize: size * 0.26 }}>
-        {pct}<small className="ml-px font-medium text-[#2563EB]" style={{ fontSize: size * 0.14 }}>%</small>
+      <span className="absolute inset-0 flex items-center justify-center gap-px font-semibold tabular-nums tracking-tight text-[#24162F]" style={{ fontSize: size * 0.27 }}>
+        {pct}<small className="mb-[0.06em] font-medium text-[#756B7F]" style={{ fontSize: size * 0.15 }}>%</small>
       </span>
     </div>
   );
