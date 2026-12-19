@@ -95,7 +95,7 @@ export const VisionPage: React.FC = () => {
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih periode rencana">
-          {HORIZONS.map((h) => {
+          {PLAN_PERIODS.map((h) => {
             const rm = state.roadmaps[h.id];
             const d = rm.checklist.filter((i) => i.completed).length;
             const p = rm.checklist.length ? (d / rm.checklist.length) * 100 : 0;

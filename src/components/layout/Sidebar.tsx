@@ -166,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
 
           <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3.5 py-3">
             <span
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lavender-300 to-brand font-display text-sm font-extrabold text-white"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#8B83E8] font-display text-sm font-extrabold text-white"
               aria-hidden
             >
               A
