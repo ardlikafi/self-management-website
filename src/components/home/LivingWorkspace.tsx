@@ -2,6 +2,8 @@ import React, { createContext, useContext, useEffect, useId, useMemo, useState }
 import { useReducedMotion } from "framer-motion";
 
 export type Mood = "morning" | "day" | "evening" | "night";
+export type MoodMode = "auto" | Mood;
+
 export const MOOD_LABELS: Record<Mood, string> = {
   morning: "Pagi",
   day: "Siang",
@@ -16,6 +18,19 @@ const MOOD_TAGLINES: Record<Mood, string> = {
   night: "Malam yang fokus",
 };
 
+const MOOD_MODE_KEY = "creative-opportunity-os:mood-mode";
+const MOOD_MODES: MoodMode[] = ["auto", "morning", "day", "evening", "night"];
+
+function readMoodMode(): MoodMode {
+  if (typeof window === "undefined") return "auto";
+  try {
+    const saved = window.localStorage.getItem(MOOD_MODE_KEY);
+    return MOOD_MODES.includes(saved as MoodMode) ? (saved as MoodMode) : "auto";
+  } catch {
+    return "auto";
+  }
+}
+
 export function moodForHour(hour: number): Mood {
   if (hour >= 5 && hour < 11) return "morning";
   if (hour >= 11 && hour < 15) return "day";
@@ -24,21 +39,33 @@ export function moodForHour(hour: number): Mood {
 }
 
 interface MoodContextValue {
+  mode: MoodMode;
   mood: Mood;
+  setMode: React.Dispatch<React.SetStateAction<MoodMode>>;
 }
 
 const MoodContext = createContext<MoodContextValue | null>(null);
 
 export const MoodProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [, setMinuteTick] = useState(0);
+  const [mode, setMode] = useState<MoodMode>(readMoodMode);
 
   useEffect(() => {
     const id = window.setInterval(() => setMinuteTick((tick) => tick + 1), 60_000);
     return () => window.clearInterval(id);
   }, []);
 
-  const mood: Mood = moodForHour(new Date().getHours());
-  const value = useMemo<MoodContextValue>(() => ({ mood }), [mood]);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(MOOD_MODE_KEY, mode);
+    } catch {
+      // Preferensi tetap berlaku selama sesi ini jika penyimpanan tidak tersedia.
+    }
+  }, [mode]);
+
+  const clockMood: Mood = moodForHour(new Date().getHours());
+  const mood: Mood = mode === "auto" ? clockMood : mode;
+  const value = useMemo<MoodContextValue>(() => ({ mood, mode, setMode }), [mood, mode]);
 
   return (
     <MoodContext.Provider value={value}>
