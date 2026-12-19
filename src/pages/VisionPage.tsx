@@ -79,12 +79,12 @@ export const VisionPage: React.FC = () => {
               ? "Sebagian langkah sudah selesai. Pilih periode rencana untuk melanjutkan atau meninjau target yang tersisa."
               : "Pilih periode rencana untuk melihat target dan langkah yang sudah kamu susun."}
         stats={[
-          { n: `${totalDone}/${totalItems}`, label: "Langkah selesai" },
+          { n: `${totalDone}/${totalItems}`, label: "Langkah selesai · semua periode" },
           { n: reflections.length, label: "Refleksi" },
           { n: (state.reviews ?? []).length, label: "Review mingguan" },
         ]}
       >
-        <div className="mt-6 max-w-xl border-l-[3px] border-[#8B83E8] bg-[#252748]/90 px-4 py-3">
+        <div className="mt-6 max-w-xl border-l-[3px] border-[#8B83E8] pl-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8C3FF]">Visi karier</p>
           <p className="mt-1 text-[15px] font-semibold leading-snug text-white">{vision.title}</p>
           {vision.focusStatement && <p className="mt-1 text-[14px] leading-relaxed text-[#E5EAF7]">{vision.focusStatement}</p>}
