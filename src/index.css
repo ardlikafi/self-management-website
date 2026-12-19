@@ -4,11 +4,11 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f9f7ff;
-  --plum-900: #291747;
-  --brand: #874bec;
-  --coral: #a87fee;
-  --ink: #23143d;
+  --canvas: #f5f7fc;
+  --plum-900: #252748;
+  --brand: #5865d9;
+  --coral: #8b83e8;
+  --ink: #23243b;
 }
 
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -21,27 +21,27 @@ body {
 }
 
 ::selection {
-  background: rgba(135, 75, 236, 0.2);
-  color: #4c1d95;
+  background: rgba(76, 121, 222, 0.18);
+  color: #354d9c;
 }
 
 :focus-visible {
-  outline: 3px solid rgba(135, 75, 236, 0.55);
+  outline: 3px solid rgba(76, 121, 222, 0.55);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #c5acf9; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #874bec; }
+::-webkit-scrollbar-thumb { background: #b7c5f2; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5865d9; }
 
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 .bg-dot-grid {
   background-size: 26px 26px;
-  background-image: radial-gradient(rgba(135, 75, 236, 0.13) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(76, 121, 222, 0.11) 1.2px, transparent 1.2px);
 }
 
 /* Legacy helpers still used by the other existing pages */
