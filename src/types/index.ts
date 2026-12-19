@@ -110,6 +110,7 @@ export interface CaptureItem {
   kind: CaptureKind;
   text: string;
   createdAt: string; // ISO string
+  image?: { dataUrl: string; name: string };
   // Optional Module 2 triage fields; old backups stay valid without them.
   status?: CaptureStatus;
   processedAt?: string; // ISO string

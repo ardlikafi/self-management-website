@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Compass,
   Inbox,
+  ImagePlus,
   Lightbulb,
   ListTodo,
   NotebookPen,
@@ -81,6 +82,11 @@ const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
           >
             {capture.text}
           </p>
+          {capture.image && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(capture.image.dataUrl) && (
+            <a href={capture.image.dataUrl} download={capture.image.name} className="mt-3 block w-fit" aria-label={`Unduh gambar ${capture.image.name}`}>
+              <img src={capture.image.dataUrl} alt={capture.image.name} className="max-h-64 max-w-full rounded-xl object-contain" />
+            </a>
+          )}
           <p className="mt-1 text-[12px] font-medium text-ink-light">
             {formatTime(capture.createdAt)}
             {capture.processedAt && status !== "aktif"
@@ -134,7 +140,7 @@ const CaptureRow: React.FC<{ capture: CaptureItem }> = ({ capture }) => {
             </button>
             <button
               onClick={() => updateCapture(capture.id, { status: "arsip" })}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-lavender-50 px-3.5 text-[12px] font-bold text-ink-muted transition-colors hover:bg-lavender-100"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#B7B9EC] bg-[#E9E7FA] px-3.5 text-[12px] font-bold text-[#373293] transition-colors hover:bg-[#DAD8F7]"
             >
               <Archive className="h-3.5 w-3.5" /> Arsipkan
             </button>
@@ -189,6 +195,27 @@ export const InboxPage: React.FC = () => {
   const [kindFilter, setKindFilter] = useState<CaptureKind | "semua">("semua");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("aktif");
   const [feedback, setFeedback] = useState("");
+  const [image, setImage] = useState<CaptureItem["image"]>();
+  const [imageError, setImageError] = useState("");
+
+  const selectImage = (file?: File) => {
+    setImageError("");
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) {
+      setImageError("Pilih gambar JPG, PNG, WebP, atau GIF.");
+      return;
+    }
+    if (file.size > 512 * 1024) {
+      setImageError("Ukuran gambar maksimal 512 KB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") setImage({ dataUrl: reader.result, name: file.name });
+    };
+    reader.onerror = () => setImageError("Gambar tidak dapat dibaca. Coba pilih lagi.");
+    reader.readAsDataURL(file);
+  };
 
   const captures = useMemo(
     () =>
@@ -209,9 +236,15 @@ export const InboxPage: React.FC = () => {
 
   const submit = () => {
     const trimmed = draft.trim();
-    if (!trimmed) return;
-    addCapture(kind, trimmed);
-    if (kind === "tugas") addChecklistItem("minggu-ini", trimmed, "p1", "Inbox");
+    if (!trimmed && !image) return;
+    const text = trimmed || `Gambar: ${image!.name}`;
+    if (!addCapture(kind, text, image)) {
+      setImageError("Gagal menyimpan. Penyimpanan perangkat mungkin penuh; hapus data yang tidak diperlukan lalu coba lagi.");
+      return;
+    }
+    setImage(undefined);
+    setImageError("");
+    if (kind === "tugas") addChecklistItem("minggu-ini", text, "p1", "Inbox");
     setDraft("");
     setStatusFilter("aktif");
     setKindFilter("semua");
@@ -291,12 +324,21 @@ export const InboxPage: React.FC = () => {
           />
           <button
             onClick={submit}
-            disabled={!draft.trim()}
+            disabled={!draft.trim() && !image}
             className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-40 disabled:shadow-none"
           >
             <Send className="h-4 w-4" /> Simpan catatan
           </button>
         </div>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-[#B7B9EC] bg-[#E9E7FA] px-4 text-sm font-semibold text-[#373293] hover:bg-[#DAD8F7]">
+            <ImagePlus className="h-4 w-4" /> {image ? "Ganti gambar" : "Tambahkan gambar"}
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" onChange={(e) => { selectImage(e.target.files?.[0]); e.target.value = ""; }} />
+          </label>
+          <span className="text-xs text-ink-muted">JPG, PNG, WebP, atau GIF · maks. 512 KB</span>
+        </div>
+        {image && <div className="mt-3 flex items-center gap-3"><img src={image.dataUrl} alt={image.name} className="h-20 w-20 rounded-lg object-cover" /><span className="min-w-0 break-all text-sm text-ink">{image.name}</span><button type="button" onClick={() => setImage(undefined)} className="rounded-full px-3 py-2 text-sm font-semibold text-[#5146B5] hover:bg-lavender-100">Hapus gambar</button></div>}
+        {imageError && <p role="alert" className="mt-2 text-sm font-medium text-red-700">{imageError}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Jenis tangkapan baru">
           {KINDS.map((k) => {
             const meta = KIND_META[k];

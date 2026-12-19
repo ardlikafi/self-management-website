@@ -85,7 +85,7 @@ interface AppContextType {
   updateApplicationStatus: (id: string, status: ApplicationStatus) => void;
   deleteApplication: (id: string) => void;
 
-  addCapture: (kind: CaptureKind, text: string) => void;
+  addCapture: (kind: CaptureKind, text: string, image?: CaptureItem["image"]) => boolean;
   deleteCapture: (captureId: string) => void;
   updateCapture: (captureId: string, patch: Partial<Pick<CaptureItem, "kind" | "status" | "text">>) => void;
   convertCaptureToTask: (captureId: string) => void;
@@ -640,21 +640,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }));
   };
 
-  const addCapture = (kind: CaptureKind, text: string) => {
+  const addCapture = (kind: CaptureKind, text: string, image?: CaptureItem["image"]): boolean => {
     const trimmed = text.trim();
-    if (!trimmed) return;
-    setState((prev) => ({
-      ...prev,
-      captures: [
-        {
-          id: "capture-" + Date.now(),
-          kind,
-          text: trimmed,
-          createdAt: new Date().toISOString(),
-        },
-        ...(prev.captures ?? []),
-      ],
-    }));
+    if (!trimmed) return false;
+    const capture: CaptureItem = {
+      id: "capture-" + Date.now() + "-" + Math.random().toString(36).slice(2, 9),
+      kind, text: trimmed, createdAt: new Date().toISOString(),
+      ...(image ? { image } : {}),
+    };
+    if (image) {
+      const next = { ...state, captures: [capture, ...(state.captures ?? [])] };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        return false;
+      }
+      setState(next);
+    } else {
+      setState((prev) => ({ ...prev, captures: [capture, ...(prev.captures ?? [])] }));
+    }
+    return true;
   };
 
   const deleteCapture = (captureId: string) => {
