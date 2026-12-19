@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Leaf, Pencil, Plus, Trash2 } from "lucide-react";
@@ -39,10 +39,7 @@ export const VisionPage: React.FC = () => {
   const [newItem, setNewItem] = useState("");
   const [reflection, setReflection] = useState("");
   const [review, setReview] = useState({ worked: "", drained: "", followUp: "", drop: "", focus: "" });
-  const [quoteText, setQuoteText] = useState("");
-  const [quoteAuthor, setQuoteAuthor] = useState("");
   const [quoteIndex, setQuoteIndex] = useState(0);
-  const [showQuoteForm, setShowQuoteForm] = useState(false);
 
   const vision = state.roadmaps["visi-karir"];
   const current = state.roadmaps[active];
@@ -54,8 +51,11 @@ export const VisionPage: React.FC = () => {
     [state.customQuotes]
   );
   const quote = allQuotes[quoteIndex % allQuotes.length];
-  const isFav = (state.favoriteQuotes ?? []).includes(quote?.text ?? "");
-  React.useEffect(() => {\n    if (allQuotes.length < 2) return;\n    const timer = window.setInterval(() => setQuoteIndex((index) => (index + 1) % allQuotes.length), 9000);\n    return () => window.clearInterval(timer);\n  }, [allQuotes.length]);\n\n  const totalDone = HORIZONS.reduce(
+  useEffect(() => {
+    if (allQuotes.length < 2) return;
+    const timer = window.setInterval(() => setQuoteIndex((index) => (index + 1) % allQuotes.length), 9000);
+    return () => window.clearInterval(timer);
+  }, [allQuotes.length]);\n\n  const totalDone = HORIZONS.reduce(
     (sum, h) => sum + state.roadmaps[h.id].checklist.filter((i) => i.completed).length, 0
   );
   const totalItems = HORIZONS.reduce((sum, h) => sum + state.roadmaps[h.id].checklist.length, 0);
