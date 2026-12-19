@@ -29,9 +29,16 @@ export const PageHero: React.FC<{
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
       className={paper
-        ? "relative overflow-hidden rounded-[20px] border border-[#E5DED4] bg-[#F2EEE7] text-[#24162F] shadow-[0_1px_2px_rgba(30,15,56,.04),0_12px_30px_-20px_rgba(36,22,47,.18)]"
+        ? "relative overflow-hidden rounded-[20px] border border-[#E5DED4] text-[#24162F] shadow-[0_1px_2px_rgba(30,15,56,.04),0_12px_30px_-20px_rgba(36,22,47,.18)]"
         : "relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"}
     >
+      {paper && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundImage: "radial-gradient(ellipse at 91% 8%, rgba(135,75,236,.13), transparent 34%), linear-gradient(118deg, #F5F0E8 0%, #F2EEE7 58%, #EEE8F8 100%)" }}
+        />
+      )}
       {!paper && <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />}
       <div className="p-6 sm:p-8 lg:p-9">
         <p className={paper
