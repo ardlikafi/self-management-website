@@ -67,12 +67,17 @@ export const VisionPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
-        eyebrow={<><Leaf className="h-4 w-4" /> Vision &amp; Reflection · Arah Jangka Panjang</>}
-        title={<>Visi dulu, <span className="text-[#874BEC]">langkah</span> <span className="font-light text-[#D8D0EC]">menyusul.</span></>}
-        desc={vision.focusStatement}
+        variant="paper"
+        eyebrow={<><Leaf className="h-4 w-4" /> Visi dan refleksi</>}
+        title="Rencana jangka panjang"
+        desc={totalItems === 0
+          ? "Belum ada langkah tersimpan. Mulai dari horizon yang paling dekat dengan menambahkan satu target."
+          : totalDone === totalItems
+            ? `Semua ${totalItems} langkah di lima horizon sudah ditandai selesai. Tinjau kembali arah berikutnya atau catat refleksi minggu ini.`
+            : `${totalItems - totalDone} langkah masih terbuka di lima horizon. Pilih satu tahap untuk meninjau target dan memperbarui rencanamu.`}
         stats={[
-          { n: `${totalDone}/${totalItems}`, label: "Checklist horizon selesai" },
-          { n: reflections.length, label: "Refleksi tercatat" },
+          { n: `${totalDone}/${totalItems}`, label: "Langkah selesai" },
+          { n: reflections.length, label: "Refleksi" },
           { n: (state.reviews ?? []).length, label: "Review mingguan" },
         ]}
       />
