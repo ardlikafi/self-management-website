@@ -72,10 +72,12 @@ export const VisionPage: React.FC = () => {
         eyebrow={<><Leaf className="h-4 w-4" /> Visi dan refleksi</>}
         title="Arah dan tujuan"
         desc={totalItems === 0
-          ? "Belum ada langkah tersimpan. Mulai dengan menambahkan satu target untuk waktu terdekat."
+          ? "Belum ada langkah tersimpan. Tambahkan satu target untuk mulai menyusun rencana."
           : totalDone === totalItems
-            ? `Semua ${totalItems} langkah rencana sudah selesai. Tinjau tujuan berikutnya atau catat refleksi minggu ini.`
-            : `${totalItems - totalDone} langkah rencana masih terbuka. Pilih tahap waktu untuk melihat target dan memperbarui langkahnya.`}
+            ? "Semua langkah yang direncanakan sudah selesai. Catat tujuan berikutnya atau tulis refleksi minggu ini."
+            : totalDone > 0
+              ? "Sebagian langkah sudah selesai. Pilih periode rencana untuk melanjutkan atau meninjau target yang tersisa."
+              : "Pilih periode rencana untuk melihat target dan langkah yang sudah kamu susun."}
         stats={[
           { n: `${totalDone}/${totalItems}`, label: "Langkah selesai" },
           { n: reflections.length, label: "Refleksi" },
@@ -84,15 +86,15 @@ export const VisionPage: React.FC = () => {
       />
 
       {/* Timeline horizon */}
-      <section aria-label="Rencana berdasarkan tahap waktu" className="mt-8">
+      <section aria-label="Rencana berdasarkan jangka waktu" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Tahap waktu</h2>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#4A4457]">Pilih rentang waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
+            <h2 className="text-[22px] font-semibold tracking-tight text-[#231637]">Rencana per periode</h2>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#4A4457]">Pilih jangka waktu untuk melihat target dan langkah yang sudah kamu catat.</p>
           </div>
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih tahap waktu">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="tablist" aria-label="Pilih jangka waktu">
           {HORIZONS.map((h) => {
             const rm = state.roadmaps[h.id];
             const d = rm.checklist.filter((i) => i.completed).length;
