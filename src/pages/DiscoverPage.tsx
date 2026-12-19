@@ -20,6 +20,9 @@ import { useApp } from "../context/AppContext";
 import type { JobPortal, PortalCategory, PortalPipelineStatus } from "../types";
 import { OpportunityScene, getCategoryTheme } from "../components/home/opportunityScenes";
 import { getOpportunityGuidance } from "../lib/opportunityGuidance";
+import { DailyChangePanel } from "../components/DailyChangePanel";
+import { dailySummary, isExpired } from "../lib/dailyChanges";
+import { Link } from "react-router-dom";
 
 const CATEGORIES: PortalCategory[] = [
   "Semua",
@@ -32,7 +35,7 @@ const CATEGORIES: PortalCategory[] = [
   "Underground & Komunitas",
 ];
 
-type View = "semua" | "tersimpan" | "dievaluasi" | "aktif" | "arsip";
+type View = "semua" | "tersimpan" | "dievaluasi" | "aktif" | "arsip" | "expired";
 type Sort = "nama" | "terakhir" | "sering";
 
 const VIEWS: { id: View; label: string }[] = [
@@ -41,6 +44,7 @@ const VIEWS: { id: View; label: string }[] = [
   { id: "dievaluasi", label: "Dievaluasi" },
   { id: "aktif", label: "Aktif" },
   { id: "arsip", label: "Arsip" },
+  { id: "expired", label: "Riwayat Kedaluwarsa" },
 ];
 
 function formatChecked(iso?: string): string {
@@ -77,7 +81,7 @@ const VerificationBadge: React.FC<{ portal: JobPortal }> = ({ portal }) => {
 };
 
 const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ portal, layout }) => {
-  const { togglePortalBookmark, markPortalChecked, setPortalPipeline, setPortalVerification, addChecklistItem } = useApp();
+  const { togglePortalBookmark, markPortalChecked, setPortalPipeline, setPortalVerification, addChecklistItem, setPortalExpiry } = useApp();
   const reduceMotion = useReducedMotion();
   const [flipped, setFlipped] = useState(false);
   const [taskAdded, setTaskAdded] = useState(false);
@@ -111,7 +115,7 @@ const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ 
       }}
       className={`perspective-1200 preserve-3d relative rounded-[1.4rem] ${layout === "list" ? "flex" : ""}`}
       style={{ boxShadow: `0 18px 38px -20px ${theme.glow}, 0 8px 22px -14px rgba(29,15,51,0.25)` }}
-      aria-label={`Kanal peluang ${portal.name}. Klik kartu atau tekan Enter untuk membalik.`}
+      aria-label={`Peluang ${portal.name}. Klik kartu atau tekan Enter untuk membalik.`}
       tabIndex={0}
     >
       <div aria-hidden={flipped} ref={(node) => node?.toggleAttribute("inert", flipped)} className={`backface-hidden overflow-hidden rounded-[1.4rem] bg-white ring-1 ring-border-hairline ${layout === "list" ? "flex w-full" : ""}`}>
@@ -130,7 +134,7 @@ const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ 
             <button onClick={openPortal} aria-label={`Buka ${portal.name} di tab baru`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white transition-colors hover:bg-brand-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"><ArrowUpRight className="h-5 w-5" strokeWidth={2.2} /></button>
           </div>
           <p className="mt-1 line-clamp-2 text-[14px] leading-relaxed text-ink-muted">{portal.strategicNote}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-1.5"><VerificationBadge portal={portal} /><span className="text-[12px] font-medium text-ink-light">{formatChecked(portal.lastCheckedAt)} · {portal.checkCount}x dibuka</span></div>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5"><VerificationBadge portal={portal} />{isExpired(portal) && <span className="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-600">Kedaluwarsa</span>}{portal.kind && <span className="inline-flex items-center rounded-full bg-lavender-50 px-2 py-0.5 text-[11px] font-bold capitalize text-brand-strong">{portal.kind}</span>}<span className="text-[12px] font-medium text-ink-light">{formatChecked(portal.lastCheckedAt)} · {portal.checkCount}x dibuka{portal.discoveredAt ? ` · ditemukan ${portal.discoveredAt}` : " · data awal"}{portal.expiresAt ? ` · tenggat ${portal.expiresAt}` : " · tanpa tenggat"}</span></div>
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             <button onClick={() => setFlipped(true)} aria-pressed={flipped} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-brand/30 px-3.5 text-xs font-bold text-brand-strong transition-colors hover:bg-lavender-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand">Buka catatan <ArrowUpRight className="h-3.5 w-3.5" /></button>
             {pipelineButtons.filter((button) => button.id !== portal.pipelineStatus).slice(0, 2).map((button) => <button key={button.label} onClick={() => setPortalPipeline(portal.id, button.id)} className="min-h-10 rounded-full bg-lavender-50 px-3.5 text-xs font-bold text-brand-strong transition-colors hover:bg-lavender-100">{button.label}</button>)}
@@ -146,7 +150,7 @@ const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ 
         </div>
         <div className="mt-4 border-t border-white/15 pt-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Catatan dan arahanmu</p>
-          <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed text-white/90">{portal.strategicNote || "Tambahkan alasan kamu menyimpan sumber ini dan apa yang ingin kamu cari tahu."}</p>
+          <p className="mt-2 whitespace-pre-line text-[14px] leading-relaxed text-white/90">{portal.strategicNote || "Tambahkan alasan penyimpanan dan hal yang perlu diperiksa pada sumber ini."}</p>
         </div>
         <div className="mt-4 rounded-xl bg-white/[0.08] p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Saran langkah berikutnya</p>
@@ -154,6 +158,11 @@ const PortalCard: React.FC<{ portal: JobPortal; layout: "grid" | "list" }> = ({ 
         </div>
         {portal.tags.length > 0 && <div className="mt-4 flex flex-wrap gap-1.5">{portal.tags.map((tag) => <span key={tag} className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-lavender-100">{tag}</span>)}</div>}
         <div className="mt-4"><p className="mb-2 text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300">Status pemeriksaan</p><div className="flex flex-wrap gap-1.5">{([{ id: "belum", label: "Belum diperiksa" }, { id: "diperiksa", label: "Sudah kuperiksa" }, { id: "berisiko", label: "Perlu diwaspadai" }] as const).map((option) => <button key={option.id} onClick={() => setPortalVerification(portal.id, option.id)} aria-pressed={(portal.verification ?? "belum") === option.id} className={`min-h-9 rounded-full px-3 text-[11px] font-semibold transition-colors ${(portal.verification ?? "belum") === option.id ? "bg-white text-plum-950" : "bg-white/10 text-white hover:bg-white/20"}`}>{option.label}</button>)}</div></div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <label className="text-[11px] font-bold uppercase tracking-[0.1em] text-lavender-300" htmlFor={`expiry-${portal.id}`}>Tenggat</label>
+          <input id={`expiry-${portal.id}`} type="date" value={portal.expiresAt ?? ""} onChange={(event) => setPortalExpiry(portal.id, event.target.value || undefined)} className="min-h-11 rounded-full bg-white/10 px-3 text-[12px] font-semibold text-white outline-none [color-scheme:dark]" />
+          <Link to={portal.category === "AI & Remote Tech" ? "/resources?cat=coding-belajar" : portal.category.startsWith("Freelance") ? "/resources?cat=seo-konten" : "/resources"} className="inline-flex min-h-11 items-center rounded-full bg-white/10 px-3.5 text-xs font-semibold text-white hover:bg-white/20">Resource terkait</Link>
+        </div>
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
           <button onClick={() => { addChecklistItem("minggu-ini", `Eksplorasi ${portal.name}`, "p1", "Discover"); setTaskAdded(true); }} disabled={taskAdded} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-brand px-3.5 text-xs font-bold text-white transition-colors hover:bg-brand-soft disabled:opacity-70">{taskAdded ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}{taskAdded ? "Ditambahkan ke checklist" : "Jadikan tugas minggu ini"}</button>
           <a href={portal.url} target="_blank" rel="noopener noreferrer" onClick={() => markPortalChecked(portal.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-xs font-semibold text-white hover:bg-white/20">Buka sumber <ArrowUpRight className="h-3.5 w-3.5" /></a>
@@ -173,17 +182,19 @@ export const DiscoverPage: React.FC = () => {
   const [sort, setSort] = useState<Sort>("nama");
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [formOpen, setFormOpen] = useState(false);
-  const [form, setForm] = useState({ name: "", url: "", category: "Freelance Lokal" as Exclude<PortalCategory, "Semua">, note: "", tags: "" });
+  const [form, setForm] = useState({ name: "", url: "", category: "Freelance Lokal" as Exclude<PortalCategory, "Semua">, note: "", tags: "", expiresAt: "", kind: "portal" as "portal" | "program" | "lowongan" });
   const [formError, setFormError] = useState("");
 
   const portals = state.portals;
-  const savedCount = portals.filter((p) => p.isBookmarked).length;
+  const savedCount = portals.filter((p) => p.isBookmarked && !isExpired(p)).length;
   const categoryCount = new Set(portals.map((p) => p.category)).size;
   const evaluatingCount = portals.filter((p) => p.pipelineStatus === "dievaluasi").length;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = portals.filter((p) => {
+      if (view === "expired") { if (!isExpired(p)) return false; }
+      else if (isExpired(p)) return false;
       if (view === "tersimpan" && !p.isBookmarked) return false;
       if (view === "dievaluasi" && p.pipelineStatus !== "dievaluasi") return false;
       if (view === "aktif" && p.pipelineStatus !== "aktif") return false;
@@ -205,7 +216,7 @@ export const DiscoverPage: React.FC = () => {
   const submitPortal = () => {
     const name = form.name.trim();
     let url = form.url.trim();
-    if (!name) return setFormError("Nama kanal wajib diisi.");
+    if (!name) return setFormError("Nama daftar peluang wajib diisi.");
     if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
     try {
       const parsed = new URL(url);
@@ -217,11 +228,14 @@ export const DiscoverPage: React.FC = () => {
       name,
       url,
       category: form.category,
-      strategicNote: form.note.trim() || "Kanal yang kutambahkan sendiri untuk dieksplorasi.",
+      strategicNote: form.note.trim() || "Daftar peluang yang ditambahkan secara manual untuk ditinjau.",
       tags: form.tags.split(",").map((t) => t.trim()).filter(Boolean).slice(0, 5),
       isBookmarked: true,
+      kind: form.kind,
+      expiresAt: form.expiresAt || undefined,
+      discoveredAt: new Date().toISOString().slice(0, 10),
     });
-    setForm({ name: "", url: "", category: "Freelance Lokal", note: "", tags: "" });
+    setForm({ name: "", url: "", category: "Freelance Lokal", note: "", tags: "", expiresAt: "", kind: "portal" });
     setFormError("");
     setFormOpen(false);
     setView("tersimpan");
@@ -245,24 +259,25 @@ export const DiscoverPage: React.FC = () => {
         />
         <div className="relative">
           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-lavender-300">
-            <Compass className="h-3.5 w-3.5" /> RUANG PELUANG · SUMBER YANG KAMU SIMPAN
+            <Compass className="h-3.5 w-3.5" /> OPPORTUNITIES · PELUANG PILIHAN
           </p>
-          <h1 className="mt-2 font-display text-[34px] font-extrabold leading-[1.05] tracking-tight sm:text-[44px]">
-            Sumber peluang yang <span className="italic text-lavender-300">bisa kamu kelola</span>
+          <h1 className="mt-2 font-display text-[34px] font-bold leading-[1.05] tracking-tight sm:text-[44px]">
+            Peluang Pilihan
           </h1>
           <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-lavender-100/85">
-            Kumpulan situs dan jalur yang kamu simpan untuk karier, freelance, affiliate, microstock,
-            dan riset. Aku bantu mencatat status serta langkah eksplorasinya; pastikan detail terbaru
-            langsung di sumbernya.
+            {dailySummary(portals).added} peluang baru ditambahkan hari ini. Total {dailySummary(portals).active} peluang aktif, {portals.filter((portal) => isExpired(portal)).length} peluang kedaluwarsa.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-bold">
-            <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{portals.length} kanal tercatat</span>
+            <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{portals.length} daftar peluang</span>
             <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{savedCount} tersimpan</span>
             <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{categoryCount} kategori</span>
             <span className="rounded-full bg-white/12 px-3.5 py-1.5 backdrop-blur">{evaluatingCount} sedang dievaluasi</span>
           </div>
         </div>
       </header>
+
+      <DailyChangePanel entries={portals} label="Opportunity" />
+      {view === "expired" && <p className="mt-4 rounded-xl border border-black/[0.07] bg-white px-4 py-3 text-[13.5px] font-light text-[#34364A]">Kedaluwarsa. Daftar ini pernah ditampilkan dan kini tersimpan sebagai riwayat.</p>}
 
       <div className="mt-6 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -324,7 +339,7 @@ export const DiscoverPage: React.FC = () => {
         <div className="flex flex-col gap-2 sm:flex-row">
           <label className="relative flex-1">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-light" />
-            <span className="sr-only">Cari kanal peluang</span>
+            <span className="sr-only">Cari daftar peluang</span>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -346,7 +361,7 @@ export const DiscoverPage: React.FC = () => {
             aria-expanded={formOpen}
             className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-plum-900 px-5 text-sm font-bold text-white transition-transform hover:scale-[1.02] active:scale-95"
           >
-            <Plus className="h-4 w-4" /> Tambah kanal
+            <Plus className="h-4 w-4" /> Tambah daftar peluang
           </button>
         </div>
 
@@ -376,17 +391,17 @@ export const DiscoverPage: React.FC = () => {
             exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
-            aria-label="Tambah kanal peluang sendiri"
+            aria-label="Tambah daftar peluang peluang sendiri"
           >
             <div className="mt-4 rounded-[1.4rem] bg-white p-5 ring-1 ring-border-hairline sm:p-6">
-              <h2 className="font-display text-lg font-extrabold text-ink">Tambah kanal sendiri</h2>
+              <h2 className="font-display text-lg font-bold text-ink">Tambah daftar peluang</h2>
               <p className="mt-1 text-[13px] text-ink-muted">
-                Kanal baru langsung tersimpan dan muncul juga di carousel Home. Status verifikasinya mulai
+                Daftar baru tersimpan dan ditampilkan pada carousel Home. Status verifikasi awal
                 dari belum diverifikasi.
               </p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-bold text-ink">Nama kanal</span>
+                  <span className="mb-1 block text-xs font-bold text-ink">Nama daftar peluang</span>
                   <input
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -425,13 +440,25 @@ export const DiscoverPage: React.FC = () => {
                     className="h-11 w-full rounded-xl border border-border-hairline px-3.5 text-sm focus:border-brand focus:outline-none"
                   />
                 </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold text-ink">Jenis</span>
+                  <select value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value as typeof form.kind })} className="h-11 w-full rounded-xl border border-border-hairline bg-white px-3 text-sm focus:border-brand focus:outline-none">
+                    <option value="portal">Portal</option>
+                    <option value="program">Program</option>
+                    <option value="lowongan">Lowongan bertenggat</option>
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold text-ink">Tenggat, bila ada di sumber</span>
+                  <input type="date" value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} className="h-11 w-full rounded-xl border border-border-hairline px-3.5 text-sm focus:border-brand focus:outline-none" />
+                </label>
                 <label className="block sm:col-span-2">
                   <span className="mb-1 block text-xs font-bold text-ink">Catatan strategis</span>
                   <textarea
                     value={form.note}
                     onChange={(e) => setForm({ ...form, note: e.target.value })}
                     rows={2}
-                    placeholder="Kenapa kanal ini layak dieksplorasi?"
+                    placeholder="Alasan daftar peluang ini perlu ditinjau"
                     className="w-full rounded-xl border border-border-hairline px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none"
                   />
                 </label>
@@ -439,7 +466,7 @@ export const DiscoverPage: React.FC = () => {
               {formError && <p className="mt-3 text-[13px] font-bold text-red-600" role="alert">{formError}</p>}
               <div className="mt-4 flex gap-2">
                 <button onClick={submitPortal} className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-pop transition-transform hover:scale-[1.02] active:scale-95">
-                  Simpan kanal
+                  Simpan daftar peluang
                 </button>
                 <button onClick={() => setFormOpen(false)} className="rounded-full px-5 py-2.5 text-sm font-bold text-ink-muted hover:bg-lavender-50">
                   Batal
@@ -451,7 +478,7 @@ export const DiscoverPage: React.FC = () => {
       </AnimatePresence>
 
       <p className="mt-6 text-[13px] font-semibold text-ink-muted" aria-live="polite">
-        Menampilkan {filtered.length} dari {portals.length} kanal
+        Menampilkan {filtered.length} dari {portals.length} daftar peluang
         {category !== "Semua" ? ` · ${category}` : ""}
         {query ? ` · “${query}”` : ""}
       </p>
@@ -470,26 +497,25 @@ export const DiscoverPage: React.FC = () => {
           </div>
           <div className="px-6 pb-8 pt-2 text-center">
             <Sparkles className="mx-auto h-6 w-6 text-brand" aria-hidden />
-            <h2 className="mt-2 font-display text-xl font-extrabold text-ink">
-              {view === "tersimpan" ? "Belum ada peluang tersimpan di filter ini" : "Tidak ada kanal yang cocok"}
+            <h2 className="mt-2 font-display text-xl font-bold text-ink">
+              {view === "expired" ? "Belum ada daftar kedaluwarsa" : view === "tersimpan" ? "Belum ada peluang tersimpan pada filter ini" : "Tidak ada daftar yang sesuai"}
             </h2>
             <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-ink-muted">
-              Coba longgarkan pencarian atau kategori, atau tambahkan kanal yang kamu temukan sendiri.
-              Sebelum mengejar kanal baru, periksa dulu: ada biaya di muka, metode pembayaran jelas, dan
-              syarat negara mencakup Indonesia.
+              Periksa kembali kata pencarian atau kategori, atau tambahkan daftar peluang baru.
+              Sebelum menindaklanjuti peluang baru, periksa biaya awal, metode pembayaran, dan ketersediaan layanan untuk Indonesia.
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <button
                 onClick={() => { setQuery(""); setCategory("Semua"); setView("semua"); }}
                 className="rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-pop"
               >
-                Tampilkan semua kanal
+                Tampilkan semua daftar
               </button>
               <button
                 onClick={() => setFormOpen(true)}
                 className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-bold text-ink"
               >
-                Tambah kanal sendiri
+                Tambah daftar peluang
               </button>
             </div>
           </div>
@@ -508,8 +534,8 @@ export const DiscoverPage: React.FC = () => {
       )}
 
       <p className="mt-8 rounded-2xl bg-lavender-50 px-5 py-4 text-[12.5px] leading-relaxed text-ink-muted ring-1 ring-border-subtle">
-        Status verifikasi di halaman ini adalah penilaianmu sendiri, bukan label resmi dari platform.
-        Kanal yang belum kamu periksa tetap ditandai belum diverifikasi. Waspadai skema yang meminta
+        Status verifikasi pada halaman ini merupakan catatan penilaian pribadi, bukan label resmi dari platform.
+        Daftar yang belum diperiksa tetap ditandai belum diverifikasi. Hindari skema yang meminta
         biaya pendaftaran atau menjanjikan penghasilan pasti.
       </p>
     </motion.div>

@@ -65,7 +65,7 @@ export function JellyRadio<T extends string>({
           >
             {/* Orange diamond dot for active state */}
             {isSelected && (
-              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45 shrink-0" />
+              <span className="w-1.5 h-1.5 bg-[#2447F9] rotate-45 shrink-0" />
             )}
             <span className="whitespace-nowrap">{option.label}</span>
             {typeof option.count === "number" && (

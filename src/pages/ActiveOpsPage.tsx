@@ -74,7 +74,7 @@ export const ActiveOpsPage: React.FC = () => {
       case "Applied":
         return "bg-blue-50 text-blue-700 border-blue-200";
       case "Interview":
-        return "bg-orange-50 text-[#6D28D9] border-orange-200 font-semibold";
+        return "bg-orange-50 text-[#2447F9] border-orange-200 font-semibold";
       case "Offer":
         return "bg-emerald-50 text-emerald-700 border-emerald-200 font-semibold";
       case "Rejected":
@@ -90,12 +90,12 @@ export const ActiveOpsPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-sans font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
+            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#2447F9] font-sans font-semibold mb-3">
+              <span className="w-1.5 h-1.5 bg-[#2447F9] rotate-45" />
               <span>Operasi Berjalan</span>
             </div>
             <TextReveal as="h1">
-              <h1 className="font-serif font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
+              <h1 className="font-display font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
                 Operasi Berjalan &amp; Pelacakan Lamaran
               </h1>
             </TextReveal>
@@ -112,7 +112,7 @@ export const ActiveOpsPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC] mb-6">
                     <div className="flex items-center gap-2.5">
-                      <GraduationCap strokeWidth={1.5} className="w-5 h-5 text-[#6D28D9]" />
+                      <GraduationCap strokeWidth={1.5} className="w-5 h-5 text-[#2447F9]" />
                       <h2 className="font-sans font-semibold text-base text-[#111111]">
                         Akademik &amp; Sinta 2
                       </h2>
@@ -164,7 +164,7 @@ export const ActiveOpsPage: React.FC = () => {
                               <span>{step}</span>
                             </span>
                             {isCurrent && (
-                              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
+                              <span className="w-1.5 h-1.5 bg-[#2447F9] rotate-45" />
                             )}
                             {isPassed && (
                               <CheckCircle2 strokeWidth={1.5} className="w-4 h-4 text-emerald-600" />
@@ -194,7 +194,7 @@ export const ActiveOpsPage: React.FC = () => {
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-[#E5E2DC] mb-6">
                     <div className="flex items-center gap-2.5">
-                      <Code strokeWidth={1.5} className="w-5 h-5 text-[#6D28D9]" />
+                      <Code strokeWidth={1.5} className="w-5 h-5 text-[#2447F9]" />
                       <h2 className="font-sans font-semibold text-base text-[#111111]">
                         Freelance Aktif
                       </h2>
@@ -231,7 +231,7 @@ export const ActiveOpsPage: React.FC = () => {
 
                   {/* Next Milestone Note */}
                   <div className="p-4 rounded-[4px] bg-white border border-[#E5E2DC] text-xs font-sans shadow-xs">
-                    <div className="text-[11px] uppercase tracking-wider text-[#6D28D9] font-semibold mb-1">
+                    <div className="text-[11px] uppercase tracking-wider text-[#2447F9] font-semibold mb-1">
                       Next Action / Sisa 20%:
                     </div>
                     <p className="text-[#111111] leading-relaxed">
@@ -259,7 +259,7 @@ export const ActiveOpsPage: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E2DC] mb-6">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Briefcase strokeWidth={1.5} className="w-5 h-5 text-[#6D28D9]" />
+                    <Briefcase strokeWidth={1.5} className="w-5 h-5 text-[#2447F9]" />
                     <h2 className="font-sans font-semibold text-lg text-[#111111]">
                       Pelacakan Lamaran &amp; Bids
                     </h2>
@@ -273,7 +273,7 @@ export const ActiveOpsPage: React.FC = () => {
                   onClick={() => setIsAddAppModalOpen(true)}
                   className="px-4 py-2 rounded-[4px] bg-[#111111] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors flex items-center gap-1.5 self-start sm:self-auto shadow-xs"
                 >
-                  <Plus strokeWidth={2} className="w-3.5 h-3.5 text-[#6D28D9]" />
+                  <Plus strokeWidth={2} className="w-3.5 h-3.5 text-[#2447F9]" />
                   <span>+ Catat Lamaran</span>
                 </button>
               </div>
@@ -285,7 +285,7 @@ export const ActiveOpsPage: React.FC = () => {
                     <tr className="border-b border-[#E5E2DC] text-[#82828C] uppercase tracking-wider text-[11px]">
                       <th className="py-3 px-3">Perusahaan / Klien</th>
                       <th className="py-3 px-3">Posisi</th>
-                      <th className="py-3 px-3">Kanal</th>
+                      <th className="py-3 px-3">Sumber</th>
                       <th className="py-3 px-3">Status</th>
                       <th className="py-3 px-3">Ekspektasi</th>
                       <th className="py-3 px-3 text-right">Aksi</th>
@@ -295,7 +295,7 @@ export const ActiveOpsPage: React.FC = () => {
                     {applications.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="py-8 text-center text-[#82828C]">
-                          Belum ada lamaran dicatat. Klik "+ Catat Lamaran" untuk mulai tracking.
+                          Belum ada daftar lamaran. Gunakan tombol Catat Lamaran untuk memulai pencatatan.
                         </td>
                       </tr>
                     ) : (
@@ -396,7 +396,7 @@ export const ActiveOpsPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-[#111111] mb-1.5">
-                  Kanal / Portal
+                  Sumber peluang
                 </label>
                 <input
                   type="text"

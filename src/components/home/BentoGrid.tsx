@@ -77,7 +77,7 @@ const CardHead: React.FC<{
         {icon}
       </span>
       <div className="min-w-0">
-        <h3 className="font-display text-[18px] font-extrabold leading-tight text-plum-900">
+        <h3 className="font-display text-[18px] font-bold leading-tight text-plum-900">
           {title}
         </h3>
         <p className="text-[12px] leading-snug text-ink-muted">{subtitle}</p>
@@ -183,13 +183,13 @@ const TodayFocus: React.FC<{ index: number }> = ({ index }) => {
         </ul>
         <div className="relative shrink-0 pt-1" aria-label={`Progres minggu ini ${Math.round(pct)} persen`}>
           <svg width="96" height="96" viewBox="0 0 96 96" className="-rotate-90">
-            <circle cx="48" cy="48" r={R} fill="none" stroke="#EDE4FD" strokeWidth="10" />
+            <circle cx="48" cy="48" r={R} fill="none" stroke="#EEF2FF" strokeWidth="10" />
             <motion.circle
               cx="48"
               cy="48"
               r={R}
               fill="none"
-              stroke="#874BEC"
+              stroke="#2447F9"
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={CIRC}
@@ -200,7 +200,7 @@ const TodayFocus: React.FC<{ index: number }> = ({ index }) => {
           </svg>
           <div className="absolute inset-0 grid place-items-center text-center">
             <div>
-              <div className="font-display text-[20px] font-extrabold leading-none text-plum-900">
+              <div className="font-display text-[20px] font-bold leading-none text-plum-900">
                 {Math.round(pct)}%
               </div>
               <div className="mt-0.5 text-[9.5px] font-semibold text-ink-muted">Minggu Ini</div>
@@ -232,8 +232,8 @@ const TodayFocus: React.FC<{ index: number }> = ({ index }) => {
 
 const CAPTURE_KINDS: { kind: CaptureKind; label: string; icon: React.ElementType; active: string }[] = [
   { kind: "tugas", label: "Tugas", icon: ClipboardList, active: "bg-lavender-100 text-brand-strong border-lavender-300" },
-  { kind: "ide", label: "Ide", icon: Lightbulb, active: "bg-[#EDE4FD] text-[#4C1D95] border-[#C5ACF9]" },
-  { kind: "peluang", label: "Peluang", icon: Rocket, active: "bg-coral-pale text-[#6D28D9] border-coral-soft" },
+  { kind: "ide", label: "Ide", icon: Lightbulb, active: "bg-[#EEF2FF] text-[#2447F9] border-[#B9C6FF]" },
+  { kind: "peluang", label: "Peluang", icon: Rocket, active: "bg-coral-pale text-[#2447F9] border-coral-soft" },
   { kind: "refleksi", label: "Catatan", icon: NotebookPen, active: "bg-mint-pale text-mint border-mint-soft" },
 ];
 
@@ -326,7 +326,7 @@ const QuickCapture: React.FC<{ index: number }> = ({ index }) => {
               key={capture.id}
               className="group flex items-center gap-2 rounded-xl bg-lavender-50 px-3 py-2 text-[12.5px] text-ink"
             >
-              <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-brand">
+              <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand">
                 {CAPTURE_KINDS.find((k) => k.kind === capture.kind)?.label ?? capture.kind}
               </span>
               <span className="min-w-0 flex-1 truncate font-medium">{capture.text}</span>
@@ -435,7 +435,7 @@ const OpportunityRadar: React.FC<{ index: number }> = ({ index }) => {
         ))}
       </div>
       <p className="mt-3 text-[11.5px] leading-relaxed text-ink-light">
-        Kanal di radar adalah daftar sumber untuk dieksplorasi, belum terverifikasi sebagai lowongan aktif.
+        Daftar peluang merupakan sumber untuk ditinjau dan belum terverifikasi sebagai lowongan aktif.
       </p>
     </Card>
   );
@@ -490,7 +490,7 @@ const IncomeExperiments: React.FC<{ index: number }> = ({ index }) => {
                   <span className="block truncate text-[13.5px] font-bold text-ink">{track.title}</span>
                   <span className="block truncate text-[11.5px] text-ink-muted">{track.category}</span>
                 </span>
-                <span className="shrink-0 rounded-full bg-mint-pale px-2.5 py-1 text-[11px] font-extrabold text-mint">
+                <span className="shrink-0 rounded-full bg-mint-pale px-2.5 py-1 text-[11px] font-bold text-mint">
                   {track.matchScore}% cocok
                 </span>
                 <ChevronDown
@@ -603,7 +603,7 @@ const Projects: React.FC<{ index: number }> = ({ index }) => {
                     <p className="mt-1 line-clamp-1 text-[12px] leading-snug text-ink-muted">{row.sub}</p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="font-display text-[16px] font-extrabold leading-none tabular-nums text-plum-900">
+                    <span className="font-display text-[16px] font-bold leading-none tabular-nums text-plum-900">
                       {row.count}
                     </span>
                     <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-light">
@@ -640,7 +640,7 @@ const Projects: React.FC<{ index: number }> = ({ index }) => {
                       <label htmlFor={`home-project-progress-${row.key}`} className="text-[12px] font-semibold text-ink-muted">
                         Atur progres
                       </label>
-                      <span className="font-display text-[15px] font-extrabold tabular-nums text-plum-900">{draftProgress}%</span>
+                      <span className="font-display text-[15px] font-bold tabular-nums text-plum-900">{draftProgress}%</span>
                     </div>
                     <input
                       id={`home-project-progress-${row.key}`}
@@ -717,7 +717,7 @@ const VisionReflection: React.FC<{ index: number }> = ({ index }) => {
       />
       <div className="relative overflow-hidden rounded-2xl">
         <MountainArt className="h-[118px] w-full" />
-        <p className="absolute left-4 top-1/2 max-w-[62%] -translate-y-1/2 font-display text-[19px] font-extrabold italic leading-tight text-plum-900">
+        <p className="absolute left-4 top-1/2 max-w-[62%] -translate-y-1/2 font-display text-[19px] font-bold italic leading-tight text-plum-900">
           Build a life I&rsquo;m truly excited about.
         </p>
       </div>
@@ -735,7 +735,7 @@ const VisionReflection: React.FC<{ index: number }> = ({ index }) => {
             <ProgressBar value={monthPct} />
           </div>
         </div>
-        <span className="shrink-0 font-display text-[14px] font-extrabold text-plum-900">
+        <span className="shrink-0 font-display text-[14px] font-bold text-plum-900">
           {monthDone} / {month.checklist.length}
         </span>
       </div>

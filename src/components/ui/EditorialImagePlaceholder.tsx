@@ -53,7 +53,7 @@ export const EditorialImagePlaceholder: React.FC<EditorialImagePlaceholderProps>
       {/* Tiny architectural center frame */}
       <div className="flex flex-col items-center gap-1.5 text-center">
         <div className="w-6 h-6 border border-neutral-400/40 rounded-[1px] flex items-center justify-center">
-          <div className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
+          <div className="w-1.5 h-1.5 bg-[#2447F9] rotate-45" />
         </div>
         <span className="font-sans text-[11px] tracking-wider uppercase text-neutral-600 font-medium">
           {displayLabel}

@@ -69,22 +69,22 @@ export const VisionPage: React.FC = () => {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
         backgroundImage="/assets/opportunity-os/career-growth.webp"
-        eyebrow={<><Leaf className="h-4 w-4" /> Visi dan refleksi</>}
-        title="Arah dan tujuan"
+        eyebrow={<><Leaf className="h-4 w-4" /> Vision & Reflection</>}
+        title="Visi dan Evaluasi"
         desc={totalItems === 0
-          ? "Belum ada langkah tersimpan. Tambahkan satu target untuk mulai menyusun rencana."
+          ? "Tujuan jangka pendek hingga jangka panjang, evaluasi mingguan, dan catatan perkembangan secara berkala."
           : totalDone === totalItems
-            ? "Semua langkah yang direncanakan sudah selesai. Catat tujuan berikutnya atau tulis refleksi minggu ini."
+            ? "Tujuan jangka pendek hingga jangka panjang, evaluasi mingguan, dan catatan perkembangan secara berkala."
             : totalDone > 0
-              ? "Sebagian langkah sudah selesai. Pilih periode rencana untuk melanjutkan atau meninjau target yang tersisa."
-              : "Pilih periode rencana untuk melihat target dan langkah yang sudah kamu susun."}
+              ? "Tujuan jangka pendek hingga jangka panjang, evaluasi mingguan, dan catatan perkembangan secara berkala."
+              : "Tujuan jangka pendek hingga jangka panjang, evaluasi mingguan, dan catatan perkembangan secara berkala."}
         stats={[
           { n: `${totalDone}/${totalItems}`, label: "Langkah selesai" },
           { n: reflections.length, label: "Refleksi" },
           { n: (state.reviews ?? []).length, label: "Review mingguan" },
         ]}
       >
-        <div className="mt-6 max-w-xl border-l-[3px] border-[#8B83E8] pl-4">
+        <div className="mt-6 max-w-xl border-l-[3px] border-[#3D58FF] pl-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8C3FF]">Visi karier</p>
           <p className="mt-1 text-[15px] font-semibold leading-snug text-white">{vision.title}</p>
           {vision.focusStatement && <p className="mt-1 max-w-[42ch] text-[14px] leading-relaxed text-[#E5EAF7]">{vision.focusStatement}</p>}
@@ -95,8 +95,8 @@ export const VisionPage: React.FC = () => {
       <section aria-label="Rencana berdasarkan periode rencana" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-[22px] font-semibold tracking-tight text-[#252748]">Rencana per periode</h2>
-            <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">Pilih periode rencana untuk melihat target dan langkah yang sudah kamu catat.</p>
+            <h2 className="text-[22px] font-semibold tracking-tight text-[#111827]">Rencana per periode</h2>
+            <p className="mt-1 text-[14px] leading-relaxed text-[#34364A]">Daftar target dan langkah pada setiap rentang waktu.</p>
           </div>
           <Link to="/today" className={btnSoft}>Kerjakan hari ini <ArrowRight className="h-4 w-4" /></Link>
         </div>
@@ -109,17 +109,17 @@ export const VisionPage: React.FC = () => {
             return (
               <button
                 key={h.id} role="tab" aria-selected={selected} onClick={() => { setActive(h.id); setEditingFocus(false); }}
-                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#5865D9]/40 ${selected ? "border-[#5865D9]/60 ring-2 ring-[#5865D9]/15" : ""}`}
+                className={`${cardCls} min-h-11 p-4 text-left transition hover:border-[#2447F9]/40 ${selected ? "border-[#2447F9]/60 ring-2 ring-[#2447F9]/15" : ""}`}
               >
                 <span className="flex items-start justify-between gap-2">
                   <span>
-                    <span className="block text-[15px] font-semibold text-[#252748]">{h.label}</span>
-                    <span className="mt-0.5 block text-[12.5px] font-light text-[#626781]">{h.span}</span>
+                    <span className="block text-[15px] font-semibold text-[#111827]">{h.label}</span>
+                    <span className="mt-0.5 block text-[12.5px] font-light text-[#34364A]">{h.span}</span>
                   </span>
                   <ThinRing progress={p} size={44} label={h.label} />
                 </span>
-                <span className="mt-3 block text-[13px] font-light leading-snug text-[#555D77]">{rm.title}</span>
-                <span className="mt-2 block text-[12.5px] font-light tabular-nums text-[#626781]">{d} dari {rm.checklist.length} selesai</span>
+                <span className="mt-3 block text-[13px] font-light leading-snug text-[#34364A]">{rm.title}</span>
+                <span className="mt-2 block text-[12.5px] font-light tabular-nums text-[#34364A]">{d} dari {rm.checklist.length} selesai</span>
               </button>
             );
           })}
@@ -131,7 +131,7 @@ export const VisionPage: React.FC = () => {
         <div className="flex flex-wrap items-start gap-5">
           <ThinRing progress={pct} size={80} label={current.title} />
           <div className="min-w-0 flex-1">
-            <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-[#252748]">{current.title}</h2>
+            <h2 className="text-[24px] font-semibold leading-tight tracking-tight text-[#111827]">{current.title}</h2>
             {editingFocus ? (
               <div className="mt-3 space-y-2">
                 <label className="sr-only" htmlFor="vision-focus">Pernyataan fokus</label>
@@ -143,7 +143,7 @@ export const VisionPage: React.FC = () => {
               </div>
             ) : (
               <>
-                <p className="mt-2 max-w-[62ch] text-[15px] font-light leading-relaxed text-[#555D77]">{current.focusStatement}</p>
+                <p className="mt-2 max-w-[62ch] text-[15px] font-light leading-relaxed text-[#34364A]">{current.focusStatement}</p>
                 <button className={`${btnSoft} mt-3`} onClick={() => { setFocusDraft(current.focusStatement); setEditingFocus(true); }}>
                   <Pencil className="h-4 w-4" /> Ubah pernyataan fokus
                 </button>
@@ -152,7 +152,7 @@ export const VisionPage: React.FC = () => {
           </div>
         </div>
 
-        <ul className="mt-6 divide-y divide-[#252748]/[0.07] border-t border-[#252748]/[0.07]">
+        <ul className="mt-6 divide-y divide-[#111827]/[0.07] border-t border-[#111827]/[0.07]">
           <AnimatePresence initial={false}>
             {current.checklist.map((item) => (
               <motion.li
@@ -163,18 +163,18 @@ export const VisionPage: React.FC = () => {
                   onClick={() => toggleChecklistItem(active, item.id)}
                   aria-pressed={item.completed}
                   aria-label={item.completed ? `Tandai belum selesai: ${item.text}` : `Tandai selesai: ${item.text}`}
-                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition ${item.completed ? "border-[#5865D9] bg-[#5865D9] text-white" : "border-[#252748]/25 bg-white text-transparent hover:border-[#5865D9]"}`}
+                  className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border transition ${item.completed ? "border-[#2447F9] bg-[#2447F9] text-white" : "border-[#111827]/25 bg-white text-transparent hover:border-[#2447F9]"}`}
                 >
                   <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                 </button>
                 <span className="min-w-0 flex-1">
-                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#858AA3] line-through" : "text-[#30334C]"}`}>{item.text}</span>
+                  <span className={`block text-[15px] font-light leading-relaxed ${item.completed ? "text-[#6B7280] line-through" : "text-[#30334C]"}`}>{item.text}</span>
                   {item.tag && <span className="mt-1 inline-block rounded-full bg-[#EEF1FA] px-2.5 py-0.5 text-[12px] font-medium text-[#30385F]">{item.tag}</span>}
                 </span>
                 <button
                   onClick={() => deleteChecklistItem(active, item.id)}
                   aria-label={`Hapus: ${item.text}`}
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#626781] transition hover:bg-[#E8EDFA] hover:text-[#354C9A]"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#34364A] transition hover:bg-[#EEF2FF] hover:text-[#354C9A]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -182,7 +182,7 @@ export const VisionPage: React.FC = () => {
             ))}
           </AnimatePresence>
           {current.checklist.length === 0 && (
-            <li className="py-6 text-[14.5px] font-light text-[#555D77]">Belum ada checklist untuk periode rencana ini. Tambahkan langkah pertama di bawah.</li>
+            <li className="py-6 text-[14.5px] font-light text-[#34364A]">Belum ada daftar pada rentang waktu ini. Tambahkan daftar pertama untuk memulai.</li>
           )}
         </ul>
         <form
@@ -198,8 +198,8 @@ export const VisionPage: React.FC = () => {
       <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
         {/* Review mingguan */}
         <section aria-label="Review mingguan" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="text-[20px] font-semibold tracking-tight text-[#252748]">Review mingguan</h2>
-          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#555D77]">Lima pertanyaan, jawab seperlunya. Tersimpan lokal dan ikut backup, tidak dibagikan ke mana pun.</p>
+          <h2 className="text-[20px] font-semibold tracking-tight text-[#111827]">Review mingguan</h2>
+          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">Lima pertanyaan, jawab seperlunya. Tersimpan lokal dan ikut backup, tidak dibagikan ke mana pun.</p>
           <div className="mt-4 space-y-3">
             {REVIEW_PROMPTS.map((p) => (
               <div key={p.key}>
@@ -217,14 +217,14 @@ export const VisionPage: React.FC = () => {
           </button>
 
           {(state.reviews ?? []).length > 0 && (
-            <ul className="mt-6 space-y-3 border-t border-[#252748]/[0.07] pt-5">
+            <ul className="mt-6 space-y-3 border-t border-[#111827]/[0.07] pt-5">
               {(state.reviews ?? []).map((r) => (
-                <li key={r.id} className="rounded-[12px] bg-[#F1F4FC] p-4">
+                <li key={r.id} className="rounded-[12px] bg-[#F6F8FD] p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-[13px] font-medium tabular-nums text-[#626781]">
+                    <p className="text-[13px] font-medium tabular-nums text-[#34364A]">
                       {new Date(r.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
-                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#626781] hover:bg-[#E8EDFA] hover:text-[#354C9A]">
+                    <button onClick={() => deleteReview(r.id)} aria-label="Hapus review ini" className="grid h-9 w-9 place-items-center rounded-full text-[#34364A] hover:bg-[#EEF2FF] hover:text-[#354C9A]">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -241,15 +241,15 @@ export const VisionPage: React.FC = () => {
 
         <div className="space-y-4">
           {/* Kutipan berganti otomatis, tanpa kontrol interaktif */}
-          <section aria-label="Kutipan pilihan" aria-live="polite" className="relative overflow-hidden border-l-[3px] border-[#5865D9] bg-[#252748] px-5 py-5 text-white sm:px-7 sm:py-6">
+          <section aria-label="Kutipan pilihan" aria-live="polite" className="relative overflow-hidden border-l-[3px] border-[#2447F9] bg-[#111827] px-5 py-5 text-white sm:px-7 sm:py-6">
             <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3">
-              <span aria-hidden="true" className="font-serif text-[58px] leading-[0.8] text-[#8B83E8]">“</span>
+              <span aria-hidden="true" className="font-display text-[58px] leading-[0.8] text-[#3D58FF]">“</span>
               <AnimatePresence mode="wait" initial={false}>
                 {quote && (
                   <motion.div key={quoteIndex} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: reduceMotion ? 0 : 0.35 }} className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#BBC9F0]">Kutipan pilihan</p>
-                    <blockquote className="mt-3 max-w-[38ch] font-serif text-[23px] font-medium leading-[1.38] text-white sm:text-[27px]">“{quote.text}”</blockquote>
-                    <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.1em] text-[#D8E1F7]">— {quote.author}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C9D4FF]">Kutipan pilihan</p>
+                    <blockquote className="mt-3 max-w-[38ch] font-display text-[23px] font-medium leading-[1.38] text-white sm:text-[27px]">“{quote.text}”</blockquote>
+                    <p className="mt-3 text-[12px] font-medium uppercase tracking-[0.1em] text-[#E5E9F2]">— {quote.author}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -258,8 +258,8 @@ export const VisionPage: React.FC = () => {
 
           {/* Refleksi */}
           <section aria-label="Jurnal refleksi" className={`${cardCls} p-5 sm:p-7`}>
-            <h2 className="text-[20px] font-semibold tracking-tight text-[#252748]">Jurnal refleksi</h2>
-            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#555D77]">
+            <h2 className="text-[20px] font-semibold tracking-tight text-[#111827]">Jurnal refleksi</h2>
+            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">
               Catatan refleksi dari Inbox tampil di sini. Pribadi, tersimpan lokal, tidak dibagikan.
             </p>
             <form
@@ -267,18 +267,18 @@ export const VisionPage: React.FC = () => {
               onSubmit={(e) => { e.preventDefault(); if (reflection.trim()) { addCapture("refleksi", reflection.trim()); setReflection(""); } }}
             >
               <label className="sr-only" htmlFor="vision-reflection">Tulis refleksi baru</label>
-              <textarea id="vision-reflection" rows={3} value={reflection} onChange={(e) => setReflection(e.target.value)} placeholder="Hari ini aku belajar…" className={inputCls} />
+              <textarea id="vision-reflection" rows={3} value={reflection} onChange={(e) => setReflection(e.target.value)} placeholder="Catatan pembelajaran hari ini" className={inputCls} />
               <button type="submit" disabled={!reflection.trim()} className={btnPrimary}><Plus className="h-4 w-4" /> Simpan refleksi</button>
             </form>
             {reflections.length === 0 ? (
-              <p className="mt-5 border-t border-[#252748]/[0.07] pt-4 text-[14px] font-light text-[#555D77]">
-                Belum ada refleksi tercatat. Tulis satu kalimat saja, atau tangkap lewat <Link className="font-medium text-[#4653C2] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
+              <p className="mt-5 border-t border-[#111827]/[0.07] pt-4 text-[14px] font-light text-[#34364A]">
+                Belum ada daftar refleksi. Tambahkan catatan melalui <Link className="font-medium text-[#2447F9] underline" to="/inbox">Inbox</Link> dengan jenis refleksi.
               </p>
             ) : (
-              <ul className="mt-5 space-y-3 border-t border-[#252748]/[0.07] pt-5">
+              <ul className="mt-5 space-y-3 border-t border-[#111827]/[0.07] pt-5">
                 {reflections.map((c) => (
-                  <li key={c.id} className="rounded-[12px] bg-[#F1F4FC] p-4">
-                    <p className="text-[12.5px] font-light tabular-nums text-[#626781]">
+                  <li key={c.id} className="rounded-[12px] bg-[#F6F8FD] p-4">
+                    <p className="text-[12.5px] font-light tabular-nums text-[#34364A]">
                       {new Date(c.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
                     </p>
                     <p className="mt-1.5 text-[14.5px] font-light leading-relaxed text-[#30334C]">{c.text}</p>

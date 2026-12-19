@@ -63,15 +63,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
   // Quick navigation pages
   const pageResults = [
-    { type: "page" as const, id: "pg-home", title: "Halaman Utama (Overview)", category: "Navigasi", note: "Dashboard & Live Pulse Metrik", url: "/", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-vision", title: "Vision & Reflection", category: "Navigasi", note: "Lima horizon, refleksi, dan review mingguan", url: "/vision", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-resources", title: "Resources", category: "Navigasi", note: "Kategori belajar dan sumber tersimpan", url: "/resources", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-archive", title: "Archive", category: "Navigasi", note: "Riwayat selesai dan arsip yang bisa dipulihkan", url: "/archive", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-settings", title: "Settings", category: "Navigasi", note: "Preferensi, backup, dan restore data", url: "/settings", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-karir", title: "Career — Jalur & Lamaran", category: "Navigasi", note: "Jalur eksplorasi dan pipeline lamaran", url: "/karir", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-income", title: "Income Lab", category: "Navigasi", note: "Eksperimen penghasilan dan transaksi nyata", url: "/income", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-portal", title: "Discover — Kanal Peluang", category: "Navigasi", note: "Kanal karier, freelance, dan penghasilan online", url: "/discover", isExternal: false, isBookmarked: false },
-    { type: "page" as const, id: "pg-ops", title: "Active Ops & Pipeline", category: "Navigasi", note: "Status TA, Freelance & Lamaran", url: "/ops", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-home", title: "Home", category: "Navigasi", note: "Ruang Kerja Pribadi", url: "/", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-vision", title: "Vision & Reflection", category: "Navigasi", note: "Visi dan Evaluasi", url: "/vision", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-resources", title: "Resources", category: "Navigasi", note: "Tools dan Referensi Kerja", url: "/resources", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-archive", title: "Archive", category: "Navigasi", note: "Arsip dan Riwayat", url: "/archive", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-settings", title: "Settings", category: "Navigasi", note: "Pengaturan dan cadangan data", url: "/settings", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-karir", title: "Career", category: "Navigasi", note: "Pengembangan Karier", url: "/karir", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-income", title: "Income Lab", category: "Navigasi", note: "Pengembangan Pendapatan", url: "/income", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-portal", title: "Opportunities", category: "Navigasi", note: "Peluang Pilihan", url: "/discover", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-language", title: "Belajar Bahasa", category: "Navigasi", note: "Program bahasa Inggris profesional dan bahasa lain untuk eksplorasi", url: "/language", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-milestone", title: "Milestone", category: "Navigasi", note: "Program Kesiapan Kerja", url: "/milestone", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-knowledge", title: "Knowledge Corner", category: "Navigasi", note: "Pusat Pengetahuan", url: "/knowledge", isExternal: false, isBookmarked: false },
+    { type: "page" as const, id: "pg-ops", title: "Active Ops", category: "Navigasi", note: "Status tugas akhir, freelance, dan lamaran", url: "/ops", isExternal: false, isBookmarked: false },
   ].filter(
     (pg) =>
       pg.title.toLowerCase().includes(query.toLowerCase()) ||
@@ -183,7 +186,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                             {item.category}
                           </span>
                           {item.isBookmarked && (
-                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9] fill-[#6D28D9]" />
+                            <Bookmark strokeWidth={1.5} className="w-3.5 h-3.5 text-[#2447F9] fill-[#2447F9]" />
                           )}
                         </div>
                         <p className="text-xs text-[#57575F] truncate mt-1">
@@ -193,7 +196,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
                       <div className="shrink-0">
                         {isSelected && (
-                          <span className="flex items-center gap-1 text-xs text-[#6D28D9] font-semibold">
+                          <span className="flex items-center gap-1 text-xs text-[#2447F9] font-semibold">
                             Buka <ArrowRight strokeWidth={2} className="w-3.5 h-3.5" />
                           </span>
                         )}

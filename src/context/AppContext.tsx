@@ -2,8 +2,9 @@ import React, { createContext, useCallback, useContext, useEffect, useRef, useSt
 import type { User } from "@supabase/supabase-js";
 import { supabase, supabaseConfigured, SYNC_TABLE } from "../lib/supabaseClient";
 import { decideInitialSync, hashState } from "../lib/syncLogic";
-import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction, ReviewEntry, CustomQuote, UserPreferences } from "../types";
+import { AppState, TimeHorizon, SintaStatus, ApplicationStatus, JobApplication, JobPortal, CaptureKind, CaptureItem, PortalPipelineStatus, PortalVerification, ProjectItem, ProjectStatus, KnowledgeSite, IncomeExperiment, IncomeTransaction, ReviewEntry, CustomQuote, UserPreferences, DirectoryProgress, MilestoneProgress, MilestoneReview, LanguageProgress } from "../types";
 import { initialData } from "../data/defaultData";
+import { NEW_CAREER_TRACKS, NEW_PORTALS } from "../data/opportunities";
 
 const STORAGE_KEY = "ardli_career_os_v1";
 const SYNC_META_KEY = "creative-opportunity-os:sync-meta";
@@ -28,10 +29,14 @@ interface SyncMeta {
 }
 
 function normalizeState(parsed: Record<string, unknown>): AppState {
+  const parsedPortals = Array.isArray(parsed.portals) ? (parsed.portals as AppState["portals"]) : [];
+  const parsedTracks = Array.isArray(parsed.careerTracks) ? (parsed.careerTracks as AppState["careerTracks"]) : [];
   return {
     ...initialData,
     ...(parsed as Partial<AppState>),
     roadmaps: { ...initialData.roadmaps, ...((parsed.roadmaps as object) || {}) },
+    portals: [...NEW_PORTALS.filter((portal) => !parsedPortals.some((item) => item.id === portal.id)), ...parsedPortals],
+    careerTracks: [...NEW_CAREER_TRACKS.filter((track) => !parsedTracks.some((item) => item.id === track.id)), ...parsedTracks],
     activeOps: { ...initialData.activeOps, ...((parsed.activeOps as object) || {}) },
     captures: Array.isArray(parsed.captures) ? parsed.captures : [],
     projects: Array.isArray(parsed.projects) ? parsed.projects : [],
@@ -42,6 +47,10 @@ function normalizeState(parsed: Record<string, unknown>): AppState {
     customQuotes: Array.isArray(parsed.customQuotes) ? parsed.customQuotes : [],
     favoriteQuotes: Array.isArray(parsed.favoriteQuotes) ? parsed.favoriteQuotes : [],
     preferences: parsed.preferences && typeof parsed.preferences === "object" ? (parsed.preferences as UserPreferences) : {},
+    knowledgeProgress: parsed.knowledgeProgress && typeof parsed.knowledgeProgress === "object" ? parsed.knowledgeProgress : {},
+    milestoneProgress: parsed.milestoneProgress && typeof parsed.milestoneProgress === "object" ? parsed.milestoneProgress : {},
+    milestoneReviews: Array.isArray(parsed.milestoneReviews) ? parsed.milestoneReviews : [],
+    languageProgress: parsed.languageProgress && typeof parsed.languageProgress === "object" ? parsed.languageProgress : {},
   } as AppState;
 }
 
@@ -80,6 +89,11 @@ interface AppContextType {
   setBuiltinProjectStatus: (which: "academic" | "freelance", status: ProjectStatus) => void;
   addKnowledgeSite: (site: Omit<KnowledgeSite, "id" | "createdAt">) => void;
   deleteKnowledgeSite: (siteId: string) => void;
+  updateDirectoryProgress: (entryId: string, patch: Partial<DirectoryProgress>) => void;
+  updateMilestoneProgress: (milestoneId: string, patch: Partial<MilestoneProgress>) => void;
+  addMilestoneReview: (review: Omit<MilestoneReview, "id" | "createdAt">) => void;
+  updateLanguageProgress: (patch: Partial<LanguageProgress>) => void;
+  setPortalExpiry: (portalId: string, expiresAt: string | undefined) => void;
   toggleSavedCareerTrack: (trackId: string) => void;
   addIncomeExperiment: (exp: Omit<IncomeExperiment, "id" | "createdAt" | "transactions">) => void;
   updateIncomeExperiment: (id: string, patch: Partial<Omit<IncomeExperiment, "id" | "createdAt" | "transactions">>) => void;
@@ -346,7 +360,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
     if (error) return { ok: false, message: error.message };
     return data.session
-      ? { ok: true, message: "Akun dibuat dan kamu langsung masuk. Menyinkronkan data…" }
+      ? { ok: true, message: "Akun berhasil dibuat dan sesi telah dimulai. Sinkronisasi data sedang berlangsung." }
       : { ok: true, message: "Akun dibuat. Periksa emailmu untuk konfirmasi, lalu masuk di sini." };
   };
 
@@ -502,6 +516,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setState((prev) => ({ ...prev, knowledgeSites: (prev.knowledgeSites ?? []).filter((site) => site.id !== siteId) }));
   };
 
+  const updateDirectoryProgress: AppContextType["updateDirectoryProgress"] = (entryId, patch) => {
+    setState((prev) => ({
+      ...prev,
+      knowledgeProgress: {
+        ...(prev.knowledgeProgress ?? {}),
+        [entryId]: { ...(prev.knowledgeProgress?.[entryId] ?? {}), ...patch },
+      },
+    }));
+  };
+
+  const updateMilestoneProgress: AppContextType["updateMilestoneProgress"] = (milestoneId, patch) => {
+    setState((prev) => {
+      const current = prev.milestoneProgress?.[milestoneId] ?? { status: "belum" as const };
+      const next = { ...current, ...patch };
+      if (patch.status === "selesai" && current.status !== "selesai") next.completedAt = new Date().toISOString();
+      if (patch.status && patch.status !== "selesai") next.completedAt = undefined;
+      return { ...prev, milestoneProgress: { ...(prev.milestoneProgress ?? {}), [milestoneId]: next } };
+    });
+  };
+
+  const addMilestoneReview: AppContextType["addMilestoneReview"] = (review) => {
+    if (!review.month.trim()) return;
+    setState((prev) => ({
+      ...prev,
+      milestoneReviews: [
+        { ...review, id: "milestone-review-" + Date.now(), createdAt: new Date().toISOString() },
+        ...(prev.milestoneReviews ?? []),
+      ],
+    }));
+  };
+
+  const updateLanguageProgress: AppContextType["updateLanguageProgress"] = (patch) => {
+    setState((prev) => ({ ...prev, languageProgress: { ...(prev.languageProgress ?? {}), ...patch } }));
+  };
+
+  const setPortalExpiry: AppContextType["setPortalExpiry"] = (portalId, expiresAt) => {
+    setState((prev) => ({
+      ...prev,
+      portals: prev.portals.map((portal) => portal.id === portalId ? { ...portal, expiresAt } : portal),
+    }));
+  };
+
   const toggleSavedCareerTrack = (trackId: string) => {
     setState((prev) => {
       const saved = prev.savedCareerTrackIds ?? [];
@@ -595,6 +651,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...portalData,
       id: "portal-custom-" + Date.now(),
       checkCount: 0,
+      discoveredAt: portalData.discoveredAt ?? new Date().toISOString().slice(0, 10),
     };
     setState((prev) => ({
       ...prev,
@@ -878,6 +935,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setBuiltinProjectStatus,
         addKnowledgeSite,
         deleteKnowledgeSite,
+        updateDirectoryProgress,
+        updateMilestoneProgress,
+        addMilestoneReview,
+        updateLanguageProgress,
+        setPortalExpiry,
         toggleSavedCareerTrack,
         addIncomeExperiment,
         updateIncomeExperiment,

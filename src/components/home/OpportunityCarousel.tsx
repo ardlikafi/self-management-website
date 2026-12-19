@@ -87,7 +87,7 @@ const OpportunityCard: React.FC<{ portal: JobPortal; active: boolean }> = ({ por
 export const OpportunityCarousel: React.FC = () => {
   const { state } = useApp();
   const reduceMotion = useReducedMotion();
-  const saved = useMemo(() => state.portals.filter((p) => p.isBookmarked), [state.portals]);
+  const saved = useMemo(() => state.portals.filter((p) => p.isBookmarked && !(p.expiresAt && new Date(`${p.expiresAt.slice(0, 10)}T23:59:59`).getTime() < Date.now())), [state.portals]);
   const [index, setIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [maxIndex, setMaxIndex] = useState(0);

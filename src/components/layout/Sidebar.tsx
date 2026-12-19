@@ -20,6 +20,8 @@ import {
   Search,
   Upload,
   Wallet,
+  Flag,
+  Languages,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { Modal } from "../ui/Modal";
@@ -56,11 +58,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
     { to: "/projects", label: "Projects", icon: Layers },
     { to: "/income", label: "Income Lab", icon: Wallet },
     { to: "/karir", label: "Career", icon: Briefcase },
+    { to: "/milestone", label: "Milestone", icon: Flag },
     { to: "/vision", label: "Vision & Reflection", icon: Leaf },
   ];
   const subNav: NavItem[] = [
     { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
     { to: "/knowledge", label: "Knowledge Corner", icon: BookOpen },
+    { to: "/language", label: "Belajar Bahasa", icon: Languages },
     { to: "/resources", label: "Resources", icon: Library },
     { to: "/archive", label: "Archive", icon: Archive },
     { to: "/settings", label: "Settings", icon: Settings2 },
@@ -111,7 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             {isActive && !item.noActive && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-xl bg-[#5865D9] shadow-pop"
+                className="absolute inset-0 rounded-xl bg-[#2447F9] shadow-pop"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
@@ -140,12 +144,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
   return (
     <>
       {/* ===== Desktop sidebar ===== */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col overflow-y-auto bg-[#252748] text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col overflow-y-auto bg-[#111827] text-white lg:flex">
         <div className="px-5 pb-4 pt-5">
           <Link to="/" className="flex items-center gap-3" aria-label="King Ardli Room — beranda">
             <LogoMark className="h-10 w-10 shrink-0" />
             <span className="leading-tight">
-              <span className="block whitespace-nowrap font-display text-[16px] font-extrabold tracking-tight">King Ardli Room</span>
+              <span className="block whitespace-nowrap font-display text-[16px] font-bold tracking-tight">King Ardli Room</span>
               <span className="block text-[10.5px] font-medium text-lavender-300">Ruang Kerja Pribadi</span>
             </span>
           </Link>
@@ -166,7 +170,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
 
           <div className="mt-3 flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3.5 py-3">
             <span
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#8B83E8] font-display text-sm font-extrabold text-white"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#3D58FF] font-display text-sm font-bold text-white"
               aria-hidden
             >
               A
@@ -192,7 +196,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
         <Link to="/" className="flex items-center gap-2.5" aria-label="King Ardli Room — beranda">
           <LogoMark className="h-9 w-9" />
           <span className="leading-tight">
-            <span className="block whitespace-nowrap font-display text-[15px] font-extrabold">King Ardli Room</span>
+            <span className="block whitespace-nowrap font-display text-[15px] font-bold">King Ardli Room</span>
             <span className="block text-[9.5px] text-lavender-300">Ruang Kerja Pribadi</span>
           </span>
         </Link>
@@ -262,8 +266,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             { to: "/inbox", label: "Inbox", icon: Inbox, badge: captureCount },
             { to: "/projects", label: "Projects", icon: Layers, badge: 0 },
             { to: "/knowledge", label: "Knowledge Corner", icon: BookOpen, badge: 0 },
+            { to: "/language", label: "Belajar Bahasa", icon: Languages, badge: 0 },
             { to: "/income", label: "Income Lab", icon: Wallet, badge: 0 },
             { to: "/karir", label: "Career", icon: Briefcase, badge: 0 },
+            { to: "/milestone", label: "Milestone", icon: Flag, badge: 0 },
             { to: "/vision", label: "Vision & Reflection", icon: Leaf, badge: 0 },
             { to: "/resources", label: "Resources", icon: Library, badge: 0 },
             { to: "/archive", label: "Archive", icon: Archive, badge: 0 },
@@ -292,7 +298,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
             className="col-span-2 flex min-h-14 items-center gap-2.5 rounded-2xl bg-plum-900 px-4 py-3 text-left text-sm font-bold text-white"
           >
             <DatabaseBackup className="h-5 w-5 shrink-0" strokeWidth={1.9} />
-            Backup &amp; Restore
+            Cadangan dan Pemulihan
           </button>
         </nav>
       </Modal>
@@ -301,15 +307,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
       <Modal
         isOpen={backupOpen}
         onClose={() => setBackupOpen(false)}
-        title="Backup & Restore Data"
-        subtitle="Data tersimpan otomatis di browser ini. Ekspor atau impor snapshot JSON kapan saja."
+        title="Cadangan dan Pemulihan Data"
+        subtitle="Data tersimpan pada perangkat ini. Ekspor atau impor cadangan JSON tersedia pada bagian berikut."
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4 rounded-2xl bg-lavender-50 p-4">
             <div>
-              <div className="text-sm font-bold text-ink">Ekspor Snapshot JSON</div>
+              <div className="text-sm font-bold text-ink">Ekspor cadangan JSON</div>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Unduh seluruh target, portal, lamaran, dan tangkapan ide.
+                Unduh seluruh data ruang kerja dalam format JSON.
               </p>
             </div>
             <button
@@ -317,29 +323,29 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
               className="flex shrink-0 items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-strong"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={2} />
-              Download
+              Unduh
             </button>
           </div>
 
           <div className="space-y-3 rounded-2xl bg-lavender-50 p-4">
-            <div className="text-sm font-bold text-ink">Impor Snapshot JSON</div>
+            <div className="text-sm font-bold text-ink">Impor cadangan JSON</div>
             <div className="flex flex-wrap items-center gap-2">
               <label className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-lavender-200 bg-white px-3 py-2 text-xs font-semibold text-ink transition-colors hover:border-brand">
                 <Upload className="h-3.5 w-3.5 text-brand" strokeWidth={2} />
                 Pilih File .json
                 <input type="file" accept=".json" onChange={handleFileUpload} className="hidden" />
               </label>
-              <span className="text-xs text-ink-muted">atau tempel data JSON:</span>
+              <span className="text-xs text-ink-muted">atau tempel data JSON</span>
             </div>
             <textarea
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
-              placeholder="Tempel raw JSON di sini..."
+              placeholder="Tempel data JSON"
               rows={4}
               className="w-full rounded-xl border border-lavender-200 bg-white p-3 font-mono text-xs text-ink focus:border-brand focus:outline-none"
             />
             {importStatus === "error" && (
-              <p className="text-xs font-semibold text-red-600">Format JSON tidak cocok atau data korup.</p>
+              <p className="text-xs font-semibold text-red-600">Format JSON tidak sesuai atau data tidak dapat dibaca.</p>
             )}
             {importStatus === "success" && (
               <p className="text-xs font-semibold text-mint">Data berhasil dipulihkan.</p>
@@ -349,7 +355,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onOpenCommandPalette }) => {
               disabled={!importText.trim()}
               className="w-full rounded-xl bg-plum-900 py-3 text-xs font-bold text-white transition-opacity disabled:opacity-40"
             >
-              Terapkan Restore JSON
+              Impor cadangan JSON
             </button>
           </div>
 

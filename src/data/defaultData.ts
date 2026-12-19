@@ -1,4 +1,5 @@
 import { AppState } from "../types";
+import { NEW_CAREER_TRACKS, NEW_PORTALS } from "./opportunities";
 
 export const initialData: AppState = {
   roadmaps: {
@@ -198,7 +199,7 @@ export const initialData: AppState = {
     },
   },
 
-  careerTracks: [
+  careerTracks: [...NEW_CAREER_TRACKS,
     {
       id: "c1",
       title: "Internal Tools & Automation Dev",
@@ -369,7 +370,7 @@ export const initialData: AppState = {
     },
   ],
 
-  portals: [
+  portals: [...NEW_PORTALS,
     // Mainstream Indo (6)
     {
       id: "p-jobstreet",

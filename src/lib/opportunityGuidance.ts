@@ -10,10 +10,10 @@ export function getOpportunityGuidance(category: string): string {
     return "Periksa jenis tugas, syarat seleksi, cara pembayaran, dan aturan penggunaan data sebelum mendaftar.";
   }
   if (category.includes("Web3")) {
-    return "Telusuri identitas penyelenggara dan syarat pencairan. Hindari biaya pendaftaran serta tautan yang belum kamu verifikasi.";
+    return "Periksa identitas penyelenggara dan syarat pencairan. Hindari biaya pendaftaran serta tautan yang belum terverifikasi.";
   }
   if (category.includes("Komunitas")) {
     return "Cari reputasi komunitas dan aturan kegiatannya. Jangan bagikan dokumen pribadi atau membayar biaya bergabung sebelum yakin.";
   }
-  return "Baca syarat terbaru di situsnya, lalu catat satu langkah realistis yang bisa kamu lakukan minggu ini.";
+  return "Baca syarat terbaru pada situs resmi, kemudian catat satu langkah yang dapat dilakukan pada minggu ini.";
 }

@@ -130,11 +130,11 @@ export const ArchivePage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
-        eyebrow={<><Archive className="h-4 w-4" /> Archive · Riwayat yang Bisa Dibalikkan</>}
-        title={<>Selesai bukan <span className="text-[#874BEC]">hilang.</span></>}
-        desc="Proyek, capture, portal, eksperimen, dan lamaran yang sudah diarsipkan, selesai, atau ditolak berkumpul di sini. Pulihkan satu klik, hapus permanen hanya dengan konfirmasi."
+        eyebrow={<><Archive className="h-4 w-4" /> Archive · Riwayat</>}
+        title="Arsip dan Riwayat"
+        desc="Daftar proyek, catatan, peluang, eksperimen, dan lamaran yang telah diarsipkan, selesai, atau ditolak. Pemulihan tersedia untuk daftar yang mendukung, sedangkan penghapusan permanen memerlukan konfirmasi."
         stats={[
-          { n: items.length, label: "Item di arsip" },
+          { n: items.length, label: "Daftar di arsip" },
           { n: items.filter((i) => i.statusLabel === "Selesai").length, label: "Selesai" },
           { n: items.filter((i) => i.statusLabel === "Arsip").length, label: "Diarsipkan" },
         ]}
@@ -142,12 +142,12 @@ export const ArchivePage: React.FC = () => {
 
       <div className="mt-6 flex flex-col gap-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8496]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
           <label className="sr-only" htmlFor="archive-search">Cari di arsip</label>
           <input
             id="archive-search" value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari judul, jenis, atau keterangan…"
-            className="min-h-12 w-full rounded-xl border border-black/15 bg-white py-3 pl-11 pr-5 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#8A8496] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/20"
+            className="min-h-12 w-full rounded-xl border border-black/15 bg-white py-3 pl-11 pr-5 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#6B7280] focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/20"
           />
         </div>
         <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter jenis arsip">
@@ -156,7 +156,7 @@ export const ArchivePage: React.FC = () => {
             return (
               <button
                 key={f.id} role="tab" aria-selected={kind === f.id} onClick={() => setKind(f.id)}
-                className={`min-h-11 shrink-0 rounded-full px-4 text-[13.5px] font-medium tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${kind === f.id ? "bg-[#24143B] text-white" : "bg-[#F1EEF8] text-[#3B2A63] hover:bg-[#E6DFF7]"}`}
+                className={`min-h-11 shrink-0 rounded-full px-4 text-[13.5px] font-medium tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${kind === f.id ? "bg-[#111827] text-white" : "bg-[#EEF2FF] text-[#3B2A63] hover:bg-[#E5E9F2]"}`}
               >
                 {f.label} · {count}
               </button>
@@ -170,11 +170,11 @@ export const ArchivePage: React.FC = () => {
       {visible.length === 0 ? (
         <div className="mt-6">
           <EmptyState
-            title={items.length === 0 ? "Arsip masih kosong" : "Tidak ada yang cocok"}
+            title={items.length === 0 ? "Belum ada daftar arsip" : "Tidak ada daftar yang sesuai"}
             desc={
               items.length === 0
-                ? "Belum ada proyek, capture, portal, eksperimen, atau lamaran yang diarsipkan atau selesai. Begitu ada, riwayatnya tampil di sini dan bisa dipulihkan."
-                : "Coba kata pencarian atau filter jenis yang lain."
+                ? "Belum ada daftar pada bagian ini. Daftar yang diarsipkan atau selesai akan ditampilkan sebagai riwayat."
+                : "Periksa kembali kata pencarian atau filter jenis."
             }
           >
             <Link to="/projects" className={btnPrimary}>Lihat Projects</Link>
@@ -186,13 +186,13 @@ export const ArchivePage: React.FC = () => {
           {visible.map((item) => (
             <li key={item.key} className={`${cardCls} p-5`}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#F1EEF8] px-2.5 py-0.5 text-[12px] font-medium text-[#3B2A63]">{item.kindLabel}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${item.statusLabel === "Selesai" ? "bg-[#CBEFE1] text-[#0B5C43]" : item.statusLabel === "Ditolak" ? "bg-[#EDE4FD] text-[#4C1D95]" : "bg-[#EDE4FD] text-[#4C1D9E]"}`}>
+                <span className="rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-[12px] font-medium text-[#3B2A63]">{item.kindLabel}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-[12px] font-medium ${item.statusLabel === "Selesai" ? "bg-[#CBEFE1] text-[#0B5C43]" : item.statusLabel === "Ditolak" ? "bg-[#EEF2FF] text-[#2447F9]" : "bg-[#EEF2FF] text-[#2447F9]"}`}>
                   {item.statusLabel}
                 </span>
               </div>
-              <h2 className="mt-3 text-[17px] font-semibold leading-snug text-[#231637]">{item.title}</h2>
-              <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">{item.detail}</p>
+              <h2 className="mt-3 text-[17px] font-semibold leading-snug text-[#212529]">{item.title}</h2>
+              <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">{item.detail}</p>
               {confirmKey === item.key ? (
                 <div className="mt-4 rounded-[12px] bg-[#FFF1F2] p-4" role="alert">
                   <p className="text-[14px] font-light text-[#881337]">Hapus permanen “{item.title}”? Ini tidak bisa dibalikkan.</p>
@@ -212,7 +212,7 @@ export const ArchivePage: React.FC = () => {
                     <RotateCcw className="h-4 w-4" /> Pulihkan
                   </button>
                   {item.remove && (
-                    <button className={`${btnSoft} !bg-[#EDE4FD] !text-[#4C1D95] hover:!bg-[#DFD0FA]`} onClick={() => setConfirmKey(item.key)}>
+                    <button className={`${btnSoft} !bg-[#EEF2FF] !text-[#2447F9] hover:!bg-[#DCE4FF]`} onClick={() => setConfirmKey(item.key)}>
                       <Trash2 className="h-4 w-4" /> Hapus
                     </button>
                   )}

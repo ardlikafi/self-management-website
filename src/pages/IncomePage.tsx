@@ -37,28 +37,28 @@ const sums = (exp: IncomeExperiment) => {
 };
 
 const inputCls =
-  "mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-4 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#8A8496] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/20";
+  "mt-1 min-h-11 w-full rounded-xl border border-black/10 bg-white px-4 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#6B7280] focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/20";
 const pillPrimary =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#5B21B6] px-5 text-[14px] font-medium text-white transition hover:bg-[#4C1D9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#2447F9] px-5 text-[14px] font-medium text-white transition hover:bg-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] focus-visible:ring-offset-2";
 const pillSoft =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F1EEF8] px-5 text-[14px] font-medium text-[#3B2A63] transition hover:bg-[#E7E0F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] focus-visible:ring-offset-2";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#EEF2FF] px-5 text-[14px] font-medium text-[#3B2A63] transition hover:bg-[#E5E9F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] focus-visible:ring-offset-2";
 
 /* Ring tipis biru, sama seperti Projects, hanya untuk progres kerja existing. */
 const ThinRing: React.FC<{ value: number }> = ({ value }) => {
-  const r = 34;
+  const r = 35;
   const c = 2 * Math.PI * r;
   return (
     <div className="relative h-20 w-20 shrink-0" role="img" aria-label={`Progres ${value} persen`}>
       <svg viewBox="0 0 80 80" className="h-20 w-20 -rotate-90">
-        <circle cx="40" cy="40" r={r} fill="none" stroke="#E7E7EB" strokeWidth="3" />
+        <circle cx="40" cy="40" r={r} fill="none" stroke="#E7E7EB" strokeWidth="7.2" />
         <circle
-          cx="40" cy="40" r={r} fill="none" stroke="#2563EB" strokeWidth="3"
+          cx="40" cy="40" r={r} fill="none" stroke="#2447F9" strokeWidth="7.2"
           strokeLinecap="butt" strokeDasharray={c}
           strokeDashoffset={c - (Math.min(100, Math.max(0, value)) / 100) * c}
         />
       </svg>
       <span className="absolute inset-0 flex items-baseline justify-center pt-[27px] text-[17px] font-medium tabular-nums text-[#1B1426]">
-        {value}<span className="text-[11px] text-[#2563EB]">%</span>
+        {value}<span className="text-[11px] text-[#2447F9]">%</span>
       </span>
     </div>
   );
@@ -152,21 +152,19 @@ export const IncomePage: React.FC = () => {
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative overflow-hidden rounded-[18px] border border-[#1E0F38]/35 bg-[#1E0F38] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
+        className="relative overflow-hidden rounded-[18px] border border-[#111827]/35 bg-[#111827] text-white shadow-[0_1px_2px_rgba(30,15,56,.05),0_10px_28px_-14px_rgba(91,33,182,.20)]"
       >
-        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#874BEC]" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 w-[3px] bg-[#2447F9]" aria-hidden="true" />
         <div className="grid sm:grid-cols-[1.25fr_1fr]">
           <div className="p-6 sm:p-9">
-            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#C5ACF9]">
-              <FlaskConical className="h-4 w-4" /> Income Lab · Eksperimen Penghasilan
+            <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.07em] text-[#B9C6FF]">
+              <FlaskConical className="h-4 w-4" /> Income Lab · Pengembangan Pendapatan
             </p>
             <h1 className="mt-3 text-[36px] font-semibold leading-[1.02] tracking-tight [text-wrap:balance] sm:text-[50px]">
-              Bangun penghasilan, <span className="text-[#874BEC]">satu eksperimen</span>{" "}
-              <span className="font-light text-[#D8D0EC]">sekali jalan.</span>
+              Pengembangan Pendapatan
             </h1>
-            <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#E9E3F7]">
-              Uji jalur kecil, catat biaya dan hasil yang benar-benar diterima, lalu putuskan lanjut,
-              jeda, atau berhenti. Tanpa janji uang, tanpa angka karangan.
+            <p className="mt-3 max-w-[52ch] text-base font-light leading-relaxed text-[#EEF2FF]">
+              Pengujian jalur pendapatan secara terstruktur, mencakup hipotesis, alokasi waktu dan biaya, serta pencatatan hasil aktual.
             </p>
             <dl className="mt-6 grid grid-cols-3 gap-x-4 gap-y-4 border-t border-white/15 pt-4 sm:flex sm:flex-wrap">
               {[
@@ -176,7 +174,7 @@ export const IncomePage: React.FC = () => {
               ].map((s, i) => (
                 <div key={s.label} className={i ? "sm:ml-8 sm:border-l sm:border-white/15 sm:pl-8" : ""}>
                   <dd className="text-[28px] font-medium leading-none tabular-nums">{s.n}</dd>
-                  <dt className="mt-1 text-[13px] font-light text-[#CFC6E4]">{s.label}</dt>
+                  <dt className="mt-1 text-[13px] font-light text-[#DCE4FF]">{s.label}</dt>
                 </div>
               ))}
             </dl>
@@ -188,7 +186,7 @@ export const IncomePage: React.FC = () => {
               className="absolute inset-0 h-full w-full object-cover"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1E0F38] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111827] via-transparent to-transparent" />
           </div>
         </div>
       </motion.header>
@@ -196,21 +194,21 @@ export const IncomePage: React.FC = () => {
       {/* Ringkasan jujur */}
       <section className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Ringkasan transaksi tercatat">
         {[
-          { label: "Sudah diterima", value: rp(totals.masuk), note: "Hanya pemasukan yang kamu catat" },
+          { label: "Sudah diterima", value: rp(totals.masuk), note: "Berdasarkan transaksi yang tercatat" },
           { label: "Biaya tercatat", value: rp(totals.keluar), note: "Pengeluaran eksperimen" },
           { label: "Bersih tercatat", value: rp(totals.bersih), note: "Diterima dikurangi biaya" },
           { label: "Masih pending", value: rp(totals.pending), note: "Belum diterima, tidak dihitung bersih" },
         ].map((s) => (
           <div key={s.label} className="rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_1px_2px_rgba(30,15,56,.04)]">
-            <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[#7038E8]">{s.label}</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[#2447F9]">{s.label}</p>
             <p className="mt-1.5 text-[24px] font-medium leading-none tabular-nums text-[#1B1426]">{s.value}</p>
-            <p className="mt-1.5 text-[13px] font-light text-[#6D6084]">{s.note}</p>
+            <p className="mt-1.5 text-[13px] font-light text-[#34364A]">{s.note}</p>
           </div>
         ))}
       </section>
       {totals.txCount === 0 && (
-        <p className="mt-3 flex items-start gap-2 rounded-xl border border-black/[0.07] bg-white px-4 py-3 text-[13.5px] font-light leading-relaxed text-[#4A4258]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#874BEC]" aria-hidden="true" />
+        <p className="mt-3 flex items-start gap-2 rounded-xl border border-black/[0.07] bg-white px-4 py-3 text-[13.5px] font-light leading-relaxed text-[#34364A]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#2447F9]" aria-hidden="true" />
           <span>
             Belum ada transaksi yang dicatat, jadi semua ringkasan di atas memang nol.
             Catat hanya uang yang benar-benar masuk, biaya yang benar-benar keluar, dan pending secara terpisah.
@@ -224,14 +222,14 @@ export const IncomePage: React.FC = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <ThinRing value={freelance.progress} />
           <div className="min-w-0 flex-1">
-            <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#7038E8]">Kerja freelance berjalan</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#2447F9]">Kerja freelance berjalan</p>
             <h2 id="freelance-heading" className="mt-1 text-[20px] font-semibold leading-snug tracking-tight text-[#1B1426]">
               {freelance.projectName}
             </h2>
-            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4258]">
+            <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">
               {freelance.client} · tenggat {freelance.deadline}. Langkah berikutnya: {freelance.nextMilestone}
             </p>
-            <p className="mt-2 text-[13px] font-light text-[#6D6084]">
+            <p className="mt-2 text-[13px] font-light text-[#34364A]">
               Estimasi pembayaran catatan lama <span className="font-medium tabular-nums text-[#3B2A63]">{freelance.payoutEstimation}</span> —
               ini estimasi, <strong className="font-medium text-[#1B1426]">belum diterima</strong> dan tidak masuk ringkasan di atas.
               Begitu uangnya masuk, catat sebagai transaksi eksperimen freelance.
@@ -246,7 +244,7 @@ export const IncomePage: React.FC = () => {
         <h2 id="tracks-heading" className="text-[26px] font-semibold tracking-tight text-[#1B1426]">
           Jalur yang bisa diuji
         </h2>
-        <p className="mt-1 max-w-[60ch] text-[14.5px] font-light text-[#6D6084]">
+        <p className="mt-1 max-w-[60ch] text-[14.5px] font-light text-[#34364A]">
           Pilihan jalur saja, belum tentu aktif. Tekan satu jalur untuk memulai eksperimenmu sendiri,
           lalu periksa ketersediaan dan syaratnya di platform resmi.
         </p>
@@ -255,7 +253,7 @@ export const IncomePage: React.FC = () => {
             <button
               key={t}
               onClick={() => startFromTrack(t)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#F1EEF8] px-4 text-[13.5px] font-medium text-[#3B2A63] transition hover:bg-[#E7E0F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EEF2FF] px-4 text-[13.5px] font-medium text-[#3B2A63] transition hover:bg-[#E5E9F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
             >
               <Plus className="h-4 w-4" /> {t}
               <span className="tabular-nums opacity-60">{experiments.filter((e) => e.track === t).length}</span>
@@ -271,7 +269,7 @@ export const IncomePage: React.FC = () => {
             <h2 id="experiments-heading" className="text-[26px] font-semibold tracking-tight text-[#1B1426]">
               Eksperimenmu
             </h2>
-            <p className="mt-1 max-w-[56ch] text-[14.5px] font-light text-[#6D6084]">
+            <p className="mt-1 max-w-[56ch] text-[14.5px] font-light text-[#34364A]">
               Hipotesis, tahap, langkah berikutnya, dan transaksi nyata dalam satu tempat.
             </p>
           </div>
@@ -281,22 +279,22 @@ export const IncomePage: React.FC = () => {
         </div>
 
         <div className="mt-4 relative">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8496]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
           <label className="sr-only" htmlFor="income-search">Cari eksperimen</label>
           <input
             id="income-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari eksperimen, platform, atau langkah berikutnya…"
-            className="min-h-12 w-full rounded-xl border border-black/15 bg-white py-3 pl-11 pr-5 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#8A8496] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/20"
+            className="min-h-12 w-full rounded-xl border border-black/15 bg-white py-3 pl-11 pr-5 text-[15px] font-light text-[#1B1426] outline-none placeholder:text-[#6B7280] focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/20"
           />
         </div>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter tahap eksperimen">
           <button
             onClick={() => setStageFilter("semua")}
             aria-pressed={stageFilter === "semua"}
-            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${
-              stageFilter === "semua" ? "bg-[#1E0F38] text-white" : "bg-[#F1EEF8] text-[#3B2A63] hover:bg-[#E7E0F7]"
+            className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${
+              stageFilter === "semua" ? "bg-[#111827] text-white" : "bg-[#EEF2FF] text-[#3B2A63] hover:bg-[#E5E9F2]"
             }`}
           >
             Semua tahap <span className="tabular-nums opacity-70">{experiments.length}</span>
@@ -306,8 +304,8 @@ export const IncomePage: React.FC = () => {
               key={s.id}
               onClick={() => setStageFilter(s.id)}
               aria-pressed={stageFilter === s.id}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${
-                stageFilter === s.id ? "bg-[#1E0F38] text-white" : "bg-[#F1EEF8] text-[#3B2A63] hover:bg-[#E7E0F7]"
+              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${
+                stageFilter === s.id ? "bg-[#111827] text-white" : "bg-[#EEF2FF] text-[#3B2A63] hover:bg-[#E5E9F2]"
               }`}
             >
               {s.label} <span className="tabular-nums opacity-70">{experiments.filter((e) => e.stage === s.id).length}</span>
@@ -316,7 +314,7 @@ export const IncomePage: React.FC = () => {
           {trackFilter !== "semua" && (
             <button
               onClick={() => setTrackFilter("semua")}
-              className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#5B21B6] px-4 text-[13.5px] font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#2447F9] px-4 text-[13.5px] font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
             >
               Jalur: {trackFilter} · hapus filter
             </button>
@@ -372,13 +370,13 @@ export const IncomePage: React.FC = () => {
 
         {visible.length === 0 ? (
           <div className="mt-4 rounded-2xl border border-black/[0.07] bg-white p-8 text-center">
-            <Wallet className="mx-auto h-8 w-8 text-[#C5ACF9]" aria-hidden="true" />
+            <Wallet className="mx-auto h-8 w-8 text-[#B9C6FF]" aria-hidden="true" />
             <p className="mt-3 text-[17px] font-medium text-[#1B1426]">
-              {experiments.length === 0 ? "Belum ada eksperimen tercatat" : "Tidak ada eksperimen yang cocok"}
+              {experiments.length === 0 ? "Belum ada daftar eksperimen" : "Tidak ada daftar yang sesuai"}
             </p>
-            <p className="mx-auto mt-1 max-w-[48ch] text-[14px] font-light leading-relaxed text-[#6D6084]">
+            <p className="mx-auto mt-1 max-w-[48ch] text-[14px] font-light leading-relaxed text-[#34364A]">
               {experiments.length === 0
-                ? "Mulai dari satu jalur di atas, tulis hipotesis dan langkah berikutnya, lalu catat biaya serta hasil yang benar-benar kamu terima. Belum ada hasil bukan kegagalan, itu titik awal yang jujur."
+                ? "Pilih satu jalur, catat hipotesis dan langkah berikutnya, kemudian dokumentasikan biaya serta hasil aktual yang diterima."
                 : "Coba kata kunci, jalur, atau tahap lain."}
             </p>
             {experiments.length === 0 && (
@@ -398,10 +396,10 @@ export const IncomePage: React.FC = () => {
                   className="flex flex-col rounded-2xl border border-black/[0.07] bg-white p-5 shadow-[0_1px_2px_rgba(30,15,56,.04),0_8px_22px_-16px_rgba(43,39,51,.25)] sm:p-6"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#7038E8]">
+                    <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#2447F9]">
                       {exp.track}{exp.platform ? ` · ${exp.platform}` : ""}
                     </p>
-                    <span className="shrink-0 rounded-full bg-[#F1EEF8] px-2.5 py-1 text-[11.5px] font-medium text-[#3B2A63]">
+                    <span className="shrink-0 rounded-full bg-[#EEF2FF] px-2.5 py-1 text-[11.5px] font-medium text-[#3B2A63]">
                       {stageLabel(exp.stage)}
                     </span>
                   </div>
@@ -409,24 +407,24 @@ export const IncomePage: React.FC = () => {
                     {exp.title}
                   </h3>
                   {exp.hypothesis && (
-                    <p className="mt-2 text-[14px] font-light leading-relaxed text-[#4A4258]">{exp.hypothesis}</p>
+                    <p className="mt-2 text-[14px] font-light leading-relaxed text-[#34364A]">{exp.hypothesis}</p>
                   )}
                   {exp.timeBudget && (
-                    <p className="mt-1 text-[13px] font-light text-[#6D6084]">Anggaran waktu: {exp.timeBudget}</p>
+                    <p className="mt-1 text-[13px] font-light text-[#34364A]">Anggaran waktu: {exp.timeBudget}</p>
                   )}
 
                   <dl className="mt-4 grid grid-cols-3 gap-2 border-y border-black/[0.06] py-3 text-center">
                     <div>
                       <dd className="text-[15px] font-medium tabular-nums text-[#1B1426]">{rp(s.masuk)}</dd>
-                      <dt className="mt-0.5 text-[11.5px] font-light text-[#6D6084]">Diterima</dt>
+                      <dt className="mt-0.5 text-[11.5px] font-light text-[#34364A]">Diterima</dt>
                     </div>
                     <div>
                       <dd className="text-[15px] font-medium tabular-nums text-[#1B1426]">{rp(s.keluar)}</dd>
-                      <dt className="mt-0.5 text-[11.5px] font-light text-[#6D6084]">Biaya</dt>
+                      <dt className="mt-0.5 text-[11.5px] font-light text-[#34364A]">Biaya</dt>
                     </div>
                     <div>
                       <dd className="text-[15px] font-medium tabular-nums text-[#1B1426]">{rp(s.pending)}</dd>
-                      <dt className="mt-0.5 text-[11.5px] font-light text-[#6D6084]">Pending</dt>
+                      <dt className="mt-0.5 text-[11.5px] font-light text-[#34364A]">Pending</dt>
                     </div>
                   </dl>
 
@@ -439,12 +437,12 @@ export const IncomePage: React.FC = () => {
                         id={`next-${exp.id}`}
                         value={draft}
                         onChange={(e) => setNextDraft((d) => ({ ...d, [exp.id]: e.target.value }))}
-                        className="min-h-11 min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-3.5 text-[14px] font-light text-[#1B1426] outline-none focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/20"
+                        className="min-h-11 min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-3.5 text-[14px] font-light text-[#1B1426] outline-none focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/20"
                       />
                       <button
                         onClick={() => updateIncomeExperiment(exp.id, { nextAction: draft.trim() || exp.nextAction })}
                         disabled={draft.trim() === exp.nextAction}
-                        className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#F1EEF8] px-4 text-[13.5px] font-medium text-[#3B2A63] transition enabled:hover:bg-[#E7E0F7] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                        className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[#EEF2FF] px-4 text-[13.5px] font-medium text-[#3B2A63] transition enabled:hover:bg-[#E5E9F2] disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
                       >
                         Simpan
                       </button>
@@ -454,7 +452,7 @@ export const IncomePage: React.FC = () => {
                   {(exp.transactions ?? []).length > 0 && (
                     <ul className="mt-4 space-y-1.5">
                       {(exp.transactions ?? []).slice(0, 4).map((t) => (
-                        <li key={t.id} className="flex items-center gap-2 text-[13px] font-light text-[#4A4258]">
+                        <li key={t.id} className="flex items-center gap-2 text-[13px] font-light text-[#34364A]">
                           <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${
                             t.type === "pemasukan" ? "bg-[#E6F4EA] text-[#137333]"
                             : t.type === "pengeluaran" ? "bg-[#FCE8E6] text-[#A50E0E]"
@@ -467,7 +465,7 @@ export const IncomePage: React.FC = () => {
                           <button
                             onClick={() => deleteIncomeTransaction(exp.id, t.id)}
                             aria-label={`Hapus transaksi ${rp(t.amount)}`}
-                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-[#6B7280] transition hover:bg-[#FDECEC] hover:text-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -526,7 +524,7 @@ export const IncomePage: React.FC = () => {
                       id={`stage-${exp.id}`}
                       value={exp.stage}
                       onChange={(e) => updateIncomeExperiment(exp.id, { stage: e.target.value as IncomeStage })}
-                      className="min-h-11 rounded-full border border-black/10 bg-[#F1EEF8] px-4 text-[13.5px] font-medium text-[#3B2A63] outline-none focus:border-[#7038E8]"
+                      className="min-h-11 rounded-full border border-black/10 bg-[#EEF2FF] px-4 text-[13.5px] font-medium text-[#3B2A63] outline-none focus:border-[#2447F9]"
                     >
                       {STAGES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
                     </select>
@@ -540,7 +538,7 @@ export const IncomePage: React.FC = () => {
                     <button
                       onClick={() => { if (window.confirm(`Hapus eksperimen ${exp.title} beserta transaksinya?`)) deleteIncomeExperiment(exp.id); }}
                       aria-label={`Hapus eksperimen ${exp.title}`}
-                      className="ml-auto grid h-11 w-11 place-items-center rounded-full text-[#8A8496] transition hover:bg-[#FFF1EC] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                      className="ml-auto grid h-11 w-11 place-items-center rounded-full text-[#6B7280] transition hover:bg-[#FDECEC] hover:text-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -552,8 +550,8 @@ export const IncomePage: React.FC = () => {
         )}
       </section>
 
-      <p className="mt-8 text-[13.5px] font-light leading-relaxed text-[#6D6084]">
-        Peluang tersimpan dari Discover bisa kamu jadikan eksperimen di sini secara manual.
+      <p className="mt-8 text-[13.5px] font-light leading-relaxed text-[#34364A]">
+        Peluang tersimpan dari Opportunities dapat dicatat sebagai eksperimen pada halaman ini.
         Periksa syarat, wilayah, biaya, dan cara pembayaran di platform resmi sebelum mulai,
         dan jangan bayar untuk bergabung ke skema yang menjanjikan penghasilan pasti.
       </p>

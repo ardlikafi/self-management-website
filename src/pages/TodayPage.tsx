@@ -15,6 +15,7 @@ import {
   Plus,
   RotateCcw,
   Timer,
+  Languages,
   Trash2,
 } from "lucide-react";
 import { useApp } from "../context/AppContext";
@@ -134,7 +135,7 @@ const FocusTimer: React.FC<{
                 aria-controls="focus-task-options"
                 disabled={running}
                 onClick={() => setTaskPickerOpen((open) => !open)}
-                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/[0.1] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]"
+                className="flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-left text-sm font-medium text-white transition-colors hover:bg-white/[0.1] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B9C6FF]"
               >
                 <span className="min-w-0 flex-1 truncate">{activeTask?.text ?? "Pilih tugas untuk sesi ini"}</span>
                 <ChevronDown className={`h-4 w-4 shrink-0 text-white/55 transition-transform ${taskPickerOpen ? "rotate-180" : ""}`} />
@@ -168,7 +169,7 @@ const FocusTimer: React.FC<{
             <span className="mr-1 text-xs font-medium text-white/55">Durasi</span>
             {PRESETS.map((m) => (
               <button key={m} type="button" onClick={() => choosePreset(m)} aria-pressed={preset === m} disabled={running}
-                className={`min-h-9 rounded-lg border px-3.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9] ${preset === m ? "border-[#B9A2D6] bg-[#B9A2D6] text-[#24162F]" : "border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.11]"}`}>
+                className={`min-h-9 rounded-lg border px-3.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B9C6FF] ${preset === m ? "border-[#B9A2D6] bg-[#B9A2D6] text-[#24162F]" : "border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.11]"}`}>
                 {m} menit
               </button>
             ))}
@@ -185,7 +186,7 @@ const FocusTimer: React.FC<{
                 <Play className="h-4 w-4" /> {finished ? "Mulai lagi" : remaining < total ? "Lanjutkan sesi" : "Mulai fokus"}
               </button>
             )}
-            <button type="button" onClick={() => { reset(); setTaskPickerOpen(false); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/80 transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5ACF9]">
+            <button type="button" onClick={() => { reset(); setTaskPickerOpen(false); }} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm font-semibold text-white/80 transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B9C6FF]">
               <RotateCcw className="h-4 w-4" /> Reset
             </button>
           </div>
@@ -269,12 +270,13 @@ export const TodayPage: React.FC = () => {
         />
         <div className="relative p-6 sm:p-9">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-lavender-300">
-            <CalendarCheck2 className="h-4 w-4" /> Today · {todayLabel}
+            <CalendarCheck2 className="h-4 w-4" /> Today · Agenda Harian · {todayLabel}
           </p>
           <h1 className="mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-4xl">
-            Rencana minggu ini
+            Agenda dan Prioritas Harian
           </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-lavender-100/90">{week.focusStatement}</p>
+          <p className="mt-3 max-w-xl text-sm font-light leading-relaxed text-lavender-100/90">Tiga prioritas utama beserta daftar tugas yang perlu diselesaikan pada hari ini.</p>
+          {week.focusStatement && <p className="mt-2 max-w-xl text-[13px] font-light leading-relaxed text-lavender-200/80">Fokus minggu ini: {week.focusStatement}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-semibold">
             <span>{done} dari {tasks.length} tugas selesai</span>
             <span>{open.length} masih terbuka</span>
@@ -290,7 +292,7 @@ export const TodayPage: React.FC = () => {
       <div className="mt-6 grid gap-5 lg:grid-cols-5">
         <section aria-label="Langkah berikutnya" aria-live="polite" className="rounded-bento border border-[#E7E0D7] bg-[#F2EEE7] p-6 shadow-card lg:col-span-2">
           <p className="text-xs font-semibold text-[#6D6278]">
-            {oneThing ? (open.length === 1 ? "Tugas terakhir minggu ini" : "Berikutnya untuk dikerjakan") : tasks.length ? "Semua beres" : "Belum ada tugas"}
+            {oneThing ? (open.length === 1 ? "Tugas terakhir minggu ini" : "Berikutnya untuk dikerjakan") : tasks.length ? "Seluruh tugas selesai" : "Belum ada tugas"}
           </p>
           {oneThing ? (
             <>
@@ -298,12 +300,12 @@ export const TodayPage: React.FC = () => {
               <p className="mt-2 text-sm leading-relaxed text-[#6D6278]">
                 {open.length === 1
                   ? "Satu tugas lagi untuk menutup daftar prioritas minggu ini."
-                  : `${open.length} tugas masih terbuka. Mulai dari yang ini, lalu lanjutkan satu per satu.`}
+                  : `${open.length} tugas masih terbuka. Selesaikan tugas ini terlebih dahulu, kemudian lanjutkan ke tugas berikutnya.`}
               </p>
               <button
                 onClick={() => toggleChecklistItem("minggu-ini", oneThing.id)}
                 aria-label={`Tandai selesai: ${oneThing.text}`}
-                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#24162F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#382348] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#76538D] focus-visible:ring-offset-2"
+                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#24162F] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#382348] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] focus-visible:ring-offset-2"
               >
                 <Check className="h-4 w-4" strokeWidth={2.5} /> Tandai selesai
               </button>
@@ -311,18 +313,18 @@ export const TodayPage: React.FC = () => {
           ) : (
             <p className="mt-3 text-sm leading-relaxed text-[#6D6278]">
               {tasks.length
-                ? `Semua ${tasks.length} tugas minggu ini sudah selesai. Kamu bisa istirahat atau menambahkan prioritas baru.`
-                : "Belum ada tugas di daftar minggu ini. Tambahkan hal yang ingin kamu kerjakan, lalu mulai dari sana."}
+                ? `Seluruh ${tasks.length} tugas minggu ini telah selesai. Prioritas baru dapat ditambahkan pada daftar di bawah.`
+                : "Belum ada daftar pada bagian ini. Tambahkan daftar pertama untuk memulai."}
             </p>
           )}
         </section>
 
         <section aria-label="Tiga prioritas teratas" className="rounded-bento border border-border-hairline bg-page p-6 shadow-card lg:col-span-3">
           <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-            <Flag className="h-5 w-5 text-coral-strong" /> Top 3 prioritas
+            <Flag className="h-5 w-5 text-coral-strong" /> Tiga prioritas utama
           </h2>
           {top3.length === 0 ? (
-            <p className="mt-3 text-sm text-ink-muted">Belum ada prioritas terbuka.</p>
+            <p className="mt-3 text-sm text-ink-muted">Belum ada daftar prioritas yang terbuka.</p>
           ) : (
             <ol className="mt-4 space-y-3">
               {top3.map((t, i) => (
@@ -333,7 +335,7 @@ export const TodayPage: React.FC = () => {
                   transition={{ delay: reduceMotion ? 0 : i * 0.07 }}
                   className="flex items-start gap-3 rounded-2xl bg-lavender-50 px-4 py-3"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-extrabold text-white">{i + 1}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white">{i + 1}</span>
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold leading-snug text-ink">{t.text}</span>
                     <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${PRIORITY_META[t.priority ?? "p1"].chip}`}>
@@ -348,6 +350,21 @@ export const TodayPage: React.FC = () => {
       </div>
 
       <FocusTimer tasks={open} onCompleteTask={(id) => toggleChecklistItem("minggu-ini", id)} />
+
+      <section aria-label="Latihan bahasa hari ini" className="mt-6 flex flex-wrap items-center gap-4 rounded-bento border border-border-hairline bg-page p-5 shadow-card sm:p-6">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#EEF2FF] text-[#2447F9]" aria-hidden="true">
+          <Languages className="h-5 w-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-display text-lg font-bold text-ink">Latihan bahasa hari ini</h2>
+          <p className="mt-0.5 text-sm font-light leading-relaxed text-ink-muted">
+            {(state.languageProgress?.minutesByDate?.[new Date().toISOString().slice(0, 10)] ?? 0)} dari 20 menit latihan bahasa Inggris telah tercatat hari ini.
+          </p>
+        </div>
+        <Link to="/language" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#EEF2FF] px-5 text-[13.5px] font-medium text-[#3B2A63] transition hover:bg-[#E5E9F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]">
+          Buka Belajar Bahasa <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
 
       {/* Add task */}
       <form

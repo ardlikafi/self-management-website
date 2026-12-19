@@ -4,11 +4,11 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f5f7fc;
-  --plum-900: #252748;
-  --brand: #5865d9;
-  --coral: #8b83e8;
-  --ink: #23243b;
+  --canvas: #F6F8FD;
+  --plum-900: #111827;
+  --brand: #2447F9;
+  --coral: #F27474;
+  --ink: #212529;
 }
 
 html { scroll-behavior: smooth; overflow-x: clip; }
@@ -16,32 +16,32 @@ html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   background-color: var(--canvas);
   color: var(--ink);
-  font-family: Inter, "Inter Tight", system-ui, -apple-system, sans-serif;
+  font-family: Poppins, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(76, 121, 222, 0.18);
-  color: #354d9c;
+  background: rgba(36, 71, 249, 0.16);
+  color: #2447F9;
 }
 
 :focus-visible {
-  outline: 3px solid rgba(76, 121, 222, 0.55);
+  outline: 3px solid rgba(36, 71, 249, 0.55);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #b7c5f2; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #5865d9; }
+::-webkit-scrollbar-thumb { background: #C9D4FF; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2447F9; }
 
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 .bg-dot-grid {
   background-size: 26px 26px;
-  background-image: radial-gradient(rgba(76, 121, 222, 0.11) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(36, 71, 249, 0.11) 1.2px, transparent 1.2px);
 }
 
 /* Legacy helpers still used by the other existing pages */
@@ -64,3 +64,9 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+h1, h2, h3, h4 { font-family: Poppins, system-ui, sans-serif; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 600; }
+button, input, select, textarea { font-family: Poppins, system-ui, sans-serif; }

@@ -129,15 +129,14 @@ export const HomePage: React.FC = () => {
         <section className="relative mt-5 grid items-center gap-5 xl:mt-5 xl:grid-cols-[minmax(0,1.05fr)_minmax(340px,0.95fr)] xl:gap-7">
           <div className="relative z-10 min-w-0">
             <motion.div {...fadeUp(0.05)}>
-              <h1 className="max-w-[620px] font-serif text-[38px] font-normal leading-[1.02] tracking-[-0.035em] text-plum-900 sm:text-[46px] xl:text-[54px]">
-                Hari ini,
-                <span className="block text-[#76538D]">mulai dari mana?</span>
+              <h1 className="max-w-[620px] font-display text-[38px] font-normal leading-[1.02] tracking-[-0.035em] text-plum-900 sm:text-[46px] xl:text-[54px]">
+                Ruang Kerja
+                <span className="block text-[#2447F9]">Pribadi</span>
               </h1>
             </motion.div>
 
             <motion.p {...fadeUp(0.12)} className="mt-4 max-w-[520px] text-[15px] leading-[1.65] text-ink-muted sm:text-[16px]">
-              Aku bantu merapikan prioritas, mencatat ide, dan menyiapkan langkah berikutnya—agar
-              urusan kerja dan rencana pribadimu tidak menumpuk di kepala.
+              Ringkasan prioritas, peluang, dan agenda hari ini dalam satu tampilan terpadu.
             </motion.p>
 
             <motion.div {...fadeUp(0.2)} className="mt-4 max-w-[500px]">
@@ -194,7 +193,7 @@ export const HomePage: React.FC = () => {
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-lavender-200/70 pt-5 text-[12px] font-semibold text-ink-light">
           <span>King Ardli Room · Ardli Kafi</span>
-          <span>Data tersinkron di akunmu. Kamu juga bisa mengekspor salinan dari menu Arsip &amp; Cadangan.</span>
+          <span>Data tersinkron pada akun yang terdaftar. Salinan data dapat diekspor melalui menu Settings.</span>
         </footer>
       </div>
     </motion.div>

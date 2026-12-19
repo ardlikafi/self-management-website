@@ -55,7 +55,7 @@ export const quotes: Quote[] = [
     author: "Pengingat pribadi",
   },
   {
-    text: "Mulai dari yang bisa kamu lakukan dengan waktu dan tenaga yang ada.",
+    text: "Mulai dari hal yang dapat dilakukan dengan waktu dan tenaga yang tersedia.",
     author: "Pengingat pribadi",
   },
   {
@@ -63,11 +63,11 @@ export const quotes: Quote[] = [
     author: "Pengingat pribadi",
   },
   {
-    text: "Peluang lebih mudah dinilai saat kamu tahu apa yang sedang dicari.",
+    text: "Peluang lebih mudah dinilai ketika kebutuhan dan kriteria telah ditentukan.",
     author: "Pengingat pribadi",
   },
   {
-    text: "Kamu tidak harus punya seluruh peta untuk mengambil langkah berikutnya.",
+    text: "Seluruh rencana tidak harus selesai untuk menentukan langkah berikutnya.",
     author: "Pengingat pribadi",
   },
   {

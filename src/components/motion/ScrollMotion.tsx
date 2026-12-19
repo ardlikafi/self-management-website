@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform, HTMLMotionProps } from "framer-motion";
 
 /**
- * 1. Top Scroll Progress Indicator Bar (2px #6D28D9)
+ * 1. Top Scroll Progress Indicator Bar (2px #2447F9)
  */
 export const ScrollProgressBar: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -14,7 +14,7 @@ export const ScrollProgressBar: React.FC = () => {
 
   return (
     <motion.div
-      className="fixed top-[72px] inset-x-0 h-[2.5px] bg-[#6D28D9] origin-left z-50 pointer-events-none"
+      className="fixed top-[72px] inset-x-0 h-[2.5px] bg-[#2447F9] origin-left z-50 pointer-events-none"
       style={{ scaleX }}
     />
   );

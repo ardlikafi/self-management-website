@@ -98,12 +98,12 @@ export const PortalPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-sans font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
+            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#2447F9] font-sans font-semibold mb-3">
+              <span className="w-1.5 h-1.5 bg-[#2447F9] rotate-45" />
               <span>Direktori Terverifikasi</span>
             </div>
             <TextReveal as="h1">
-              <h1 className="font-serif font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
+              <h1 className="font-display font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
                 Direktori Portal Pencari Kerja
               </h1>
             </TextReveal>
@@ -151,7 +151,7 @@ export const PortalPage: React.FC = () => {
                   onClick={() => setIsAddModalOpen(true)}
                   className="px-4 py-2 rounded-[4px] bg-[#111111] text-white font-sans text-xs font-semibold hover:bg-neutral-800 transition-colors shadow-xs flex items-center gap-1.5"
                 >
-                  <Plus strokeWidth={2} className="w-3.5 h-3.5 text-[#6D28D9]" />
+                  <Plus strokeWidth={2} className="w-3.5 h-3.5 text-[#2447F9]" />
                   <span>+ Tambah Portal</span>
                 </button>
               </div>
@@ -179,7 +179,7 @@ export const PortalPage: React.FC = () => {
                           <Star
                             strokeWidth={1.5}
                             className={`w-4 h-4 ${
-                              portal.isBookmarked ? "text-[#6D28D9] fill-[#6D28D9]" : ""
+                              portal.isBookmarked ? "text-[#2447F9] fill-[#2447F9]" : ""
                             }`}
                           />
                         </button>
@@ -189,10 +189,10 @@ export const PortalPage: React.FC = () => {
                             href={portal.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-sans font-semibold text-base text-[#111111] hover:text-[#6D28D9] transition-colors inline-flex items-center gap-1.5"
+                            className="font-sans font-semibold text-base text-[#111111] hover:text-[#2447F9] transition-colors inline-flex items-center gap-1.5"
                           >
                             <span>{portal.name}</span>
-                            <ExternalLink strokeWidth={1.5} className="w-3.5 h-3.5 text-[#82828C] group-hover:text-[#6D28D9]" />
+                            <ExternalLink strokeWidth={1.5} className="w-3.5 h-3.5 text-[#82828C] group-hover:text-[#2447F9]" />
                           </a>
                           <div className="mt-1 flex flex-wrap gap-2 text-xs text-[#57575F]">
                             <span className="font-medium text-[#111111]">{portal.category}</span>
@@ -231,7 +231,7 @@ export const PortalPage: React.FC = () => {
                           onClick={() => markPortalChecked(portal.id)}
                           className="px-3.5 py-1.5 rounded-[4px] bg-white border border-[#DFDCD5] text-xs font-semibold text-[#111111] hover:border-[#111111] hover:bg-[#F5F3EF] transition-all flex items-center gap-1.5 shadow-xs"
                         >
-                          <CheckCircle strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
+                          <CheckCircle strokeWidth={1.5} className="w-3.5 h-3.5 text-[#2447F9]" />
                           <span>Dicek</span>
                         </button>
                       </div>

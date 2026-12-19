@@ -336,17 +336,17 @@ export const InboxPage: React.FC = () => {
           </p>
           <h1 className="mt-2 font-display text-3xl font-bold leading-tight tracking-[-0.025em] sm:text-[40px]">
             {activeCount > 0
-              ? `${activeCount} catatan menunggu`
+              ? "Kotak Masuk"
               : captures.length > 0
-                ? "Semua catatan sudah ditangani"
-                : "Apa yang perlu dicatat?"}
+                ? "Kotak Masuk"
+                : "Kotak Masuk"}
           </h1>
           <p className="mt-2.5 max-w-xl text-[14.5px] leading-relaxed text-lavender-100/85">
             {activeCount > 0
-              ? "Pilih catatan untuk dijadikan tugas, tandai selesai, atau arsipkan."
+              ? "Pencatatan ide, tugas, dan peluang untuk ditindaklanjuti secara sistematis."
               : captures.length > 0
-                ? "Tambahkan catatan baru di sini saat ada hal yang ingin kamu simpan."
-                : "Tulis tugas, ide, atau peluang yang ingin kamu ingat. Pilah saat kamu siap."}
+                ? "Pencatatan ide, tugas, dan peluang untuk ditindaklanjuti secara sistematis."
+                : "Pencatatan ide, tugas, dan peluang untuk ditindaklanjuti secara sistematis."}
           </p>
           {captures.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2 text-[12.5px] font-semibold">
@@ -362,8 +362,8 @@ export const InboxPage: React.FC = () => {
         className="mt-6 rounded-[1.4rem] bg-white p-4 ring-1 ring-border-hairline shadow-card sm:p-5"
         aria-label="Catatan baru"
       >
-        <label htmlFor="inbox-capture" className="font-display text-[17px] font-extrabold text-ink">
-          Apa yang sedang ada di pikiranmu?
+        <label htmlFor="inbox-capture" className="font-display text-[17px] font-bold text-ink">
+          Catatan baru
         </label>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <textarea
@@ -515,25 +515,25 @@ export const InboxPage: React.FC = () => {
         <div className="mt-4 rounded-[1.6rem] border border-border-hairline bg-white px-6 py-12 text-center shadow-card">
           <h2 className="font-display text-lg font-bold text-ink sm:text-xl">
             {captures.length === 0
-              ? "Belum ada catatan"
+              ? "Belum ada daftar catatan"
               : query.trim() || kindFilter !== "semua"
-                ? "Tidak ada yang cocok"
+                ? "Tidak ada daftar yang sesuai"
                 : statusFilter === "aktif"
-                  ? "Tidak ada catatan yang perlu dipilah"
+                  ? "Tidak ada daftar yang perlu ditindaklanjuti"
                   : statusFilter === "selesai"
-                    ? "Belum ada catatan selesai"
+                    ? "Belum ada daftar catatan selesai"
                     : statusFilter === "arsip"
-                      ? "Belum ada catatan di arsip"
-                      : "Belum ada catatan"}
+                      ? "Belum ada daftar catatan di arsip"
+                      : "Belum ada daftar catatan"}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
             {captures.length === 0
-              ? "Tulis tugas, ide, atau peluang di kotak atas. Setelah tersimpan, kamu bisa memilih apa yang perlu dilakukan."
+              ? "Belum ada daftar pada bagian ini. Tambahkan daftar pertama untuk memulai."
               : query.trim() || kindFilter !== "semua"
                 ? "Coba kata kunci lain atau hapus pencarian dan filter jenis."
                 : statusFilter === "aktif"
                   ? "Semua catatan sudah ditangani. Buka tab Selesai atau Arsip untuk melihatnya."
-                  : "Belum ada catatan di bagian ini."}
+                  : "Belum ada daftar catatan di bagian ini."}
           </p>
           {captures.length > 0 && (
             <button

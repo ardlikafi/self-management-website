@@ -34,6 +34,11 @@ export interface CareerTrack {
   entryTactics: string[];
   warningRedFlags?: string;
   urgencyLevel: "High" | "Medium" | "Strategic";
+  discoveredAt?: string;
+  expiresAt?: string;
+  kind?: "portal" | "program" | "lowongan";
+  url?: string;
+  verification?: PortalVerification;
 }
 
 export type PortalCategory =
@@ -61,6 +66,9 @@ export interface JobPortal {
   verification?: PortalVerification;
   verifiedAt?: string; // ISO string, set only when the user marks a check
   personalNote?: string;
+  discoveredAt?: string;
+  expiresAt?: string;
+  kind?: "portal" | "program" | "lowongan";
 }
 
 export type PortalPipelineStatus = "dievaluasi" | "aktif" | "arsip";
@@ -77,6 +85,8 @@ export interface JobApplication {
   status: ApplicationStatus;
   notes: string;
   rateOrSalary?: string;
+  discoveredAt?: string;
+  expiresAt?: string;
 }
 
 export type SintaStatus = "Hunting Jurnal" | "Formatting" | "Submitted" | "Under Review" | "LoA / Accepted";
@@ -143,16 +153,73 @@ export interface ProjectItem {
   createdAt: string;
 }
 
-export type KnowledgeCategory = "uiux" | "components" | "coding" | "umum" | "psikologi" | "sains" | "diri" | "unik";
+export type KnowledgeCategory =
+  | "psikologi" | "sains" | "sejarah" | "teknologi" | "desain" | "bisnis" | "diri" | "unik"
+  | "uiux" | "components" | "coding" | "umum";
+export type ResourceCategory =
+  | "tools-desain" | "coding-belajar" | "seo-konten" | "data-peta" | "microstock" | "komunitas";
+export type DirectorySection = "knowledge" | "resources";
+export type DirectoryLevel = "Pemula" | "Menengah" | "Lanjutan" | "Semua";
+export type DirectoryCost = "Gratis" | "Freemium" | "Berbayar";
 
 export interface KnowledgeSite {
   id: string;
   name: string;
   url: string;
-  category: KnowledgeCategory;
+  category: KnowledgeCategory | ResourceCategory;
   description: string;
   access: "gratis" | "sebagian-berbayar";
   createdAt: string;
+  section?: DirectorySection;
+  level?: DirectoryLevel;
+  cost?: DirectoryCost;
+  minutes?: number;
+  language?: string;
+}
+
+export interface DirectoryProgress {
+  saved?: boolean;
+  exploredAt?: string;
+  note?: string;
+}
+
+export type ReadinessArea = "portofolio" | "skill" | "pengalaman" | "inggris" | "lamaran" | "kebiasaan";
+export type MilestoneStatus = "belum" | "berjalan" | "selesai";
+
+export interface MilestoneProgress {
+  status: MilestoneStatus;
+  evidenceUrl?: string;
+  note?: string;
+  completedAt?: string;
+}
+
+export interface MilestoneReview {
+  id: string;
+  month: string;
+  done: string;
+  late: string;
+  focus: string;
+  createdAt: string;
+}
+
+export interface LanguageProgress {
+  englishInitialLevel?: string;
+  englishTarget6Months?: string;
+  englishTarget12Months?: string;
+  minutesByDate?: Record<string, number>;
+  dailySkillsByDate?: Record<string, string[]>;
+  vocabularyMastered?: number;
+  completedThemes?: string[];
+  recordingUrl?: string;
+  selectedLanguages?: string[];
+  note?: string;
+  knownVocabIds?: string[];
+  quizBestScore?: number;
+  quizAnswered?: number;
+  readingDoneIds?: string[];
+  listeningDoneIds?: string[];
+  speakingDoneIds?: string[];
+  writingDrafts?: Record<string, string>;
 }
 
 export type IncomeTrack = "Affiliate" | "Microstock" | "Freelance" | "Survei & Riset Pengguna" | "User Testing" | "Microtask" | "Produk Digital" | "Lainnya";
@@ -224,5 +291,9 @@ export interface AppState {
   customQuotes?: CustomQuote[];
   favoriteQuotes?: string[]; // teks kutipan yang difavoritkan
   preferences?: UserPreferences;
+  knowledgeProgress?: Record<string, DirectoryProgress>;
+  milestoneProgress?: Record<string, MilestoneProgress>;
+  milestoneReviews?: MilestoneReview[];
+  languageProgress?: LanguageProgress;
   lastBackupDate?: string;
 }

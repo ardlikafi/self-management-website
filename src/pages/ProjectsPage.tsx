@@ -21,11 +21,11 @@ import type { ProjectArtwork, ProjectItem, ProjectStatus, SintaStatus } from "..
 
 const STATUS_META: Record<ProjectStatus, { label: string; chip: string }> = {
   ide: { label: "Ide", chip: "bg-lavender-100 text-plum-900" },
-  direncanakan: { label: "Direncanakan", chip: "bg-[#EDE4FD] text-[#5B21B6]" },
+  direncanakan: { label: "Direncanakan", chip: "bg-[#EEF2FF] text-[#2447F9]" },
   berjalan: { label: "Berjalan", chip: "bg-[#D7F2E6] text-[#0B6B4F]" },
-  ditunda: { label: "Ditunda", chip: "bg-[#EDE4FD] text-[#4C1D95]" },
-  selesai: { label: "Selesai", chip: "bg-[#24143B] text-white" },
-  arsip: { label: "Arsip", chip: "bg-[#ECEAF1] text-[#4B4459]" },
+  ditunda: { label: "Ditunda", chip: "bg-[#EEF2FF] text-[#2447F9]" },
+  selesai: { label: "Selesai", chip: "bg-[#111827] text-white" },
+  arsip: { label: "Arsip", chip: "bg-[#ECEAF1] text-[#34364A]" },
 };
 
 const FILTERS: { id: ProjectStatus | "semua"; label: string }[] = [
@@ -56,13 +56,13 @@ const KANBAN_ORDER: ProjectStatus[] = ["ide", "direncanakan", "berjalan", "ditun
 export const deadlineInfo = (iso?: string): { label: string; tone: string } | null => {
   if (!iso) return null;
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-  if (!m) return { label: `Tenggat ${iso}`, tone: "bg-[#EDE4FD] text-[#5B21B6]" };
+  if (!m) return { label: `Tenggat ${iso}`, tone: "bg-[#EEF2FF] text-[#2447F9]" };
   const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const diff = Math.round((target.getTime() - today.getTime()) / 86400000);
   const dateLabel = target.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-  if (diff < 0) return { label: `Terlambat ${Math.abs(diff)} hari · ${dateLabel}`, tone: "bg-[#EDE4FD] text-[#4C1D95]" };
+  if (diff < 0) return { label: `Terlambat ${Math.abs(diff)} hari · ${dateLabel}`, tone: "bg-[#EEF2FF] text-[#2447F9]" };
   if (diff === 0) return { label: `Tenggat hari ini · ${dateLabel}`, tone: "bg-lavender-100 text-plum-900" };
   if (diff === 1) return { label: `Besok · ${dateLabel}`, tone: "bg-lavender-100 text-plum-900" };
   return { label: `${diff} hari lagi · ${dateLabel}`, tone: "bg-[#D7F2E6] text-[#0B6B4F]" };
@@ -88,19 +88,19 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
   const common = `relative w-full overflow-hidden ${h}`;
   if (kind === "architecture") {
     return (
-      <div className={`${common} bg-[#24143B]`} aria-hidden="true">
+      <div className={`${common} bg-[#111827]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <defs><linearGradient id="arch-g" x1="0" x2="1"><stop offset="0" stopColor="#7038E8" /><stop offset="1" stopColor="#A87FEE" /></linearGradient></defs>
+          <defs><linearGradient id="arch-g" x1="0" x2="1"><stop offset="0" stopColor="#2447F9" /><stop offset="1" stopColor="#7E93FF" /></linearGradient></defs>
           {["DOKUMEN", "PARSER", "MODEL", "OUTPUT"].map((t, i) => (
             <g key={t}>
-              <rect x={40 + i * 88} y="42" width="62" height="52" rx="10" fill={i === 2 ? "#7038E8" : "none"} stroke={i === 3 ? "#5FC9A7" : "#A87FEE"} strokeWidth="2" />
-              <text x={71 + i * 88} y="112" textAnchor="middle" fill="#C5AAFA" fontSize="10" fontWeight="700" letterSpacing="1.5">{t}</text>
+              <rect x={40 + i * 88} y="42" width="62" height="52" rx="10" fill={i === 2 ? "#2447F9" : "none"} stroke={i === 3 ? "#5FC9A7" : "#7E93FF"} strokeWidth="2" />
+              <text x={71 + i * 88} y="112" textAnchor="middle" fill="#B9C6FF" fontSize="10" fontWeight="700" letterSpacing="1.5">{t}</text>
               {i < 3 && <line x1={104 + i * 88} y1="68" x2={126 + i * 88} y2="68" stroke="url(#arch-g)" strokeWidth="2.5" strokeDasharray="4 4" />}
             </g>
           ))}
-          <path d="M58 58h26M58 68h26M58 78h16" stroke="#C5AAFA" strokeWidth="3" strokeLinecap="round" />
-          <path d="M146 56l10 12-10 12M168 56l-10 12 10 12" stroke="#C5ACF9" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <circle cx="247" cy="56" r="5" fill="#fff" /><circle cx="233" cy="76" r="5" fill="#C5ACF9" /><circle cx="261" cy="76" r="5" fill="#5FC9A7" />
+          <path d="M58 58h26M58 68h26M58 78h16" stroke="#B9C6FF" strokeWidth="3" strokeLinecap="round" />
+          <path d="M146 56l10 12-10 12M168 56l-10 12 10 12" stroke="#B9C6FF" strokeWidth="3" fill="none" strokeLinecap="round" />
+          <circle cx="247" cy="56" r="5" fill="#fff" /><circle cx="233" cy="76" r="5" fill="#B9C6FF" /><circle cx="261" cy="76" r="5" fill="#5FC9A7" />
           <path d="M247 56L233 76M247 56l14 20M233 76h28" stroke="#fff" strokeWidth="1.6" opacity=".7" />
           <ellipse cx="335" cy="56" rx="17" ry="6" fill="none" stroke="#5FC9A7" strokeWidth="2.5" />
           <path d="M318 56v24c0 3.3 7.6 6 17 6s17-2.7 17-6V56" fill="none" stroke="#5FC9A7" strokeWidth="2.5" />
@@ -113,28 +113,28 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
       <div className={`${common} bg-[#EFEAFB]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
           <rect x="70" y="18" width="260" height="118" rx="12" fill="#fff" stroke="#DCCBF2" strokeWidth="2" />
-          <path d="M70 30a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v14H70z" fill="#24143B" />
-          <circle cx="88" cy="31" r="4" fill="#A87FEE" /><circle cx="102" cy="31" r="4" fill="#C5ACF9" /><circle cx="116" cy="31" r="4" fill="#5FC9A7" />
-          <rect x="88" y="58" width="96" height="12" rx="6" fill="#24143B" />
-          <rect x="88" y="78" width="70" height="8" rx="4" fill="#C5AAFA" />
-          <rect x="88" y="98" width="58" height="20" rx="10" fill="#7038E8" />
-          <circle cx="252" cy="82" r="17" fill="#A87FEE" opacity=".85" />
-          <rect x="284" y="58" width="30" height="48" rx="8" fill="#24143B" />
-          <rect x="88" y="126" width="224" height="4" rx="2" fill="#EDE4FD" />
+          <path d="M70 30a12 12 0 0 1 12-12h236a12 12 0 0 1 12 12v14H70z" fill="#111827" />
+          <circle cx="88" cy="31" r="4" fill="#7E93FF" /><circle cx="102" cy="31" r="4" fill="#B9C6FF" /><circle cx="116" cy="31" r="4" fill="#5FC9A7" />
+          <rect x="88" y="58" width="96" height="12" rx="6" fill="#111827" />
+          <rect x="88" y="78" width="70" height="8" rx="4" fill="#B9C6FF" />
+          <rect x="88" y="98" width="58" height="20" rx="10" fill="#2447F9" />
+          <circle cx="252" cy="82" r="17" fill="#7E93FF" opacity=".85" />
+          <rect x="284" y="58" width="30" height="48" rx="8" fill="#111827" />
+          <rect x="88" y="126" width="224" height="4" rx="2" fill="#EEF2FF" />
         </svg>
       </div>
     );
   }
   if (kind === "launch") {
     return (
-      <div className={`${common} bg-[#24143B]`} aria-hidden="true">
+      <div className={`${common} bg-[#111827]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <circle cx="330" cy="34" r="26" fill="#A87FEE" opacity=".9" />
-          <circle cx="60" cy="30" r="2.5" fill="#fff" /><circle cx="120" cy="52" r="2" fill="#C5AAFA" /><circle cx="210" cy="26" r="2.5" fill="#fff" /><circle cx="290" cy="96" r="2" fill="#C5AAFA" />
-          <path d="M258 34c14 22 14 58-4 88l-34-10c-4-34 10-64 38-78z" fill="#F7F7FB" />
-          <circle cx="242" cy="66" r="12" fill="#24143B" /><circle cx="242" cy="66" r="7" fill="#5FC9A7" />
-          <path d="M220 112l-34 22 10-38zM254 122l-8 34-16-30z" fill="#A87FEE" />
-          <path d="M40 128h150" stroke="#7038E8" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="330" cy="34" r="26" fill="#7E93FF" opacity=".9" />
+          <circle cx="60" cy="30" r="2.5" fill="#fff" /><circle cx="120" cy="52" r="2" fill="#B9C6FF" /><circle cx="210" cy="26" r="2.5" fill="#fff" /><circle cx="290" cy="96" r="2" fill="#B9C6FF" />
+          <path d="M258 34c14 22 14 58-4 88l-34-10c-4-34 10-64 38-78z" fill="#F6F8FD" />
+          <circle cx="242" cy="66" r="12" fill="#111827" /><circle cx="242" cy="66" r="7" fill="#5FC9A7" />
+          <path d="M220 112l-34 22 10-38zM254 122l-8 34-16-30z" fill="#7E93FF" />
+          <path d="M40 128h150" stroke="#2447F9" strokeWidth="4" strokeLinecap="round" />
           <path d="M70 128v-22h34l-8 8 8 8H70" fill="#5FC9A7" />
         </svg>
       </div>
@@ -142,11 +142,11 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
   }
   if (kind === "income") {
     return (
-      <div className={`${common} bg-[#24143B]`} aria-hidden="true">
+      <div className={`${common} bg-[#111827]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          {[34, 56, 44, 78, 98].map((v, i) => <rect key={i} x={70 + i * 48} y={124 - v} width="30" height={v} rx="5" fill={i === 4 ? "#A87FEE" : "#7038E8"} opacity={0.55 + i * 0.11} />)}
+          {[34, 56, 44, 78, 98].map((v, i) => <rect key={i} x={70 + i * 48} y={124 - v} width="30" height={v} rx="5" fill={i === 4 ? "#7E93FF" : "#2447F9"} opacity={0.55 + i * 0.11} />)}
           <path d="M70 96l52-24 46 14 54-38 58-24" fill="none" stroke="#5FC9A7" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="322" cy="38" r="19" fill="#C5ACF9" /><text x="322" y="44" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7C2D12">Rp</text>
+          <circle cx="322" cy="38" r="19" fill="#B9C6FF" /><text x="322" y="44" textAnchor="middle" fontSize="15" fontWeight="800" fill="#7C2D12">Rp</text>
         </svg>
       </div>
     );
@@ -155,23 +155,23 @@ const ProjectVisual: React.FC<{ kind: VisualKind; compact?: boolean }> = ({ kind
     return (
       <div className={`${common} bg-[#EFEAFB]`} aria-hidden="true">
         <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-          <path d="M200 44c-26-14-58-16-88-6v72c30-10 62-8 88 6 26-14 58-16 88-6V38c-30-10-62-8-88 6z" fill="#fff" stroke="#7038E8" strokeWidth="3" />
-          <path d="M200 44v72" stroke="#7038E8" strokeWidth="3" />
-          <path d="M128 58h52M128 74h52M128 90h34M220 58h52M220 74h52M220 90h34" stroke="#C5AAFA" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="322" cy="36" r="15" fill="#A87FEE" /><path d="M322 58v14M306 92h32" stroke="#24143B" strokeWidth="4" strokeLinecap="round" />
+          <path d="M200 44c-26-14-58-16-88-6v72c30-10 62-8 88 6 26-14 58-16 88-6V38c-30-10-62-8-88 6z" fill="#fff" stroke="#2447F9" strokeWidth="3" />
+          <path d="M200 44v72" stroke="#2447F9" strokeWidth="3" />
+          <path d="M128 58h52M128 74h52M128 90h34M220 58h52M220 74h52M220 90h34" stroke="#B9C6FF" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="322" cy="36" r="15" fill="#7E93FF" /><path d="M322 58v14M306 92h32" stroke="#111827" strokeWidth="4" strokeLinecap="round" />
         </svg>
       </div>
     );
   }
   return (
-    <div className={`${common} bg-[#24143B]`} aria-hidden="true">
+    <div className={`${common} bg-[#111827]`} aria-hidden="true">
       <svg viewBox="0 0 400 144" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <rect x="86" y="26" width="150" height="96" rx="10" fill="#F7F7FB" />
-        <path d="M98 104l38-42 30 26 24-20 34 36z" fill="#7038E8" />
-        <circle cx="128" cy="52" r="12" fill="#A87FEE" />
-        <circle cx="292" cy="62" r="34" fill="none" stroke="#C5AAFA" strokeWidth="10" strokeDasharray="20 14" />
-        <circle cx="270" cy="50" r="8" fill="#A87FEE" /><circle cx="306" cy="44" r="8" fill="#5FC9A7" /><circle cx="314" cy="78" r="8" fill="#C5ACF9" /><circle cx="278" cy="84" r="8" fill="#7038E8" />
-        <path d="M316 108l34-34 10 10-34 34-14 4z" fill="#C5ACF9" />
+        <rect x="86" y="26" width="150" height="96" rx="10" fill="#F6F8FD" />
+        <path d="M98 104l38-42 30 26 24-20 34 36z" fill="#2447F9" />
+        <circle cx="128" cy="52" r="12" fill="#7E93FF" />
+        <circle cx="292" cy="62" r="34" fill="none" stroke="#B9C6FF" strokeWidth="10" strokeDasharray="20 14" />
+        <circle cx="270" cy="50" r="8" fill="#7E93FF" /><circle cx="306" cy="44" r="8" fill="#5FC9A7" /><circle cx="314" cy="78" r="8" fill="#B9C6FF" /><circle cx="278" cy="84" r="8" fill="#2447F9" />
+        <path d="M316 108l34-34 10 10-34 34-14 4z" fill="#B9C6FF" />
       </svg>
     </div>
   );
@@ -216,11 +216,11 @@ const phaseFor = (card: CardModel): { phase: string; sub: string } => {
 };
 
 /* Progress ring tipis persis contoh Web Awesome: stroke tipis, track netral,
-   indikator biru #2563EB, persen tipis di tengah. Segmentasi visual persen
+   indikator biru #2447F9, persen tipis di tengah. Segmentasi visual persen
    manual tersimpan, bukan klaim milestone. */
 const ProgressRing: React.FC<{ progress: number; size: number; title: string }> = ({ progress, size, title }) => {
   const reduceMotion = useReducedMotion();
-  const stroke = size >= 90 ? 3.6 : size >= 76 ? 4.2 : size >= 60 ? 5 : 6;
+  const stroke = 9;
   const r = 50 - stroke / 2 - 0.2;
   const len = 2 * Math.PI * r;
   const pctFont = size >= 90 ? 26 : size >= 76 ? 22 : size >= 60 ? 17 : 12;
@@ -238,7 +238,7 @@ const ProgressRing: React.FC<{ progress: number; size: number; title: string }> 
       <svg viewBox="0 0 100 100" width="100%" height="100%" className="-rotate-90" aria-hidden="true">
         <circle cx="50" cy="50" r={r} fill="none" stroke="#E7E7EB" strokeWidth={stroke} />
         <motion.circle
-          cx="50" cy="50" r={r} fill="none" stroke="#2563EB" strokeWidth={stroke} strokeLinecap="butt"
+          cx="50" cy="50" r={r} fill="none" stroke="#2447F9" strokeWidth={stroke} strokeLinecap="butt"
           strokeDasharray={len}
           initial={reduceMotion ? false : { strokeDashoffset: len }}
           animate={{ strokeDashoffset: len * (1 - progress / 100) }}
@@ -246,7 +246,7 @@ const ProgressRing: React.FC<{ progress: number; size: number; title: string }> 
         />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center font-medium tabular-nums tracking-tight text-[#1B1426]" style={{ fontSize: pctFont }}>
-        {progress}<small className="ml-px font-medium text-[#2563EB]" style={{ fontSize: pctFont * 0.55 }}>%</small>
+        {progress}<small className="ml-px font-medium text-[#2447F9]" style={{ fontSize: pctFont * 0.55 }}>%</small>
       </span>
     </div>
   );
@@ -288,7 +288,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
   };
 
   const dl = deadlineInfo(card.deadline);
-  const btnBase = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#F1EEF8] px-4 text-[13.5px] font-medium text-[#3B2A63] transition hover:bg-[#E6DFF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] focus-visible:ring-offset-2";
+  const btnBase = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-[#EEF2FF] px-4 text-[13.5px] font-medium text-[#3B2A63] transition hover:bg-[#E5E9F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] focus-visible:ring-offset-2";
 
   return (
     <motion.article
@@ -297,11 +297,11 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
       transition={{ delay: reduceMotion ? 0 : Math.min(index, 6) * 0.05, duration: 0.28 }}
-      className={`flex flex-col self-start overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(30,15,56,.04),0_8px_22px_-14px_rgba(43,39,51,.22)] transition duration-200 hover:-translate-y-0.5 hover:border-[#7038E8]/30 ${compact ? "cursor-grab active:cursor-grabbing" : ""}`}
+      className={`flex flex-col self-start overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(30,15,56,.04),0_8px_22px_-14px_rgba(43,39,51,.22)] transition duration-200 hover:-translate-y-0.5 hover:border-[#2447F9]/30 ${compact ? "cursor-grab active:cursor-grabbing" : ""}`}
     >
       <div className="relative">
         <ProjectVisual kind={visualFor(card.artwork)} compact={compact} />
-        <span className="absolute left-4 top-3 rounded-md bg-[#24143B]/85 px-2.5 py-1 text-[12px] font-medium uppercase tracking-[0.08em] text-white">
+        <span className="absolute left-4 top-3 rounded-md bg-[#111827]/85 px-2.5 py-1 text-[12px] font-medium uppercase tracking-[0.08em] text-white">
           {card.kindLabel}
         </span>
       </div>
@@ -316,7 +316,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
           )}
         </div>
 
-        <h3 className="mt-3 text-xl font-semibold leading-snug text-[#231637]">{card.title}</h3>
+        <h3 className="mt-3 text-xl font-semibold leading-snug text-[#212529]">{card.title}</h3>
 
         {/* Acceptance: ONE read-only progress bar by default; editor only
             after explicit Ubah progres, one active editor page-wide. */}
@@ -326,12 +326,12 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
               initial={reduceMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22 }}
-              className="rounded-xl border border-dashed border-[#A87FEE] bg-[#FAF8FF] p-4"
+              className="rounded-xl border border-dashed border-[#7E93FF] bg-[#FAF8FF] p-4"
               role="group"
               aria-label={`Mode edit progres ${card.title}`}
             >
               <div className="flex items-baseline justify-between">
-                <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-[#5B21B6]">Mode edit</span>
+                <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-[#2447F9]">Mode edit</span>
                 <span className="text-2xl font-medium tabular-nums text-[#1B1426]">{draftProgress}%</span>
               </div>
               <label className="sr-only" htmlFor={`progress-${card.key}`}>Geser progres {card.title}</label>
@@ -344,12 +344,12 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                 value={draftProgress}
                 autoFocus
                 onChange={(e) => setDraftProgress(Number(e.target.value))}
-                className="mt-2 h-11 w-full accent-[#7038E8]"
+                className="mt-2 h-11 w-full accent-[#2447F9]"
               />
               <div className="flex flex-wrap items-center gap-2">
-                <button onClick={saveProgress} className={`${btnBase} bg-[#5B21B6] text-white hover:bg-[#4C1D9E]`}>Simpan</button>
+                <button onClick={saveProgress} className={`${btnBase} bg-[#2447F9] text-white hover:bg-[#2447F9]`}>Simpan</button>
                 <button onClick={cancelProgress} className={btnBase}>Batal</button>
-                <label className="ml-auto flex items-center gap-1.5 text-[13px] font-semibold text-[#675E75]">
+                <label className="ml-auto flex items-center gap-1.5 text-[13px] font-semibold text-[#34364A]">
                   atau ketik
                   <input
                     type="number"
@@ -358,26 +358,26 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                     value={draftProgress}
                     aria-label={`Ketik persen progres ${card.title}`}
                     onChange={(e) => setDraftProgress(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-                    className="min-h-11 w-[72px] rounded-[10px] border border-[#D8CFF0] bg-white px-2 text-center text-sm font-medium text-[#231637] outline-none focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/25"
+                    className="min-h-11 w-[72px] rounded-[10px] border border-[#C9D4FF] bg-white px-2 text-center text-sm font-medium text-[#212529] outline-none focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/25"
                   />
                   %
                 </label>
               </div>
-              <p className="mt-2 text-[13px] font-light text-[#4A4457]">Belum tersimpan sampai kamu menekan Simpan.</p>
+              <p className="mt-2 text-[13px] font-light text-[#34364A]">Perubahan belum tersimpan. Gunakan tombol Simpan untuk menyimpan.</p>
             </motion.div>
           ) : (
             <div className="flex items-center gap-4">
               <ProgressRing progress={card.progress} size={compact ? 44 : card.builtin === "academic" ? 96 : card.builtin === "freelance" ? 80 : 64} title={card.title} />
               <div className="min-w-0">
-                <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#5B21B6]">{phaseFor(card).phase}</span>
-                <p className="mt-1 text-[13.5px] font-light leading-relaxed text-[#4A4457]">{phaseFor(card).sub}</p>
+                <span className="block text-[12px] font-semibold uppercase tracking-[0.08em] text-[#2447F9]">{phaseFor(card).phase}</span>
+                <p className="mt-1 text-[13.5px] font-light leading-relaxed text-[#34364A]">{phaseFor(card).sub}</p>
               </div>
             </div>
           )}
         </div>
 
-        <div className="mt-4 border-l-[3px] border-[#A87FEE] pl-3.5">
-          <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-[#7038E8]">Langkah berikutnya</p>
+        <div className="mt-4 border-l-[3px] border-[#7E93FF] pl-3.5">
+          <p className="text-[13px] font-medium uppercase tracking-[0.06em] text-[#2447F9]">Langkah berikutnya</p>
           {editingNext ? (
             <div className="mt-2">
               <label className="sr-only" htmlFor={`next-${card.key}`}>Langkah berikutnya {card.title}</label>
@@ -386,10 +386,10 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                 value={draftNext}
                 onChange={(e) => setDraftNext(e.target.value)}
                 rows={3}
-                className="w-full rounded-[10px] border border-[#D8CFF0] bg-white px-3 py-2 text-[15px] text-[#231637] outline-none focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/25"
+                className="w-full rounded-[10px] border border-[#C9D4FF] bg-white px-3 py-2 text-[15px] text-[#212529] outline-none focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/25"
               />
               <div className="mt-2 flex gap-2">
-                <button onClick={saveNext} className={`${btnBase} bg-[#5B21B6] text-white hover:bg-[#4C1D9E]`}>Simpan</button>
+                <button onClick={saveNext} className={`${btnBase} bg-[#2447F9] text-white hover:bg-[#2447F9]`}>Simpan</button>
                 <button onClick={() => { setDraftNext(card.nextAction); setEditingNext(false); }} className={btnBase}>Batal</button>
               </div>
             </div>
@@ -399,7 +399,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
               <button
                 onClick={() => { setDraftNext(card.nextAction); setEditingNext(true); }}
                 aria-label={`Ubah langkah berikutnya ${card.title}`}
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] text-[#675E75] transition hover:bg-[#F4EFFF] hover:text-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[10px] text-[#34364A] transition hover:bg-[#F6F8FD] hover:text-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]"
               >
                 <Pencil className="h-4 w-4" />
               </button>
@@ -414,7 +414,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
               id={`move-${card.key}`}
               value={card.status}
               onChange={(e) => onMove(e.target.value as ProjectStatus)}
-              className="min-h-11 w-full rounded-[10px] border border-[#D8CFF0] bg-white px-3 text-sm font-medium text-[#231637] outline-none focus:border-[#7038E8]"
+              className="min-h-11 w-full rounded-[10px] border border-[#C9D4FF] bg-white px-3 text-sm font-medium text-[#212529] outline-none focus:border-[#2447F9]"
             >
               {KANBAN_ORDER.map((st) => <option key={st} value={st}>Pindah: {STATUS_META[st].label}</option>)}
             </select>
@@ -425,7 +425,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
           <button
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className={`${btnBase} bg-[#5B21B6] text-white hover:bg-[#4C1D9E]`}
+            className={`${btnBase} bg-[#2447F9] text-white hover:bg-[#2447F9]`}
           >
             Detail <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
           </button>
@@ -436,7 +436,7 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
           )}
           {card.status !== "arsip" && (
             confirmArchive ? (
-              <button onClick={archive} className={`${btnBase} ml-auto bg-[#A87FEE] text-[#FFFFFF] hover:bg-[#A87FEE]`}>
+              <button onClick={archive} className={`${btnBase} ml-auto bg-[#7E93FF] text-[#FFFFFF] hover:bg-[#7E93FF]`}>
                 Yakin arsipkan?
               </button>
             ) : (
@@ -456,29 +456,29 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
               transition={{ duration: 0.24 }}
               className="overflow-hidden"
             >
-              <div className="mt-4 space-y-3 border-t border-[#E7E3ED] pt-4">
+              <div className="mt-4 space-y-3 border-t border-[#E5E9F2] pt-4">
                 {card.custom && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="text-sm font-medium text-[#4B4459]" htmlFor={`status-${card.key}`}>Status</label>
+                    <label className="text-sm font-medium text-[#34364A]" htmlFor={`status-${card.key}`}>Status</label>
                     <select
                       id={`status-${card.key}`}
                       value={card.custom.status}
                       onChange={(e) => updateProject(card.custom!.id, { status: e.target.value as ProjectStatus })}
-                      className="min-h-11 rounded-[10px] border border-[#D8CFF0] bg-white px-3 text-sm font-medium text-[#231637] outline-none focus:border-[#7038E8]"
+                      className="min-h-11 rounded-[10px] border border-[#C9D4FF] bg-white px-3 text-sm font-medium text-[#212529] outline-none focus:border-[#2447F9]"
                     >
                       {(Object.keys(STATUS_META) as ProjectStatus[]).map((s) => (
                         <option key={s} value={s}>{STATUS_META[s].label}</option>
                       ))}
                     </select>
                     {confirmDelete ? (
-                      <button onClick={() => deleteProject(card.custom!.id)} className={`${btnBase} bg-[#5B21B6] text-white`}>
+                      <button onClick={() => deleteProject(card.custom!.id)} className={`${btnBase} bg-[#2447F9] text-white`}>
                         Yakin hapus?
                       </button>
                     ) : (
                       <button
                         onClick={() => setConfirmDelete(true)}
                         aria-label={`Hapus proyek ${card.title}`}
-                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[#675E75] transition hover:bg-[#EDE4FD] hover:text-[#4C1D95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A87FEE]"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[10px] text-[#34364A] transition hover:bg-[#EEF2FF] hover:text-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E93FF]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -487,12 +487,12 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                 )}
                 {card.builtin === "academic" && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="text-sm font-medium text-[#4B4459]" htmlFor="sinta-status">Status jurnal SINTA</label>
+                    <label className="text-sm font-medium text-[#34364A]" htmlFor="sinta-status">Status jurnal SINTA</label>
                     <select
                       id="sinta-status"
                       value={card.detail.find((d) => d.label === "Status jurnal")?.value}
                       onChange={(e) => updateAcademic({ sintaStatus: e.target.value as SintaStatus })}
-                      className="min-h-11 rounded-[10px] border border-[#D8CFF0] bg-white px-3 text-sm font-medium text-[#231637] outline-none focus:border-[#7038E8]"
+                      className="min-h-11 rounded-[10px] border border-[#C9D4FF] bg-white px-3 text-sm font-medium text-[#212529] outline-none focus:border-[#2447F9]"
                     >
                       {SINTA_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
                     </select>
@@ -500,13 +500,13 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                 )}
                 {card.custom && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <label className="text-sm font-medium text-[#4B4459]" htmlFor={`deadline-${card.key}`}>Tenggat</label>
+                    <label className="text-sm font-medium text-[#34364A]" htmlFor={`deadline-${card.key}`}>Tenggat</label>
                     <input
                       id={`deadline-${card.key}`}
                       type="date"
                       value={card.custom.deadline ?? ""}
                       onChange={(e) => updateProject(card.custom!.id, { deadline: e.target.value || undefined })}
-                      className="min-h-11 rounded-[10px] border border-[#D8CFF0] bg-white px-3 text-sm font-semibold text-[#231637] outline-none focus:border-[#7038E8]"
+                      className="min-h-11 rounded-[10px] border border-[#C9D4FF] bg-white px-3 text-sm font-semibold text-[#212529] outline-none focus:border-[#2447F9]"
                     />
                     {card.custom.deadline && (
                       <button onClick={() => updateProject(card.custom!.id, { deadline: undefined })} className={btnBase}>
@@ -517,8 +517,8 @@ const ProjectCard: React.FC<CardProps> = ({ card, index, compact = false, onMove
                 )}
                 {card.detail.map((d) => (
                   <div key={d.label} className="flex gap-3 text-[15px]">
-                    <dt className="w-32 shrink-0 font-medium text-[#4B4459]">{d.label}</dt>
-                    <dd className="min-w-0 text-[#231637]">{d.value}</dd>
+                    <dt className="w-32 shrink-0 font-medium text-[#34364A]">{d.label}</dt>
+                    <dd className="min-w-0 text-[#212529]">{d.value}</dd>
                   </div>
                 ))}
               </div>
@@ -634,16 +634,16 @@ export const ProjectsPage: React.FC = () => {
     setFilter("semua");
   };
 
-  const inputCls = "mt-1 min-h-11 w-full rounded-[10px] border border-[#D8CFF0] bg-white px-4 text-[15px] text-[#231637] outline-none placeholder:text-[#8A7FA3] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/25";
+  const inputCls = "mt-1 min-h-11 w-full rounded-[10px] border border-[#C9D4FF] bg-white px-4 text-[15px] text-[#212529] outline-none placeholder:text-[#6B7280] focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/25";
 
   return (
-    <div className="mx-auto max-w-6xl bg-[#F7F7FB] px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
+    <div className="mx-auto max-w-6xl bg-[#F6F8FD] px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       {/* Hero: dark plum expressive, diagonal illustration (Acceptance). */}
       <motion.header
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative overflow-hidden rounded-3xl bg-[#24143B] text-white"
+        className="relative overflow-hidden rounded-3xl bg-[#111827] text-white"
       >
         <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block" aria-hidden="true">
           <img
@@ -651,17 +651,17 @@ export const ProjectsPage: React.FC = () => {
             alt=""
             className="h-full w-full object-cover [clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)] [mask-image:linear-gradient(to_right,transparent,black_18%)]"
           />
-          <div className="absolute inset-y-0 left-[7%] w-[3px] -skew-x-[8deg] bg-[#A87FEE]" />
+          <div className="absolute inset-y-0 left-[7%] w-[3px] -skew-x-[8deg] bg-[#7E93FF]" />
         </div>
         <div className="relative max-w-[60%] p-5 max-sm:max-w-none sm:p-8">
-          <p className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#C5ACF9]">
-            <Layers className="h-4 w-4" /> Projects · Building & delivery
+          <p className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#B9C6FF]">
+            <Layers className="h-4 w-4" /> Projects · Daftar Proyek
           </p>
           <h1 className="mt-2 text-[30px] font-semibold leading-[1.05] tracking-tight sm:text-[42px] xl:text-5xl">
-            Bangun. <span className="text-[#A87FEE]">Selesaikan.</span> Ulangi.
+            Daftar Proyek
           </h1>
-          <p className="mt-2.5 max-w-md text-base font-light leading-relaxed text-[#E9E3F7]">
-            Proyek nyata yang sedang kamu jalani, dari tugas akhir sampai freelance.
+          <p className="mt-2.5 max-w-md text-base font-light leading-relaxed text-[#EEF2FF]">
+            Daftar proyek akademik, freelance, dan pribadi beserta status, kemajuan, tenggat, dan langkah berikutnya.
           </p>
           <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-2 border-t border-white/15 pt-3.5 sm:mt-5 sm:gap-x-9 sm:pt-4">
             {[
@@ -670,8 +670,8 @@ export const ProjectsPage: React.FC = () => {
               { n: custom.length, label: "Proyek pribadi", accent: false },
             ].map((s) => (
               <div key={s.label}>
-                <dd className={`text-[29px] font-medium leading-none tabular-nums ${s.accent ? "text-[#A87FEE]" : "text-white"}`}>{s.n}</dd>
-                <dt className="mt-1 text-[13px] font-light text-[#CFC6E4]">{s.label}</dt>
+                <dd className={`text-[29px] font-medium leading-none tabular-nums ${s.accent ? "text-[#7E93FF]" : "text-white"}`}>{s.n}</dd>
+                <dt className="mt-1 text-[13px] font-light text-[#DCE4FF]">{s.label}</dt>
               </div>
             ))}
           </dl>
@@ -681,28 +681,28 @@ export const ProjectsPage: React.FC = () => {
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#675E75]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#34364A]" />
           <label className="sr-only" htmlFor="projects-search">Cari proyek</label>
           <input
             id="projects-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari proyek atau langkah berikutnya…"
-            className="min-h-11 w-full rounded-xl border border-[#E7E3ED] bg-white py-3 pl-11 pr-5 text-[15px] text-[#231637] outline-none placeholder:text-[#8A7FA3] focus:border-[#7038E8] focus:ring-2 focus:ring-[#7038E8]/25"
+            className="min-h-11 w-full rounded-xl border border-[#E5E9F2] bg-white py-3 pl-11 pr-5 text-[15px] text-[#212529] outline-none placeholder:text-[#6B7280] focus:border-[#2447F9] focus:ring-2 focus:ring-[#2447F9]/25"
           />
         </div>
-        <div className="flex rounded-xl border border-[#E7E3ED] bg-white p-1" role="tablist" aria-label="Tampilan proyek">
-          <button role="tab" aria-selected={view === "grid"} onClick={() => setView("grid")} className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${view === "grid" ? "bg-[#24143B] text-white" : "text-[#4B4459] hover:text-[#231637]"}`}>
+        <div className="flex rounded-xl border border-[#E5E9F2] bg-white p-1" role="tablist" aria-label="Tampilan proyek">
+          <button role="tab" aria-selected={view === "grid"} onClick={() => setView("grid")} className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${view === "grid" ? "bg-[#111827] text-white" : "text-[#34364A] hover:text-[#212529]"}`}>
             <LayoutGrid className="h-4 w-4" /> Grid
           </button>
-          <button role="tab" aria-selected={view === "kanban"} onClick={() => setView("kanban")} className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${view === "kanban" ? "bg-[#24143B] text-white" : "text-[#4B4459] hover:text-[#231637]"}`}>
+          <button role="tab" aria-selected={view === "kanban"} onClick={() => setView("kanban")} className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[10px] px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${view === "kanban" ? "bg-[#111827] text-white" : "text-[#34364A] hover:text-[#212529]"}`}>
             <Columns3 className="h-4 w-4" /> Kanban
           </button>
         </div>
         <button
           onClick={() => setShowForm((v) => !v)}
           aria-expanded={showForm}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#7038E8] px-6 text-[15px] font-medium text-white transition hover:bg-[#5B21B6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2447F9] px-6 text-[15px] font-medium text-white transition hover:bg-[#2447F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] focus-visible:ring-offset-2"
         >
           <Plus className="h-4 w-4" /> Proyek baru
         </button>
@@ -718,44 +718,44 @@ export const ProjectsPage: React.FC = () => {
             className="overflow-hidden"
             onSubmit={(e) => { e.preventDefault(); submitProject(); }}
           >
-            <div className="mt-4 grid gap-3 rounded-2xl border border-[#E7E3ED] bg-white p-5 sm:grid-cols-2">
+            <div className="mt-4 grid gap-3 rounded-2xl border border-[#E5E9F2] bg-white p-5 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label className="text-sm font-medium text-[#4B4459]" htmlFor="project-title">Nama proyek</label>
+                <label className="text-sm font-medium text-[#34364A]" htmlFor="project-title">Nama proyek</label>
                 <input id="project-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Mis. Upgrade portofolio" className={inputCls} />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#4B4459]" htmlFor="project-purpose">Tujuan</label>
+                <label className="text-sm font-medium text-[#34364A]" htmlFor="project-purpose">Tujuan</label>
                 <input id="project-purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} placeholder="Kenapa proyek ini penting" className={inputCls} />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#4B4459]" htmlFor="project-status">Status awal</label>
+                <label className="text-sm font-medium text-[#34364A]" htmlFor="project-status">Status awal</label>
                 <select id="project-status" value={status} onChange={(e) => setStatus(e.target.value as ProjectStatus)} className={`${inputCls} font-semibold`}>
                   {(["ide", "direncanakan", "berjalan"] as ProjectStatus[]).map((s) => <option key={s} value={s}>{STATUS_META[s].label}</option>)}
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="text-sm font-medium text-[#4B4459]" htmlFor="project-next">Langkah berikutnya</label>
+                <label className="text-sm font-medium text-[#34364A]" htmlFor="project-next">Langkah berikutnya</label>
                 <input id="project-next" value={nextAction} onChange={(e) => setNextAction(e.target.value)} placeholder="Satu langkah konkret pertama" className={inputCls} />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#4B4459]" htmlFor="project-deadline">Tenggat (opsional)</label>
+                <label className="text-sm font-medium text-[#34364A]" htmlFor="project-deadline">Tenggat (opsional)</label>
                 <input id="project-deadline" type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={inputCls} />
               </div>
               <fieldset className="sm:col-span-2">
-                <legend className="text-sm font-medium text-[#4B4459]">Visual kartu</legend>
+                <legend className="text-sm font-medium text-[#34364A]">Visual kartu</legend>
                 <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-6">
                   {ARTWORK_OPTIONS.map((a) => (
-                    <label key={a.id} className={`cursor-pointer overflow-hidden rounded-xl border-2 transition ${artwork === a.id ? "border-[#7038E8]" : "border-transparent opacity-80 hover:opacity-100"}`}>
+                    <label key={a.id} className={`cursor-pointer overflow-hidden rounded-xl border-2 transition ${artwork === a.id ? "border-[#2447F9]" : "border-transparent opacity-80 hover:opacity-100"}`}>
                       <input type="radio" name="project-artwork" value={a.id} checked={artwork === a.id} onChange={() => setArtwork(a.id)} className="sr-only" />
                       <img src={artworkSrc(a.id)} alt="" className="h-14 w-full object-cover" loading="lazy" />
-                      <span className="block bg-white px-1 py-1.5 text-center text-[13px] font-medium text-[#231637]">{a.label}</span>
+                      <span className="block bg-white px-1 py-1.5 text-center text-[13px] font-medium text-[#212529]">{a.label}</span>
                     </label>
                   ))}
                 </div>
               </fieldset>
               <div className="flex gap-2 sm:col-span-2">
-                <button type="submit" disabled={!title.trim()} className="min-h-11 rounded-[10px] bg-[#7038E8] px-6 text-[15px] font-medium text-white transition hover:bg-[#5B21B6] disabled:cursor-not-allowed disabled:saturate-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]">Simpan proyek</button>
-                <button type="button" onClick={() => setShowForm(false)} className="min-h-11 rounded-[10px] border border-[#E7E3ED] bg-white px-6 text-[15px] font-medium text-[#4B4459] hover:text-[#231637] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8]">Batal</button>
+                <button type="submit" disabled={!title.trim()} className="min-h-11 rounded-[10px] bg-[#2447F9] px-6 text-[15px] font-medium text-white transition hover:bg-[#2447F9] disabled:cursor-not-allowed disabled:saturate-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]">Simpan proyek</button>
+                <button type="button" onClick={() => setShowForm(false)} className="min-h-11 rounded-[10px] border border-[#E5E9F2] bg-white px-6 text-[15px] font-medium text-[#34364A] hover:text-[#212529] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9]">Batal</button>
               </div>
             </div>
           </motion.form>
@@ -772,9 +772,9 @@ export const ProjectsPage: React.FC = () => {
                 role="tab"
                 aria-selected={filter === f.id}
                 onClick={() => setFilter(f.id)}
-                className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${filter === f.id ? "border-[#24143B] bg-[#24143B] text-white" : "border-[#E7E3ED] bg-white text-[#4B4459] hover:text-[#231637]"}`}
+                className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${filter === f.id ? "border-[#111827] bg-[#111827] text-white" : "border-[#E5E9F2] bg-white text-[#34364A] hover:text-[#212529]"}`}
               >
-                {f.label} <span className={filter === f.id ? "text-[#C5ACF9]" : "text-[#7038E8]"}>{count}</span>
+                {f.label} <span className={filter === f.id ? "text-[#B9C6FF]" : "text-[#2447F9]"}>{count}</span>
               </button>
             );
           })}
@@ -807,15 +807,15 @@ export const ProjectsPage: React.FC = () => {
                     if (card) moveCard(card, st);
                     setDragKey(null); setOverColumn(null);
                   }}
-                  className={`w-[300px] shrink-0 snap-start rounded-2xl border p-3 transition ${overColumn === st ? "border-[#7038E8] bg-[#EFEAFB]" : "border-[#E7E3ED] bg-[#F1F0F6]"}`}
+                  className={`w-[300px] shrink-0 snap-start rounded-2xl border p-3 transition ${overColumn === st ? "border-[#2447F9] bg-[#EFEAFB]" : "border-[#E5E9F2] bg-[#F1F0F6]"}`}
                 >
                   <h2 className="flex items-center justify-between px-1">
                     <span className={`rounded-md px-2.5 py-1 text-[13px] font-medium ${STATUS_META[st].chip}`}>{STATUS_META[st].label}</span>
-                    <span className="text-[13px] font-semibold text-[#675E75]">{column.length} proyek</span>
+                    <span className="text-[13px] font-semibold text-[#34364A]">{column.length} proyek</span>
                   </h2>
                   <div className="mt-3 space-y-3">
                     {column.length === 0 ? (
-                      <p className="rounded-xl border border-dashed border-[#C9BCE8] px-4 py-8 text-center text-sm font-semibold text-[#675E75]">
+                      <p className="rounded-xl border border-dashed border-[#C9BCE8] px-4 py-8 text-center text-sm font-semibold text-[#34364A]">
                         Kosong. Seret kartu ke sini.
                       </p>
                     ) : column.map((card, i) => (
@@ -826,7 +826,7 @@ export const ProjectsPage: React.FC = () => {
                         onDragEnd={() => { setDragKey(null); setOverColumn(null); }}
                         className={dragKey === card.key ? "opacity-50" : ""}
                       >
-                        <p className="mb-1 flex items-center gap-1 px-1 text-[13px] font-semibold text-[#675E75]"><GripVertical className="h-4 w-4" /> Seret untuk pindah status</p>
+                        <p className="mb-1 flex items-center gap-1 px-1 text-[13px] font-semibold text-[#34364A]"><GripVertical className="h-4 w-4" /> Seret untuk pindah status</p>
                         <ProjectCard card={card} index={i} compact onMove={(s) => moveCard(card, s)} editingProgress={editingProgressKey === card.key} onEditProgress={setEditingProgressKey} />
                       </div>
                     ))}
@@ -836,9 +836,9 @@ export const ProjectsPage: React.FC = () => {
             })}
           </motion.div>
         ) : visible.length === 0 ? (
-          <motion.div key="empty" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduceMotion ? undefined : { opacity: 0 }} className="mt-6 rounded-2xl border border-[#E7E3ED] bg-white py-12 text-center">
-            <p className="text-lg font-semibold text-[#231637]">Tidak ada proyek di saringan ini</p>
-            <p className="mx-auto mt-1 max-w-sm text-[15px] text-[#675E75]">Coba saringan lain, atau mulai proyek pertamamu dengan tombol Proyek baru di atas.</p>
+          <motion.div key="empty" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduceMotion ? undefined : { opacity: 0 }} className="mt-6 rounded-2xl border border-[#E5E9F2] bg-white py-12 text-center">
+            <p className="text-lg font-semibold text-[#212529]">Tidak ada daftar proyek pada filter ini</p>
+            <p className="mx-auto mt-1 max-w-sm text-[15px] text-[#34364A]">Coba saringan lain, atau mulai proyek pertamamu dengan tombol Proyek baru di atas.</p>
           </motion.div>
         ) : (
           <motion.div

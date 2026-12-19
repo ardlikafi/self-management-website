@@ -113,15 +113,15 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-10 lg:py-8">
       <PageHero
-        eyebrow={<><Settings2 className="h-4 w-4" /> Settings · Preferensi &amp; Data</>}
-        title={<>Atur sekali, <span className="text-[#874BEC]">tenang</span> <span className="font-light text-[#D8D0EC]">seterusnya.</span></>}
-        desc="Preferensi yang benar-benar ada di aplikasi ini: suasana ruang kerja, preset focus timer, nama tampilan, akun sinkronisasi, dan keamanan datamu. Data selalu tersimpan lokal dulu, lalu disinkronkan bila kamu masuk."
+        eyebrow={<><Settings2 className="h-4 w-4" /> Settings · Preferensi dan Data</>}
+        title="Pengaturan"
+        desc="Pengelolaan nama tampilan, suasana ruang kerja, durasi fokus, akun sinkronisasi, dan cadangan data. Data tersimpan pada perangkat dan disinkronkan setelah akun terhubung."
       />
 
       <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
         <section aria-label="Profil" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-            <UserRound className="h-5 w-5 text-[#7038E8]" /> Profil
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+            <UserRound className="h-5 w-5 text-[#2447F9]" /> Profil
           </h2>
           <label htmlFor="settings-name" className="mt-4 block text-[13.5px] font-medium text-[#3B2A63]">Nama tampilan</label>
           <div className="mt-1 flex flex-col gap-2 sm:flex-row">
@@ -134,43 +134,43 @@ export const SettingsPage: React.FC = () => {
             </button>
           </div>
           {nameSaved && <p className="mt-2 text-[13.5px] font-light text-[#159A73]" role="status">Nama tampilan tersimpan.</p>}
-          <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#675E75]">
-            Bahasa antarmuka Bahasa Indonesia, zona waktu mengikuti perangkatmu. Animasi mengikuti pengaturan reduced motion sistem operasi.
+          <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#34364A]">
+            Bahasa antarmuka menggunakan Bahasa Indonesia. Zona waktu dan pengurangan animasi mengikuti pengaturan perangkat.
           </p>
         </section>
 
         <section aria-label="Suasana ruang kerja" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-            <Moon className="h-5 w-5 text-[#7038E8]" /> Suasana Living Workspace
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+            <Moon className="h-5 w-5 text-[#2447F9]" /> Suasana Living Workspace
           </h2>
-          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">
-            Sekarang suasana <span className="font-medium text-[#231637]">{MOOD_LABELS[mood]}</span>
-            {mode === "auto" ? " dari jam perangkatmu." : " karena kamu kunci manual."}
+          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">
+            Sekarang suasana <span className="font-medium text-[#212529]">{MOOD_LABELS[mood]}</span>
+            {mode === "auto" ? " berdasarkan waktu perangkat." : " berdasarkan pilihan manual."}
           </p>
           <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Mode suasana">
             {MOOD_OPTIONS.map((o) => (
               <button
                 key={o.id} role="radio" aria-checked={mode === o.id} onClick={() => setMode(o.id)}
                 title={o.desc}
-                className={`min-h-11 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${mode === o.id ? "bg-[#24143B] text-white" : "bg-[#F1EEF8] text-[#3B2A63] hover:bg-[#E6DFF7]"}`}
+                className={`min-h-11 rounded-full px-4 text-[13.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${mode === o.id ? "bg-[#111827] text-white" : "bg-[#EEF2FF] text-[#3B2A63] hover:bg-[#E5E9F2]"}`}
               >
                 {o.label}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[13.5px] font-light text-[#675E75]">Pilihan manual tersimpan dan tidak mengubah data lain.</p>
+          <p className="mt-3 text-[13.5px] font-light text-[#34364A]">Pilihan manual tersimpan dan tidak mengubah data lain.</p>
         </section>
 
         <section aria-label="Focus timer" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-            <Timer className="h-5 w-5 text-[#7038E8]" /> Focus timer
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+            <Timer className="h-5 w-5 text-[#2447F9]" /> Focus timer
           </h2>
-          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#4A4457]">Preset durasi yang dipakai halaman Today saat kamu mulai sesi fokus.</p>
+          <p className="mt-1 text-[14px] font-light leading-relaxed text-[#34364A]">Durasi bawaan untuk sesi fokus pada halaman Today.</p>
           <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Preset focus timer">
             {[15, 25, 50].map((v) => (
               <button
                 key={v} role="radio" aria-checked={preset === v} onClick={() => choosePreset(v)}
-                className={`min-h-11 rounded-full px-5 text-[14px] font-medium tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7038E8] ${preset === v ? "bg-[#24143B] text-white" : "bg-[#F1EEF8] text-[#3B2A63] hover:bg-[#E6DFF7]"}`}
+                className={`min-h-11 rounded-full px-5 text-[14px] font-medium tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447F9] ${preset === v ? "bg-[#111827] text-white" : "bg-[#EEF2FF] text-[#3B2A63] hover:bg-[#E5E9F2]"}`}
               >
                 {v} menit
               </button>
@@ -179,39 +179,39 @@ export const SettingsPage: React.FC = () => {
         </section>
 
         <section aria-label="Ringkasan data lokal" className={`${cardCls} p-5 sm:p-7`}>
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-            <DatabaseBackup className="h-5 w-5 text-[#7038E8]" /> Data lokalmu
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+            <DatabaseBackup className="h-5 w-5 text-[#2447F9]" /> Data pada perangkat
           </h2>
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
             {counts.map((c) => (
               <div key={c.label}>
-                <dd className="text-[24px] font-medium leading-none tabular-nums text-[#231637]">{c.n}</dd>
-                <dt className="mt-1 text-[12.5px] font-light text-[#675E75]">{c.label}</dt>
+                <dd className="text-[24px] font-medium leading-none tabular-nums text-[#212529]">{c.n}</dd>
+                <dt className="mt-1 text-[12.5px] font-light text-[#34364A]">{c.label}</dt>
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[13.5px] font-light leading-relaxed text-[#675E75]">
+          <p className="mt-4 text-[13.5px] font-light leading-relaxed text-[#34364A]">
             Tersimpan otomatis di browser ini dengan kunci <code className="font-mono text-[12.5px]">ardli_career_os_v1</code>.
             {state.lastBackupDate
               ? ` Backup terakhir ${new Date(state.lastBackupDate).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}.`
-              : " Belum ada catatan backup, ekspor snapshot pertamamu di bawah."}
+              : " Belum ada catatan cadangan. Ekspor cadangan pertama tersedia pada bagian berikut."}
           </p>
         </section>
       </div>
 
 
       <section aria-label="Aplikasi di perangkat" className={`${cardCls} mt-4 p-5 sm:p-7`}>
-        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-          <Smartphone className="h-5 w-5 text-[#7038E8]" /> Aplikasi di perangkat
+        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+          <Smartphone className="h-5 w-5 text-[#2447F9]" /> Aplikasi di perangkat
         </h2>
-        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#34364A]">
           Pasang LifeOS sebagai aplikasi supaya terbuka layar penuh dari layar utama dan tetap bisa dibuka saat koneksi putus. Data lokal tetap di perangkat ini, sinkronisasi Supabase tetap berjalan seperti sebelumnya, dan data akun tidak disimpan di cache aplikasi.
         </p>
-        <p className="mt-3 text-[14px] font-medium text-[#231637]" role="status">
+        <p className="mt-3 text-[14px] font-medium text-[#212529]" role="status">
           {installed ? "Sudah terpasang dan berjalan sebagai aplikasi." : canInstall ? "Siap dipasang di perangkat ini." : "Browser ini belum menawarkan pemasangan otomatis."}
         </p>
         {!installed && !canInstall && (
-          <p className="mt-2 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#675E75]">
+          <p className="mt-2 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#34364A]">
             Di Chrome atau Edge, buka menu browser lalu pilih Pasang aplikasi. Di iPhone atau iPad, buka menu Bagikan di Safari lalu Tambahkan ke Layar Utama.
           </p>
         )}
@@ -219,7 +219,7 @@ export const SettingsPage: React.FC = () => {
           {canInstall && !installed && (
             <button className={btnPrimary} onClick={async () => {
               const result = await promptInstall();
-              setInstallMessage(result === "accepted" ? "LifeOS sedang dipasang." : result === "dismissed" ? "Pemasangan dibatalkan, kamu bisa memasangnya kapan saja dari sini." : "Browser belum menyediakan pemasangan otomatis.");
+              setInstallMessage(result === "accepted" ? "LifeOS sedang dipasang." : result === "dismissed" ? "Pemasangan dibatalkan. Pemasangan dapat dilakukan kembali melalui halaman ini." : "Browser belum menyediakan pemasangan otomatis.");
             }}>
               <Smartphone className="h-4 w-4" /> Pasang LifeOS
             </button>
@@ -230,27 +230,27 @@ export const SettingsPage: React.FC = () => {
             </button>
           )}
         </div>
-        {installMessage && <p className="mt-3 text-[13.5px] font-light text-[#4A4457]" role="status">{installMessage}</p>}
+        {installMessage && <p className="mt-3 text-[13.5px] font-light text-[#34364A]" role="status">{installMessage}</p>}
       </section>
 
       <section aria-label="Akun dan sinkronisasi" className={`${cardCls} mt-4 p-5 sm:p-7`}>
-        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#231637]">
-          {sync.configured ? <Cloud className="h-5 w-5 text-[#7038E8]" /> : <CloudOff className="h-5 w-5 text-[#7038E8]" />}
+        <h2 className="flex items-center gap-2 text-[20px] font-semibold tracking-tight text-[#212529]">
+          {sync.configured ? <Cloud className="h-5 w-5 text-[#2447F9]" /> : <CloudOff className="h-5 w-5 text-[#2447F9]" />}
           Akun &amp; sinkronisasi
         </h2>
-        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#34364A]">
           Masuk supaya data yang sama muncul di perangkat lain. Datamu tersimpan sebagai snapshot privat milik akunmu saja, dan salinan lokal di browser ini tetap jadi cadangan.
         </p>
-        <p className="mt-3 text-[14px] font-medium text-[#231637]" role="status">
+        <p className="mt-3 text-[14px] font-medium text-[#212529]" role="status">
           Status: {syncStatusText[sync.status]}
-          {sync.email ? <span className="font-light text-[#675E75]"> · {sync.email}</span> : null}
+          {sync.email ? <span className="font-light text-[#34364A]"> · {sync.email}</span> : null}
         </p>
         {sync.error && sync.status !== "conflict" && (
           <p className="mt-2 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-red-600" role="alert">{sync.error}</p>
         )}
 
         {!sync.configured && (
-          <p className="mt-3 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#675E75]">
+          <p className="mt-3 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#34364A]">
             Sinkronisasi belum aktif di perangkat ini, jadi aplikasi berjalan sepenuhnya lokal seperti sebelumnya. Backup JSON di bawah tetap cara memindahkan data.
           </p>
         )}
@@ -265,7 +265,7 @@ export const SettingsPage: React.FC = () => {
               <button className={btnPrimary} disabled={authBusy || !authEmail.trim() || authPassword.length < 6} onClick={() => void runAuth("in")}>Masuk</button>
               <button className={btnSoft} disabled={authBusy || !authEmail.trim() || authPassword.length < 6} onClick={() => void runAuth("up")}>Buat akun</button>
             </div>
-            {authMessage && <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#4A4457]" role="status">{authMessage}</p>}
+            {authMessage && <p className="mt-3 text-[13.5px] font-light leading-relaxed text-[#34364A]" role="status">{authMessage}</p>}
           </div>
         )}
 
@@ -281,11 +281,11 @@ export const SettingsPage: React.FC = () => {
         )}
 
         {sync.status === "conflict" && sync.conflict && (
-          <div className="mt-4 rounded-[12px] bg-[#F4EFFF] p-4 sm:p-5" role="alert">
+          <div className="mt-4 rounded-[12px] bg-[#F6F8FD] p-4 sm:p-5" role="alert">
             <p className="text-[14px] font-medium text-[#7C2D12]">Pilih versi yang mau dipakai</p>
             <p className="mt-1 max-w-[62ch] text-[13.5px] font-light leading-relaxed text-[#7C2D12]">
               Data di cloud terakhir berubah {formatTime(sync.conflict.cloudUpdatedAt)}, sedangkan data di perangkat ini terakhir berubah {formatTime(sync.conflict.localUpdatedAt)}.
-              Keduanya berbeda, jadi tidak ada yang ditimpa sebelum kamu memilih. Ekspor snapshot JSON dulu di bawah kalau ragu.
+              Kedua versi data berbeda dan tidak akan diganti sebelum pilihan ditentukan. Ekspor cadangan JSON tersedia pada bagian berikut.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button className={btnPrimary} onClick={() => void resolveSyncConflict("cloud")}>Pakai data cloud</button>
@@ -296,8 +296,8 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       <section aria-label="Backup dan restore" className={`${cardCls} mt-4 p-5 sm:p-7`}>
-        <h2 className="text-[20px] font-semibold tracking-tight text-[#231637]">Backup &amp; restore</h2>
-        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+        <h2 className="text-[20px] font-semibold tracking-tight text-[#212529]">Backup &amp; restore</h2>
+        <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#34364A]">
           Ekspor mengunduh seluruh data sebagai JSON. Impor mengganti data saat ini dengan isi file, jadi ekspor dulu kalau ragu. Backup lama dari modul sebelumnya tetap bisa diimpor.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
@@ -316,7 +316,7 @@ export const SettingsPage: React.FC = () => {
           className={`${inputCls} mt-1 font-mono text-[12.5px]`}
         />
         {importStatus === "confirm" && importText.trim() && (
-          <div className="mt-3 rounded-[12px] bg-[#F4EFFF] p-4" role="alert">
+          <div className="mt-3 rounded-[12px] bg-[#F6F8FD] p-4" role="alert">
             <p className="text-[14px] font-light leading-relaxed text-[#7C2D12]">
               Impor akan mengganti seluruh data saat ini dengan isi backup ini. Sudah ekspor data sekarang?
             </p>
@@ -329,13 +329,13 @@ export const SettingsPage: React.FC = () => {
         {importStatus === "success" && <p className="mt-3 text-[14px] font-light text-[#159A73]" role="status">Data berhasil dipulihkan dari backup.</p>}
         {importStatus === "error" && <p className="mt-3 text-[14px] font-light text-red-600" role="alert">Format JSON tidak cocok atau data korup. Data saat ini tidak berubah.</p>}
 
-        <div className="mt-7 border-t border-[#231637]/[0.07] pt-5">
-          <h3 className="text-[16px] font-semibold text-[#231637]">Reset data</h3>
-          <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#4A4457]">
+        <div className="mt-7 border-t border-[#212529]/[0.07] pt-5">
+          <h3 className="text-[16px] font-semibold text-[#212529]">Reset data</h3>
+          <p className="mt-1 max-w-[62ch] text-[14px] font-light leading-relaxed text-[#34364A]">
             Mengembalikan seluruh data ke konfigurasi awal. Ini menghapus capture, proyek, eksperimen, dan preferensimu di browser ini.
           </p>
           {!resetArmed ? (
-            <button className={`${btnSoft} mt-3 !bg-[#EDE4FD] !text-[#4C1D95] hover:!bg-[#DFD0FA]`} onClick={() => setResetArmed(true)}>
+            <button className={`${btnSoft} mt-3 !bg-[#EEF2FF] !text-[#2447F9] hover:!bg-[#DCE4FF]`} onClick={() => setResetArmed(true)}>
               <RefreshCw className="h-4 w-4" /> Reset ke konfigurasi awal
             </button>
           ) : (

@@ -56,12 +56,12 @@ export const RoadmapPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           {/* Page Header */}
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-sans font-semibold mb-3">
-              <span className="w-1.5 h-1.5 bg-[#6D28D9] rotate-45" />
+            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-[#2447F9] font-sans font-semibold mb-3">
+              <span className="w-1.5 h-1.5 bg-[#2447F9] rotate-45" />
               <span>Horizon Strategis</span>
             </div>
             <TextReveal as="h1">
-              <h1 className="font-serif font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
+              <h1 className="font-display font-normal text-4xl sm:text-6xl text-[#111111] leading-tight">
                 Peta Jalan &amp; Fokus Prioritas
               </h1>
             </TextReveal>
@@ -87,11 +87,11 @@ export const RoadmapPage: React.FC = () => {
             {/* Left Column (5 cols) */}
             <div className="lg:col-span-5 space-y-8">
               <div className="p-8 rounded-[4px] border border-[#E5E2DC] bg-[#F5F3EF]">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#6D28D9] font-semibold mb-2">
-                  <Target strokeWidth={2} className="w-4 h-4 text-[#6D28D9]" />
+                <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#2447F9] font-semibold mb-2">
+                  <Target strokeWidth={2} className="w-4 h-4 text-[#2447F9]" />
                   <span>Horizon Aktif</span>
                 </div>
-                <h2 className="font-serif font-normal text-3xl sm:text-4xl text-[#111111] leading-tight">
+                <h2 className="font-display font-normal text-3xl sm:text-4xl text-[#111111] leading-tight">
                   {currentRoadmap.title}
                 </h2>
 
@@ -105,7 +105,7 @@ export const RoadmapPage: React.FC = () => {
                   </div>
                   <div className="w-full h-2 bg-[#E5E2DC] rounded-full overflow-hidden">
                     <motion.div
-                      className="h-full bg-[#6D28D9]"
+                      className="h-full bg-[#2447F9]"
                       initial={{ width: 0 }}
                       animate={{ width: `${progressPercent}%` }}
                       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -125,13 +125,13 @@ export const RoadmapPage: React.FC = () => {
                       onClick={handleStartEditFocus}
                       className="flex items-center gap-1 text-xs text-[#57575F] hover:text-[#111111] transition-colors font-medium"
                     >
-                      <Edit3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#6D28D9]" />
+                      <Edit3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#2447F9]" />
                       <span>Edit</span>
                     </button>
                   ) : (
                     <button
                       onClick={handleSaveFocus}
-                      className="flex items-center gap-1 text-xs text-[#6D28D9] hover:text-[#111111] transition-colors font-semibold"
+                      className="flex items-center gap-1 text-xs text-[#2447F9] hover:text-[#111111] transition-colors font-semibold"
                     >
                       <Save strokeWidth={1.5} className="w-3.5 h-3.5" />
                       <span>Simpan</span>
@@ -240,7 +240,7 @@ export const RoadmapPage: React.FC = () => {
                   type="text"
                   value={newTaskText}
                   onChange={(e) => setNewTaskText(e.target.value)}
-                  placeholder="+ Tambah tugas baru di horizon ini..."
+                  placeholder="Tambahkan tugas pada rentang waktu ini"
                   className="flex-1 bg-transparent border-b border-[#DFDCD5] py-3 text-sm text-[#111111] placeholder:text-[#82828C] font-sans focus:outline-none focus:border-[#111111] transition-colors"
                 />
                 <button
