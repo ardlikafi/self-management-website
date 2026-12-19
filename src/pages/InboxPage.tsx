@@ -269,7 +269,7 @@ export const InboxPage: React.FC = () => {
 
       <section
         className="mt-6 rounded-[1.4rem] bg-white p-4 ring-1 ring-border-hairline shadow-card sm:p-5"
-        aria-label="Tangkap ide baru"
+        aria-label="Catatan baru"
       >
         <label htmlFor="inbox-capture" className="font-display text-[17px] font-extrabold text-ink">
           Apa yang sedang ada di pikiranmu?
@@ -294,7 +294,7 @@ export const InboxPage: React.FC = () => {
             disabled={!draft.trim()}
             className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-40 disabled:shadow-none"
           >
-            <Send className="h-4 w-4" /> Tangkap
+            <Send className="h-4 w-4" /> Simpan catatan
           </button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-1.5" role="group" aria-label="Jenis tangkapan baru">

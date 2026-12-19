@@ -83,7 +83,13 @@ export const VisionPage: React.FC = () => {
           { n: reflections.length, label: "Refleksi" },
           { n: (state.reviews ?? []).length, label: "Review mingguan" },
         ]}
-      />
+      >
+        <div className="mt-6 max-w-xl border-l-[3px] border-[#7772D6] bg-white/70 px-4 py-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5952AE]">Visi karier</p>
+          <p className="mt-1 text-[15px] font-semibold leading-snug text-[#242744]">{vision.title}</p>
+          {vision.focusStatement && <p className="mt-1 text-[14px] leading-relaxed text-[#555D77]">{vision.focusStatement}</p>}
+        </div>
+      </PageHero>
 
       {/* Periode rencana */}
       <section aria-label="Rencana berdasarkan periode rencana" className="mt-8">
