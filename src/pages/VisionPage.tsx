@@ -55,7 +55,9 @@ export const VisionPage: React.FC = () => {
     if (allQuotes.length < 2) return;
     const timer = window.setInterval(() => setQuoteIndex((index) => (index + 1) % allQuotes.length), 9000);
     return () => window.clearInterval(timer);
-  }, [allQuotes.length]);\n\n  const totalDone = HORIZONS.reduce(
+  }, [allQuotes.length]);
+
+  const totalDone = HORIZONS.reduce(
     (sum, h) => sum + state.roadmaps[h.id].checklist.filter((i) => i.completed).length, 0
   );
   const totalItems = HORIZONS.reduce((sum, h) => sum + state.roadmaps[h.id].checklist.length, 0);
